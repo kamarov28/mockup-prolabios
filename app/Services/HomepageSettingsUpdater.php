@@ -133,7 +133,7 @@ class HomepageSettingsUpdater
         $patch = [];
         $patch['hero_badge'] = $request->input('hero_badge', $homeData['hero_badge'] ?? '');
         $rawHeroTitle = (string) $request->input('hero_title', $homeData['hero_title'] ?? '');
-        $normalizedHeroTitle = html_entity_decode(html_entity_decode($rawHeroTitle, ENT_QUOTES | ENT_HTML5, 'UTF-8'), ENT_QUOTES | ENT_HTML5, 'UTF-8');
+        $normalizedHeroTitle = $this->decodeText($rawHeroTitle);
         $patch['hero_title'] = HtmlSanitizer::clean($normalizedHeroTitle);
         $patch['hero_subtitle'] = $request->input('hero_subtitle', $homeData['hero_subtitle'] ?? '');
         $patch['hero_cta_text'] = $request->input('hero_cta_text', $homeData['hero_cta_text'] ?? '');
@@ -148,20 +148,20 @@ class HomepageSettingsUpdater
         }
         $patch['hero_images'] = $heroImages;
 
-        $patch['bento_title'] = html_entity_decode(html_entity_decode((string) $request->input('bento_title', $homeData['bento_title'] ?? ''), ENT_QUOTES | ENT_HTML5, 'UTF-8'), ENT_QUOTES | ENT_HTML5, 'UTF-8');
+        $patch['bento_title'] = $this->decodeText((string) $request->input('bento_title', $homeData['bento_title'] ?? ''));
         $patch['bento_subtitle'] = $request->input('bento_subtitle', $homeData['bento_subtitle'] ?? '');
         $bentoCards = $homeData['bento_cards'] ?? [];
         for ($i = 0; $i < 4; $i++) {
             $existingBento = $bentoCards[$i] ?? [];
             $bentoCards[$i] = [
                 'icon' => $request->input("bento_card_icon_$i", $existingBento['icon'] ?? 'bi-patch-check'),
-                'title' => html_entity_decode(html_entity_decode((string) $request->input("bento_card_title_$i", $existingBento['title'] ?? ''), ENT_QUOTES | ENT_HTML5, 'UTF-8'), ENT_QUOTES | ENT_HTML5, 'UTF-8'),
-                'desc' => html_entity_decode(html_entity_decode((string) $request->input("bento_card_desc_$i", $existingBento['desc'] ?? ''), ENT_QUOTES | ENT_HTML5, 'UTF-8'), ENT_QUOTES | ENT_HTML5, 'UTF-8'),
+                'title' => $this->decodeText((string) $request->input("bento_card_title_$i", $existingBento['title'] ?? '')),
+                'desc' => $this->decodeText((string) $request->input("bento_card_desc_$i", $existingBento['desc'] ?? '')),
             ];
         }
         $patch['bento_cards'] = $bentoCards;
 
-        $patch['sector_title'] = html_entity_decode(html_entity_decode((string) $request->input('sector_title', $homeData['sector_title'] ?? ''), ENT_QUOTES | ENT_HTML5, 'UTF-8'), ENT_QUOTES | ENT_HTML5, 'UTF-8');
+        $patch['sector_title'] = $this->decodeText((string) $request->input('sector_title', $homeData['sector_title'] ?? ''));
         $patch['sector_subtitle'] = $request->input('sector_subtitle', $homeData['sector_subtitle'] ?? '');
         $defaultSectorMap = [
             'pharma' => 'pharmaceutical',
@@ -174,7 +174,7 @@ class HomepageSettingsUpdater
         foreach ($sectorKeys as $sKey) {
             $existingSector = $sectorPanels[$sKey] ?? [];
             $rawTitle = (string) $request->input("sector_title_$sKey", $existingSector['title'] ?? '');
-            $normalizedTitle = html_entity_decode(html_entity_decode($rawTitle, ENT_QUOTES | ENT_HTML5, 'UTF-8'), ENT_QUOTES | ENT_HTML5, 'UTF-8');
+            $normalizedTitle = $this->decodeText($rawTitle);
             $secId = (string) $request->input("sector_id_$sKey", $existingSector['sector_id'] ?? $defaultSectorMap[$sKey]);
             $rawLink = (string) $request->input("sector_link_$sKey", '');
             if (empty($rawLink) || $rawLink === '/sektor' || ! str_contains($rawLink, '?s=') || $request->has("sector_id_$sKey")) {
@@ -182,9 +182,9 @@ class HomepageSettingsUpdater
             }
             $sectorPanels[$sKey] = [
                 'sector_id' => $secId,
-                'tag' => html_entity_decode(html_entity_decode((string) $request->input("sector_tag_$sKey", $existingSector['tag'] ?? ''), ENT_QUOTES | ENT_HTML5, 'UTF-8'), ENT_QUOTES | ENT_HTML5, 'UTF-8'),
+                'tag' => $this->decodeText((string) $request->input("sector_tag_$sKey", $existingSector['tag'] ?? '')),
                 'title' => HtmlSanitizer::clean($normalizedTitle),
-                'desc' => html_entity_decode(html_entity_decode((string) $request->input("sector_desc_$sKey", $existingSector['desc'] ?? ''), ENT_QUOTES | ENT_HTML5, 'UTF-8'), ENT_QUOTES | ENT_HTML5, 'UTF-8'),
+                'desc' => $this->decodeText((string) $request->input("sector_desc_$sKey", $existingSector['desc'] ?? '')),
                 'image' => (string) $request->input("sector_image_$sKey", $existingSector['image'] ?? ''),
                 'link' => $rawLink,
             ];
@@ -265,5 +265,14 @@ class HomepageSettingsUpdater
         }
 
         return ['patch' => $patch, 'error' => null];
+    }
+
+    private function decodeText(string $value): string
+    {
+        return html_entity_decode(
+            html_entity_decode($value, ENT_QUOTES | ENT_HTML5, 'UTF-8'),
+            ENT_QUOTES | ENT_HTML5,
+            'UTF-8'
+        );
     }
 }

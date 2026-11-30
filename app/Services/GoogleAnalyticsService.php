@@ -28,11 +28,6 @@ class GoogleAnalyticsService
         return file_exists($this->credentialsPath) && is_readable($this->credentialsPath);
     }
 
-    public function getCredentialsPath(): string
-    {
-        return $this->credentialsPath;
-    }
-
     public function getServiceAccountEmail(): ?string
     {
         if (! $this->isServiceAccountReady()) {

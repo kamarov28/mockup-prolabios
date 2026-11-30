@@ -285,39 +285,6 @@ class ProductService
         return md5((string) json_encode($normalized));
     }
 
-    public function getProducts(?array $filters = [], int $limit = 0): Collection
-    {
-        $v = self::getProductsCacheVersion();
-        // Bump key suffix so old cache entries that still hold description are ignored
-        $cacheKey = 'products_list_v2_'.$v.'_'.$this->buildFiltersCacheHash($filters).'_'.$limit;
-
-        $cached = Cache::get($cacheKey);
-        if (is_array($cached)) {
-            return $this->hydrateProducts($cached);
-        }
-
-        $query = Product::query()
-            ->with('principal')
-            ->select($this->listColumns())
-            ->orderBy('id');
-
-        $this->applyProductFilters($query, $filters);
-
-        if ($limit > 0) {
-            $query->limit($limit);
-        }
-
-        $result = $query->get();
-
-        Cache::put(
-            $cacheKey,
-            $result->map(fn (Product $p) => $p->getAttributes())->all(),
-            300
-        );
-
-        return $result;
-    }
-
     public function getPaginatedProducts(?array $filters = [], int $perPage = 12)
     {
         $v = self::getProductsCacheVersion();
