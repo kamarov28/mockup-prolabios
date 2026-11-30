@@ -44,8 +44,8 @@
   @else
     <x-subpage-hero
       badge='<i data-lucide="newspaper" class="me-1"></i> BERITA &amp; ARTIKEL'
-      title="Pusat Informasi & Wawasan Industri"
-      subtitle="Update rilis regulasi laboratorium, wawasan analitika pengujian, inovasi teknologi instrumen, dan agenda kegiatan PT Prolabios Mitra Analitika."
+      :title="$siteSettings['info_title'] ?? 'Pusat Informasi & Wawasan Industri'"
+      :subtitle="$siteSettings['info_subtitle'] ?? 'Update rilis regulasi laboratorium, wawasan analitika pengujian, inovasi teknologi instrumen, dan agenda kegiatan PT Prolabios Mitra Analitika.'"
     />
   @endif
 

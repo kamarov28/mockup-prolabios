@@ -212,25 +212,30 @@ class HomepageService
             'social_facebook' => 'https://facebook.com/prolabios',
             'social_linkedin' => 'https://linkedin.com/company/prolabios',
 
-            // Page banners
-            'products_title' => 'Semua Produk',
-            'products_subtitle' => 'Menampilkan semua produk kami',
+            // Sub-page Headers & Editorial Copy
+            'profil_title' => 'Distribusi Reagen & Alat Laboratorium Bergaransi Resmi',
+            'profil_subtitle' => '<strong>PT. Prolabios Mitra Analitika (PMA)</strong> menyuplai media kultur mikrobiologi, reagen kimia analitik, dan instrumen uji untuk laboratorium industri pangan, farmasi, universitas, dan fasilitas riset di Indonesia.',
+            'profil_story_title' => 'Pasokan Reagen & Instrumen Siap Audit',
+            'profil_story_body' => "<p>Didirikan untuk menjawab kendala pasokan laboratorium di Indonesia, <strong>PT. Prolabios Mitra Analitika (PMA)</strong> berfokus pada penyediaan media mikrobiologi siap pakai, dehidrasi media, indikator biologi, serta instrumen preparasi analitika.</p>\n<p>Setiap batch produk kami sertakan dengan dokumen ketertelusuran lengkap: <strong>Certificate of Analysis (COA)</strong>, <strong>Material Safety Data Sheet (MSDS)</strong>, dan izin edar resmi dari otoritas terkait. Untuk media kultur sensitif suhu, kami menerapkan sistem penyimpanan dan ekspedisi rantai dingin (<em>cold-chain 2°C – 8°C</em>) dengan pemantau suhu guna menjaga viabilitas media hingga tiba di lab Anda.</p>",
+
+            'products_title' => 'Produk & Instrumen Laboratorium',
+            'products_subtitle' => 'Katalog lengkap instrumen analitika, media kultur mikrobiologi, dan perlengkapan pengujian bersertifikasi resmi Prolabios.',
             'products_banner_image' => 'https://images.unsplash.com/photo-1579154204601-01588f351e67?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80',
 
-            'sectors_title' => 'Sektor Industri',
-            'sectors_subtitle' => 'Kami melayani berbagai macam sektor industri di Indonesia',
+            'sectors_title' => 'Solusi Pengujian & Analisis Lintas Sektor',
+            'sectors_subtitle' => 'Mendukung akurasi kendali mutu (QC/QA), riset aplikasi, dan kepatuhan regulasi di industri farmasi, makanan & minuman, agrikultur, hingga pengolahan air di seluruh Indonesia.',
             'sectors_banner_image' => 'https://images.unsplash.com/photo-1574585141047-92e105e4d9eb?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80',
 
-            'services_title' => 'Layanan Kami',
-            'services_subtitle' => 'Dukungan purnajual dan layanan konsultasi terpadu',
+            'services_title' => 'Layanan Purna Jual & Rekayasa Laboratorium',
+            'services_subtitle' => 'Solusi komprehensif mulai dari pemeliharaan instrumen, kalibrasi internal, perancangan layout lab berstandar ISO/GLP, hingga pelatihan terakreditasi prinsipal.',
             'services_banner_image' => 'https://images.unsplash.com/photo-1581093588401-fbb62a02f120?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80',
 
-            'info_title' => 'News & Activity',
-            'info_subtitle' => 'Ikuti berita terkini, tips laboratorium, dan artikel ilmiah',
+            'info_title' => 'Pusat Informasi & Wawasan Industri',
+            'info_subtitle' => 'Update rilis regulasi laboratorium, wawasan analitika pengujian, inovasi teknologi instrumen, dan agenda kegiatan PT Prolabios Mitra Analitika.',
             'info_banner_image' => 'https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80',
 
-            'contact_title' => 'Hubungi Kami',
-            'contact_subtitle' => 'Ada pertanyaan atau butuh konsultasi? Tim kami siap melayani Anda.',
+            'contact_title' => 'Kontak & Layanan Pelanggan',
+            'contact_subtitle' => 'Hubungi tim Prolabios untuk pertanyaan umum, konsultasi teknis pengujian laboratorium, atau permintaan perbaikan dan kalibrasi instrumen.',
             'contact_banner_image' => 'https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80',
         ];
     }

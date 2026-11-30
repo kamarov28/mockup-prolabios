@@ -63,12 +63,12 @@
           <div class="marquee-content">
             @foreach($displayPrincipals as $pr)
               <div class="marquee-logo-box nb-logo-cell">
-                <img src="{{ asset($pr['logo']) }}" alt="{{ $pr['name'] }} — Logo prinsipal resmi" loading="lazy" decoding="async">
+                <img src="{{ asset($pr['logo']) }}" alt="{{ $pr['name'] }} — Logo prinsipal resmi" loading="eager" decoding="async">
               </div>
             @endforeach
             @foreach($displayPrincipals as $pr)
               <div class="marquee-logo-box nb-logo-cell">
-                <img src="{{ asset($pr['logo']) }}" alt="{{ $pr['name'] }} — Logo prinsipal resmi" loading="lazy" decoding="async">
+                <img src="{{ asset($pr['logo']) }}" alt="{{ $pr['name'] }} — Logo prinsipal resmi" loading="eager" decoding="async">
               </div>
             @endforeach
           </div>

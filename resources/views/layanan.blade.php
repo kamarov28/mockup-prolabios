@@ -7,8 +7,8 @@
 @section('content')
   <x-subpage-hero
     badge='<i data-lucide="settings" class="me-1"></i> LAYANAN TEKNIS'
-    title="Layanan Purna Jual & Rekayasa Laboratorium"
-    subtitle="Solusi komprehensif mulai dari pemeliharaan instrumen, kalibrasi internal, perancangan layout lab berstandar ISO/GLP, hingga pelatihan terakreditasi prinsipal."
+    :title="$siteSettings['services_title'] ?? 'Layanan Purna Jual & Rekayasa Laboratorium'"
+    :subtitle="$siteSettings['services_subtitle'] ?? 'Solusi komprehensif mulai dari pemeliharaan instrumen, kalibrasi internal, perancangan layout lab berstandar ISO/GLP, hingga pelatihan terakreditasi prinsipal.'"
   />
 
   <!-- Layanan Content -->

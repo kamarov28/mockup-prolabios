@@ -354,6 +354,7 @@ a.editorial-side-card:active {
   flex-shrink: 0;
   align-items: center;
   justify-content: flex-start;
+  width: max-content;
   min-width: 100%;
   gap: 2.5rem;
   padding-right: 2.5rem;

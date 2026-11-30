@@ -8,8 +8,8 @@
 @section('content')
   <x-subpage-hero
     badge='<i data-lucide="folder-tree" class="me-1"></i> SEKTOR INDUSTRI'
-    title="Solusi Pengujian & Analisis Lintas Sektor"
-    subtitle="Mendukung akurasi kendali mutu (QC/QA), riset aplikasi, dan kepatuhan regulasi di industri farmasi, makanan &amp; minuman, agrikultur, hingga pengolahan air di seluruh Indonesia."
+    :title="$siteSettings['sectors_title'] ?? 'Solusi Pengujian & Analisis Lintas Sektor'"
+    :subtitle="$siteSettings['sectors_subtitle'] ?? 'Mendukung akurasi kendali mutu (QC/QA), riset aplikasi, dan kepatuhan regulasi di industri farmasi, makanan & minuman, agrikultur, hingga pengolahan air di seluruh Indonesia.'"
   />
 
   <!-- Sektor Content -->

@@ -6,8 +6,8 @@
 @section('content')
   <x-subpage-hero
     badge='<i data-lucide="building" class="me-1"></i> TENTANG KAMI'
-    title="Distribusi Reagen & Alat Laboratorium Bergaransi Resmi"
-    subtitle="<strong>PT. Prolabios Mitra Analitika (PMA)</strong> menyuplai media kultur mikrobiologi, reagen kimia analitik, dan instrumen uji untuk laboratorium industri pangan, farmasi, universitas, dan fasilitas riset di Indonesia."
+    :title="$siteSettings['profil_title'] ?? 'Distribusi Reagen & Alat Laboratorium Bergaransi Resmi'"
+    :subtitle="$siteSettings['profil_subtitle'] ?? '<strong>PT. Prolabios Mitra Analitika (PMA)</strong> menyuplai media kultur mikrobiologi, reagen kimia analitik, dan instrumen uji untuk laboratorium industri pangan, farmasi, universitas, dan fasilitas riset di Indonesia.'"
   />
 
   <!-- Main Content Layout -->
@@ -32,15 +32,19 @@
                    loading="lazy" decoding="async">
             </div>
 
-            <h2 class="profil-section-title">Pasokan Reagen &amp; Instrumen Siap Audit</h2>
-            
+            <h2 class="profil-section-title">{{ $siteSettings['profil_story_title'] ?? 'Pasokan Reagen & Instrumen Siap Audit' }}</h2>
+
             <div class="profil-body-text">
-              <p>
-                Didirikan untuk menjawab kendala pasokan laboratorium di Indonesia, <strong>PT. Prolabios Mitra Analitika (PMA)</strong> berfokus pada penyediaan media mikrobiologi siap pakai, dehidrasi media, indikator biologi, serta instrumen preparasi analitika.
-              </p>
-              <p>
-                Setiap batch produk kami sertakan dengan dokumen ketertelusuran lengkap: <strong>Certificate of Analysis (COA)</strong>, <strong>Material Safety Data Sheet (MSDS)</strong>, dan izin edar resmi dari otoritas terkait. Untuk media kultur sensitif suhu, kami menerapkan sistem penyimpanan dan ekspedisi rantai dingin (<em>cold-chain 2°C – 8°C</em>) dengan pemantau suhu guna menjaga viabilitas media hingga tiba di lab Anda.
-              </p>
+              @if(!empty($siteSettings['profil_story_body']))
+                {!! $siteSettings['profil_story_body'] !!}
+              @else
+                <p>
+                  Didirikan untuk menjawab kendala pasokan laboratorium di Indonesia, <strong>PT. Prolabios Mitra Analitika (PMA)</strong> berfokus pada penyediaan media mikrobiologi siap pakai, dehidrasi media, indikator biologi, serta instrumen preparasi analitika.
+                </p>
+                <p>
+                  Setiap batch produk kami sertakan dengan dokumen ketertelusuran lengkap: <strong>Certificate of Analysis (COA)</strong>, <strong>Material Safety Data Sheet (MSDS)</strong>, dan izin edar resmi dari otoritas terkait. Untuk media kultur sensitif suhu, kami menerapkan sistem penyimpanan dan ekspedisi rantai dingin (<em>cold-chain 2°C – 8°C</em>) dengan pemantau suhu guna menjaga viabilitas media hingga tiba di lab Anda.
+                </p>
+              @endif
             </div>
 
             <!-- Capability Chips -->

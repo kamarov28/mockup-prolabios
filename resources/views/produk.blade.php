@@ -10,7 +10,7 @@
 @section('content')
   <x-subpage-hero
     badge='<i data-lucide="package" class="me-1"></i> KATALOG PRODUK'
-    title="Produk & Instrumen Laboratorium"
+    :title="$siteSettings['products_title'] ?? 'Produk & Instrumen Laboratorium'"
     :subtitle="$siteSettings['products_subtitle'] ?? 'Katalog lengkap instrumen analitika, media kultur mikrobiologi, dan perlengkapan pengujian bersertifikasi resmi Prolabios.'"
   />
 

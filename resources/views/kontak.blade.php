@@ -7,8 +7,8 @@
 @section('content')
   <x-subpage-hero
     badge='<i data-lucide="message-square" class="me-1"></i> HUBUNGI KAMI'
-    title="Kontak & Layanan Pelanggan"
-    subtitle="Hubungi tim Prolabios untuk pertanyaan umum, konsultasi teknis pengujian laboratorium, atau permintaan perbaikan dan kalibrasi instrumen."
+    :title="$siteSettings['contact_title'] ?? 'Kontak & Layanan Pelanggan'"
+    :subtitle="$siteSettings['contact_subtitle'] ?? 'Hubungi tim Prolabios untuk pertanyaan umum, konsultasi teknis pengujian laboratorium, atau permintaan perbaikan dan kalibrasi instrumen.'"
   />
 
   <!-- Contact Content -->

@@ -844,3 +844,13 @@ input[type=number].hide-spinner {
 .nb-toast-icon--success { color: #137333; }
 .nb-toast-icon--warning { color: var(--nb-primary); }
 .nb-toast-text { font-weight: 600; }
+
+@media (max-width: 575.98px) {
+  .navbar .nb-icon-btn,
+  .hamburger {
+    width: 36px !important;
+    height: 36px !important;
+    min-width: 36px !important;
+    min-height: 36px !important;
+  }
+}

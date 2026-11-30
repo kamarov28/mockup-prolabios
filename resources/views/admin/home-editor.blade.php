@@ -11,6 +11,8 @@
 
   if ($section === 'homepage') {
       $pageTitle = 'Editor Halaman Beranda (Homepage)';
+  } elseif ($section === 'pages') {
+      $pageTitle = 'Editor Teks Halaman Publik';
   } elseif ($section === 'contacts') {
       $pageTitle = 'Pengaturan Kontak & Alamat';
   } elseif ($section === 'general') {
@@ -36,6 +38,9 @@
         <div class="admin-view-switcher">
           <a href="{{ route('admin.home.edit', ['section' => 'homepage']) }}" class="admin-view-switcher-btn {{ $section === 'homepage' ? 'active' : '' }}" style="padding: 6px 14px; font-size: 0.78rem;">
             <i data-lucide="home" class="me-1"></i> <span>Beranda</span>
+          </a>
+          <a href="{{ route('admin.home.edit', ['section' => 'pages']) }}" class="admin-view-switcher-btn {{ $section === 'pages' ? 'active' : '' }}" style="padding: 6px 14px; font-size: 0.78rem;">
+            <i data-lucide="file-text" class="me-1"></i> <span>Teks Halaman</span>
           </a>
           <a href="{{ route('admin.home.edit', ['section' => 'contacts']) }}" class="admin-view-switcher-btn {{ $section === 'contacts' ? 'active' : '' }}" style="padding: 6px 14px; font-size: 0.78rem;">
             <i data-lucide="phone-outgoing" class="me-1"></i> <span>Kontak & Alamat</span>
@@ -80,7 +85,7 @@
     />
 
     <div class="row g-4">
-      <div class="col-md-6 col-lg-4">
+      <div class="col-md-6">
         <div class="admin-card h-100 d-flex flex-column justify-content-between p-4">
           <div>
             <div class="d-flex align-items-center justify-content-between mb-3">
@@ -100,7 +105,27 @@
         </div>
       </div>
 
-      <div class="col-md-6 col-lg-4">
+      <div class="col-md-6">
+        <div class="admin-card h-100 d-flex flex-column justify-content-between p-4">
+          <div>
+            <div class="d-flex align-items-center justify-content-between mb-3">
+              <div class="d-flex align-items-center justify-content-center" style="width: 44px; height: 44px; border-radius: 10px; background: #DBEAFE; color: #1D4ED8;">
+                <i data-lucide="file-text" class="fs-5"></i>
+              </div>
+              <span class="admin-badge" style="background: #EFF6FF; color: #1D4ED8; border: 1px solid #BFDBFE;">6 Halaman Publik</span>
+            </div>
+            <h3 class="h5 fw-bold mb-2" style="font-family: var(--font-headline); color: var(--color-text-main);">Teks Halaman Publik</h3>
+            <p style="color: var(--color-text-muted); font-size: 0.85rem; line-height: 1.6; margin-bottom: 24px;">
+              Ubah judul, subjudul, dan narasi utama pada halaman Profil, Layanan, Produk, Sektor, Informasi, dan Kontak.
+            </p>
+          </div>
+          <a href="{{ route('admin.home.edit', ['section' => 'pages']) }}" class="admin-btn admin-btn-outline text-center w-100 justify-content-center">
+            <span>Edit Teks Halaman</span> <i data-lucide="arrow-right" class="ms-1"></i>
+          </a>
+        </div>
+      </div>
+
+      <div class="col-md-6">
         <div class="admin-card h-100 d-flex flex-column justify-content-between p-4">
           <div>
             <div class="d-flex align-items-center justify-content-between mb-3">
@@ -120,7 +145,7 @@
         </div>
       </div>
 
-      <div class="col-md-6 col-lg-4">
+      <div class="col-md-6">
         <div class="admin-card h-100 d-flex flex-column justify-content-between p-4">
           <div>
             <div class="d-flex align-items-center justify-content-between mb-3">
@@ -144,6 +169,8 @@
 
   @if($section === 'homepage')
     @include('admin.partials.editor-homepage')
+  @elseif($section === 'pages')
+    @include('admin.partials.editor-pages')
   @elseif($section === 'contacts' || $section === 'general')
     @include('admin.partials.editor-settings')
   @endif

@@ -22,12 +22,13 @@ class HomepageSettingsUpdater
     private const LINK_RULE = ['nullable', 'string', 'max:500', 'regex:/^(https?:\/\/|\/).+/i'];
 
     /** @var list<string> */
-    public const ALLOWED_SECTIONS = ['homepage', 'contacts', 'general'];
+    public const ALLOWED_SECTIONS = ['homepage', 'pages', 'contacts', 'general'];
 
     public function validate(Request $request, string $section): void
     {
         match ($section) {
             'homepage' => $this->validateHomepage($request),
+            'pages' => $this->validatePages($request),
             'contacts' => $this->validateContacts($request),
             'general' => $this->validateGeneral($request),
             default => null,
@@ -42,6 +43,7 @@ class HomepageSettingsUpdater
     {
         return match ($section) {
             'homepage' => ['patch' => $this->patchHomepage($request, $homeData), 'error' => null],
+            'pages' => ['patch' => $this->patchPages($request, $homeData), 'error' => null],
             'contacts' => $this->patchContacts($request, $homeData),
             'general' => $this->patchGeneral($request, $homeData),
             default => ['patch' => [], 'error' => 'Section tidak valid.'],
@@ -90,6 +92,79 @@ class HomepageSettingsUpdater
             'sector_id_brewing' => 'nullable|string|max:100',
             'sector_image_brewing' => 'nullable|string|max:1000',
         ]);
+    }
+
+    private function validatePages(Request $request): void
+    {
+        $request->validate([
+            'profil_title' => self::SHORT_TEXT_RULE,
+            'profil_subtitle' => self::TEXT_RULE,
+            'profil_story_title' => self::SHORT_TEXT_RULE,
+            'profil_story_body' => 'nullable|string|max:15000',
+            'services_title' => self::SHORT_TEXT_RULE,
+            'services_subtitle' => self::TEXT_RULE,
+            'products_title' => self::SHORT_TEXT_RULE,
+            'products_subtitle' => self::TEXT_RULE,
+            'sectors_title' => self::SHORT_TEXT_RULE,
+            'sectors_subtitle' => self::TEXT_RULE,
+            'info_title' => self::SHORT_TEXT_RULE,
+            'info_subtitle' => self::TEXT_RULE,
+            'contact_title' => self::SHORT_TEXT_RULE,
+            'contact_subtitle' => self::TEXT_RULE,
+        ]);
+    }
+
+    /**
+     * @param  array<string, mixed>  $homeData
+     * @return array<string, mixed>
+     */
+    private function patchPages(Request $request, array $homeData): array
+    {
+        $patch = [];
+        $plainKeys = [
+            'profil_title',
+            'services_title',
+            'services_subtitle',
+            'products_title',
+            'products_subtitle',
+            'sectors_title',
+            'sectors_subtitle',
+            'info_title',
+            'info_subtitle',
+            'contact_title',
+            'contact_subtitle',
+        ];
+
+        foreach ($plainKeys as $key) {
+            if ($request->exists($key)) {
+                $val = trim((string) $request->input($key, ''));
+                $patch[$key] = $val !== '' ? $this->decodeText($val) : ($homeData[$key] ?? '');
+            }
+        }
+
+        if ($request->exists('profil_story_title')) {
+            $val = trim((string) $request->input('profil_story_title', ''));
+            $patch['profil_story_title'] = $val !== '' ? $this->decodeText($val) : ($homeData['profil_story_title'] ?? '');
+        }
+
+        if ($request->exists('profil_subtitle')) {
+            $rawSub = trim((string) $request->input('profil_subtitle', ''));
+            $patch['profil_subtitle'] = $rawSub !== '' ? HtmlSanitizer::clean($this->decodeText($rawSub)) : ($homeData['profil_subtitle'] ?? '');
+        }
+
+        if ($request->exists('profil_story_body')) {
+            $rawBody = trim((string) $request->input('profil_story_body', ''));
+            if ($rawBody !== '') {
+                $normalized = $this->decodeText($rawBody);
+                if (! preg_match('/<(p|ul|ol|h[2-4]|div|blockquote)\b/i', $normalized)) {
+                    $paragraphs = array_filter(array_map('trim', preg_split('/\R{2,}/', $normalized)));
+                    $normalized = implode("\n", array_map(fn ($p) => '<p>' . nl2br(e($p)) . '</p>', $paragraphs));
+                }
+                $patch['profil_story_body'] = HtmlSanitizer::clean($normalized);
+            }
+        }
+
+        return $patch;
     }
 
     private function validateContacts(Request $request): void
