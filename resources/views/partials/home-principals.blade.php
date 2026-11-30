@@ -1,10 +1,8 @@
 <!-- 2. Authorized Principals — boxed ticker -->
 <section class="nb-principals">
-  <div class="container">
-    <div class="nb-principals-shell">
-      <div class="nb-principals-label d-flex align-items-center justify-content-center gap-2">
-        <span class="nb-principals-text">Authorized Principal &amp; Brand Partners</span>
-      </div>
+  <div class="nb-principals-header text-center">
+    <span class="nb-principals-text">Authorized Principal &amp; Brand Partners</span>
+  </div>
 
       @php
         $activePrincipals = \Illuminate\Support\Facades\Cache::remember('active_principals_v5', 600, function () {
@@ -76,6 +74,4 @@
           </div>
         </div>
       @endif
-    </div>
-  </div>
 </section>

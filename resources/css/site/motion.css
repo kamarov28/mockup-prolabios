@@ -313,7 +313,7 @@ a.editorial-side-card:hover {
 
 .nb-hero--immersive .nb-hero-backdrop .nb-hero-slide.is-active {
   /* Transition handled smoothly by hero-slideshow.js */
-  opacity: 1;
+  opacity: 0.62;
 }
 
 .nb-hero--immersive .nb-badge {
