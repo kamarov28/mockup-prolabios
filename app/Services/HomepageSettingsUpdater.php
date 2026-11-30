@@ -118,9 +118,9 @@ class HomepageSettingsUpdater
             'ga4_property_id' => 'nullable|string|max:50',
             'service_account_json_file' => 'nullable|file|extensions:json|max:512',
             'google_search_console_id' => 'nullable|string|max:255',
-            'social_instagram' => 'nullable|string|max:500',
-            'social_facebook' => 'nullable|string|max:500',
-            'social_linkedin' => 'nullable|string|max:500',
+            'social_instagram' => ['nullable', 'string', 'max:500', 'regex:/^https:\/\/.+/i'],
+            'social_facebook' => ['nullable', 'string', 'max:500', 'regex:/^https:\/\/.+/i'],
+            'social_linkedin' => ['nullable', 'string', 'max:500', 'regex:/^https:\/\/.+/i'],
         ]);
     }
 

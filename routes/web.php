@@ -92,7 +92,7 @@ Route::middleware([AdminAuthenticate::class])->prefix('admin')->group(function (
     Route::middleware(['can:manage-system'])->group(function () {
         Route::get('/home', [AdminDashboardController::class, 'homeEdit'])->name('admin.home.edit');
         Route::post('/home', [AdminDashboardController::class, 'homeUpdate'])->name('admin.home.update');
-        Route::match(['get', 'post'], '/system/migrate', [AdminDashboardController::class, 'runMigration'])->name('admin.migrate');
+        Route::post('/system/migrate', [AdminDashboardController::class, 'runMigration'])->name('admin.migrate');
         Route::get('/analytics', [AdminAnalyticsController::class, 'index'])->name('admin.analytics.index');
         Route::get('/analytics/data', [AdminAnalyticsController::class, 'data'])->name('admin.analytics.data');
         Route::post('/analytics/upload-credentials', [AdminAnalyticsController::class, 'uploadCredentials'])->name('admin.analytics.upload-credentials');

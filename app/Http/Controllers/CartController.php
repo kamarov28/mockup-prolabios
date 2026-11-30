@@ -262,19 +262,6 @@ class CartController extends Controller
                 $cartKey = (string) $product->id;
                 $cart[$cartKey] = $this->productToCartRow($product, $qty);
                 $restoredCount++;
-            } elseif (! empty($title)) {
-                $cartKey = (string) ($id ?? $title);
-                $cart[$cartKey] = [
-                    'id' => $id,
-                    'slug' => $item['slug'] ?? '',
-                    'title' => $title,
-                    'catalog' => $item['catalog'] ?? '',
-                    'image' => $item['image'] ?? '',
-                    'price' => (float) ($item['price'] ?? 0),
-                    'stock' => (int) ($item['stock'] ?? 0),
-                    'quantity' => $qty,
-                ];
-                $restoredCount++;
             }
         }
 
