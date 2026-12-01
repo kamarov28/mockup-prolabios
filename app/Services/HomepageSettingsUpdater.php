@@ -96,74 +96,71 @@ class HomepageSettingsUpdater
 
     private function validatePages(Request $request): void
     {
-        $request->validate([
-            'profil_title' => self::SHORT_TEXT_RULE,
-            'profil_subtitle' => self::TEXT_RULE,
-            'profil_story_title' => self::SHORT_TEXT_RULE,
-            'profil_story_body' => 'nullable|string|max:15000',
-            'services_title' => self::SHORT_TEXT_RULE,
-            'services_subtitle' => self::TEXT_RULE,
-            'products_title' => self::SHORT_TEXT_RULE,
-            'products_subtitle' => self::TEXT_RULE,
-            'sectors_title' => self::SHORT_TEXT_RULE,
-            'sectors_subtitle' => self::TEXT_RULE,
-            'info_title' => self::SHORT_TEXT_RULE,
-            'info_subtitle' => self::TEXT_RULE,
-            'contact_title' => self::SHORT_TEXT_RULE,
-            'contact_subtitle' => self::TEXT_RULE,
-        ]);
+        $rules = ['profil_story_body' => 'nullable|string|max:15000'];
+        $shortKeys = [ 'profil_title', 'profil_story_title', 'profil_commitments_title', 'profil_commit_1_title', 'profil_commit_2_title', 'profil_commit_3_title', 'profil_values_title', 'profil_reg_title', 'profil_info_sector', 'profil_info_slogan', 'profil_info_coverage', 'profil_info_services', 'services_title', 'services_s1_title', 'services_s1_f1_title', 'services_s1_f2_title', 'services_s1_f3_title', 'services_s1_cta_title', 'services_s2_title', 'services_s2_f1_title', 'services_s2_f2_title', 'services_s2_f3_title', 'services_s2_cta_title', 'services_s3_title', 'services_s3_f1_title', 'services_s3_f2_title', 'services_s3_f3_title', 'services_s3_cta_title', 'products_title', 'products_empty_title', 'sectors_title', 'sectors_table_sub', 'sectors_related_title', 'sectors_cta_title', 'info_title', 'info_newsletter_title', 'info_detail_cta_title', 'contact_title', 'contact_form_title', 'contact_success_title', ];$textKeys = [
+            'profil_subtitle', 'profil_commitments_sub',
+            'profil_commit_1_desc', 'profil_commit_2_desc', 'profil_commit_3_desc',
+            'profil_values_sub', 'profil_val_p_desc', 'profil_val_r_desc', 'profil_val_o_desc',
+            'profil_reg_desc',
+            'services_subtitle',
+            'services_s1_desc', 'services_s1_f1_desc', 'services_s1_f2_desc', 'services_s1_f3_desc', 'services_s1_cta_desc',
+            'services_s2_desc', 'services_s2_f1_desc', 'services_s2_f2_desc', 'services_s2_f3_desc', 'services_s2_cta_desc',
+            'services_s3_desc', 'services_s3_f1_desc', 'services_s3_f2_desc', 'services_s3_f3_desc', 'services_s3_cta_desc',
+            'products_subtitle', 'products_empty_desc',
+            'sectors_subtitle', 'sectors_related_sub', 'sectors_cta_desc',
+            'info_subtitle', 'info_newsletter_desc', 'info_detail_cta_desc',
+            'contact_subtitle', 'contact_rfq_notice', 'contact_success_desc',
+        ];
+        foreach ($shortKeys as$k) { $rules[$k] = self::SHORT_TEXT_RULE; }
+        foreach ($textKeys as$k) { $rules[$k] = self::TEXT_RULE; }
+        $request->validate($rules);
     }
 
-    /**
-     * @param  array<string, mixed>  $homeData
-     * @return array<string, mixed>
-     */
-    private function patchPages(Request $request, array $homeData): array
+    private function patchPages(Request $request, array$homeData): array
     {
-        $patch = [];
-        $plainKeys = [
-            'profil_title',
+        $patch = [];$plainKeys = [
+            'profil_title', 'profil_story_title',
+            'profil_commitments_title', 'profil_commitments_sub',
+            'profil_commit_1_title', 'profil_commit_1_desc',
+            'profil_commit_2_title', 'profil_commit_2_desc',
+            'profil_commit_3_title', 'profil_commit_3_desc',
+            'profil_values_title', 'profil_values_sub',
+            'profil_val_p_desc', 'profil_val_r_desc', 'profil_val_o_desc',
+            'profil_reg_title', 'profil_reg_desc',
+            'profil_info_sector', 'profil_info_slogan', 'profil_info_coverage', 'profil_info_services',
             'services_title',
-            'services_subtitle',
-            'products_title',
-            'products_subtitle',
-            'sectors_title',
-            'sectors_subtitle',
-            'info_title',
-            'info_subtitle',
-            'contact_title',
-            'contact_subtitle',
+            'services_s1_title', 'services_s1_f1_title', 'services_s1_f1_desc', 'services_s1_f2_title', 'services_s1_f2_desc', 'services_s1_f3_title', 'services_s1_f3_desc', 'services_s1_cta_title', 'services_s1_cta_desc',
+            'services_s2_title', 'services_s2_f1_title', 'services_s2_f1_desc', 'services_s2_f2_title', 'services_s2_f2_desc', 'services_s2_f3_title', 'services_s2_f3_desc', 'services_s2_cta_title', 'services_s2_cta_desc',
+            'services_s3_title', 'services_s3_f1_title', 'services_s3_f1_desc', 'services_s3_f2_title', 'services_s3_f2_desc', 'services_s3_f3_title', 'services_s3_f3_desc', 'services_s3_cta_title', 'services_s3_cta_desc',
+            'products_title', 'products_empty_title', 'products_empty_desc',
+            'sectors_title', 'sectors_table_sub', 'sectors_related_title', 'sectors_related_sub', 'sectors_cta_title', 'sectors_cta_desc',
+            'info_title', 'info_newsletter_title', 'info_newsletter_desc', 'info_detail_cta_title', 'info_detail_cta_desc',
+            'contact_title', 'contact_form_title', 'contact_rfq_notice', 'contact_success_title', 'contact_success_desc',
         ];
-
-        foreach ($plainKeys as $key) {
+        foreach ($plainKeys as$key) {
             if ($request->exists($key)) {
-                $val = trim((string) $request->input($key, ''));
-                $patch[$key] = $val !== '' ? $this->decodeText($val) : ($homeData[$key] ?? '');
+                $val = trim((string)$request->input($key, ''));$patch[$key] =$val !== '' ? $this->decodeText($val) : ($homeData[$key] ?? '');
             }
         }
-
-        if ($request->exists('profil_story_title')) {
-            $val = trim((string) $request->input('profil_story_title', ''));
-            $patch['profil_story_title'] = $val !== '' ? $this->decodeText($val) : ($homeData['profil_story_title'] ?? '');
+        $richInlineKeys = [
+            'profil_subtitle', 'services_subtitle', 'services_s1_desc', 'services_s2_desc', 'services_s3_desc',
+            'products_subtitle', 'sectors_subtitle', 'info_subtitle', 'contact_subtitle',
+        ];
+        foreach ($richInlineKeys as$subKey) {
+            if ($request->exists($subKey)) {
+                $rawSub = trim((string)$request->input($subKey, ''));$patch[$subKey] =$rawSub !== '' ? HtmlSanitizer::clean($this->decodeText($rawSub)) : ($homeData[$subKey] ?? '');
+            }
         }
-
-        if ($request->exists('profil_subtitle')) {
-            $rawSub = trim((string) $request->input('profil_subtitle', ''));
-            $patch['profil_subtitle'] = $rawSub !== '' ? HtmlSanitizer::clean($this->decodeText($rawSub)) : ($homeData['profil_subtitle'] ?? '');
-        }
-
         if ($request->exists('profil_story_body')) {
-            $rawBody = trim((string) $request->input('profil_story_body', ''));
-            if ($rawBody !== '') {
-                $normalized = $this->decodeText($rawBody);
+            $rawBody = trim((string)$request->input('profil_story_body', ''));
+            if ($rawBody !== '') {$normalized = $this->decodeText($rawBody);
                 if (! preg_match('/<(p|ul|ol|h[2-4]|div|blockquote)\b/i', $normalized)) {
-                    $paragraphs = array_filter(array_map('trim', preg_split('/\R{2,}/', $normalized)));
-                    $normalized = implode("\n", array_map(fn ($p) => '<p>' . nl2br(e($p)) . '</p>', $paragraphs));
+                    $paragraphs = array_filter(array_map('trim', preg_split('/\R{2,}/',$normalized)));
+                    $normalized = implode("\n", array_map(fn ($p) => '<p>' . nl2br(e($p)) . '</p>',$paragraphs));
                 }
                 $patch['profil_story_body'] = HtmlSanitizer::clean($normalized);
             }
         }
-
         return $patch;
     }
 

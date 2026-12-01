@@ -46,8 +46,8 @@
           <!-- Sidebar Card 2: B2B Consultation CTA Box -->
           @include('partials.sidebar-cta', [
             'badge' => 'KONSULTASI SPESIFIKASI',
-            'title' => 'Butuh Solusi Spesifik?',
-            'text' => 'Diskusikan alur pengujian laboratorium atau spesifikasi instrumen industri Anda dengan tim spesialis kami.',
+            'title' => $siteSettings['sectors_cta_title'] ?? 'Butuh Solusi Spesifik?',
+            'text' => $siteSettings['sectors_cta_desc'] ?? 'Diskusikan alur pengujian laboratorium atau spesifikasi instrumen industri Anda dengan tim spesialis kami.',
             'primaryUrl' => url('/kontak') . '?subjek=consultation',
             'primaryText' => 'Konsultasi Tim Teknis',
             'secondaryUrl' => url('/produk'),
@@ -136,7 +136,7 @@
                   Daftar Produk &amp; Instrumen Sektor {{ $currentData['name'] }}
                 </h3>
                 <span class="text-muted d-block" style="font-family: var(--font-body); font-size: 0.9rem;">
-                  Rangkaian instrumen, reagen, dan perlengkapan khusus untuk operasional sektor ini.
+                  {{ $siteSettings['sectors_table_sub'] ?? 'Rangkaian instrumen, reagen, dan perlengkapan khusus untuk operasional sektor ini.' }}
                 </span>
               </div>
 
@@ -228,10 +228,10 @@
               <div class="d-flex align-items-center justify-content-between mb-4 flex-wrap gap-2 pb-2 border-bottom" style="border-color: rgba(30,30,30,0.15) !important;">
                 <div>
                   <h3 class="profil-section-title mb-1" style="font-size: 1.45rem !important;">
-                    Rekomendasi Produk Pilihan
+                    {{ $siteSettings['sectors_related_title'] ?? 'Rekomendasi Produk Pilihan' }}
                   </h3>
                   <span class="text-muted d-block" style="font-family: var(--font-body); font-size: 0.88rem;">
-                    Instrumen dan reagen yang sering digunakan untuk kebutuhan industri ini.
+                    {{ $siteSettings['sectors_related_sub'] ?? 'Instrumen dan reagen yang sering digunakan untuk kebutuhan industri ini.' }}
                   </span>
                 </div>
                 <a href="{{ url('/produk') }}" class="nb-btn nb-btn-ghost" style="font-size: 0.82rem; padding: 6px 14px;">

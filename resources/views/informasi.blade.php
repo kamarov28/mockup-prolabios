@@ -81,9 +81,9 @@
                 <div class="d-flex align-items-start gap-3">
                   <i data-lucide="beaker" class="flex-shrink-0 mt-1" style="color: var(--color-accent, #A6171C); width: 22px; height: 22px;"></i>
                   <div>
-                    <strong class="d-block mb-1" style="font-family: var(--font-display); color: var(--nb-ink); font-size: 0.98rem;">Dukungan Pengadaan &amp; Instrumen Laboratorium</strong>
+                    <strong class="d-block mb-1" style="font-family: var(--font-display); color: var(--nb-ink); font-size: 0.98rem;">{{ $siteSettings['info_detail_cta_title'] ?? 'Dukungan Pengadaan & Instrumen Laboratorium' }}</strong>
                     <p class="small text-muted mb-3" style="line-height: 1.6;">
-                      PT. Prolabios Mitra Analitika melayani suplai media mikrobiologi siap pakai, reagen analitika (USP/EP), indikator sterilisasi, serta instrumen preparasi lab bergaransi resmi prinsipal dengan fasilitas cold-chain di Indonesia.
+                      {{ $siteSettings['info_detail_cta_desc'] ?? 'PT. Prolabios Mitra Analitika melayani suplai media mikrobiologi siap pakai, reagen analitika (USP/EP), indikator sterilisasi, serta instrumen preparasi lab bergaransi resmi prinsipal dengan fasilitas cold-chain di Indonesia.' }}
                     </p>
                     <div class="d-flex flex-wrap gap-2">
                       <a href="{{ url('/produk') }}" class="nb-btn nb-btn-primary py-1 px-3 text-decoration-none" style="font-size: 0.8rem; border-radius: 4px;">
@@ -157,9 +157,9 @@
                 </span>
                 <span class="text-muted small" style="font-size: 0.75rem;">Buletin Teknis</span>
               </div>
-              <h3 class="fs-6 fw-bold text-dark mb-1" style="font-family: var(--font-display);">Pembaruan Sesuai Sektor</h3>
+              <h3 class="fs-6 fw-bold text-dark mb-1" style="font-family: var(--font-display);">{{ $siteSettings['info_newsletter_title'] ?? 'Pembaruan Sesuai Sektor' }}</h3>
               <p class="small text-muted mb-3" style="font-size: 0.8rem; line-height: 1.5;">
-                Dapatkan notifikasi email langsung saat ada rilis metode ISO, regulasi BPOM, atau katalog produk baru yang sesuai spesialisasi lab Anda.
+                {{ $siteSettings['info_newsletter_desc'] ?? 'Dapatkan notifikasi email langsung saat ada rilis metode ISO, regulasi BPOM, atau katalog produk baru yang sesuai spesialisasi lab Anda.' }}
               </p>
               @if(auth('subscriber')->check())
                 <div class="p-2.5 rounded mb-3" style="background: #ECFDF5; border: 1px solid #A7F3D0; font-size: 0.78rem; color: #065F46;">

@@ -72,36 +72,36 @@
               <img src="https://images.unsplash.com/photo-1581093588401-fbb62a02f120?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" alt="Layanan Perawatan" class="w-100" loading="lazy" decoding="async">
             </div>
             <span class="profil-section-label"><i data-lucide="wrench" class="me-1"></i> Layanan 01</span>
-            <h2 class="profil-section-title">Perawatan &amp; Perbaikan Instrumen</h2>
-            <p class="profil-body-text">Layanan purna jual teknis untuk menjaga presisi alat analitika dan memperpanjang masa pakai instrumen lab Anda. Didukung teknisi bersertifikat pabrikan dengan suku cadang orisinal.</p>
+            <h2 class="profil-section-title">{{ $siteSettings['services_s1_title'] ?? 'Perawatan & Perbaikan Instrumen' }}</h2>
+            <p class="profil-body-text">{!! $siteSettings['services_s1_desc'] ?? 'Layanan purna jual teknis untuk menjaga presisi alat analitika dan memperpanjang masa pakai instrumen lab Anda. Didukung teknisi bersertifikat pabrikan dengan suku cadang orisinal.' !!}</p>
 
             <div class="row g-3 mt-3">
               <div class="col-md-4">
                 <div class="layanan-feature-card">
                   <div class="profil-stat-num mb-2"><i data-lucide="shield-check"></i></div>
-                  <h3 class="layanan-feature-title">Pemeliharaan Preventif</h3>
-                  <p class="profil-body-text mb-0" style="font-size: 0.88rem;">Pembersihan, lubrikasi, dan penggantian komponen habis pakai terencana untuk mencegah downtime mendadak.</p>
+                  <h3 class="layanan-feature-title">{{ $siteSettings['services_s1_f1_title'] ?? 'Pemeliharaan Preventif' }}</h3>
+                  <p class="profil-body-text mb-0" style="font-size: 0.88rem;">{{ $siteSettings['services_s1_f1_desc'] ?? 'Pembersihan, lubrikasi, dan penggantian komponen habis pakai terencana untuk mencegah downtime mendadak.' }}</p>
                 </div>
               </div>
               <div class="col-md-4">
                 <div class="layanan-feature-card">
                   <div class="profil-stat-num mb-2"><i data-lucide="settings"></i></div>
-                  <h3 class="layanan-feature-title">Troubleshooting Cepat</h3>
-                  <p class="profil-body-text mb-0" style="font-size: 0.88rem;">Diagnosa masalah elektrikal &amp; mekanikal cepat menggunakan 100% suku cadang orisinal prinsipal.</p>
+                  <h3 class="layanan-feature-title">{{ $siteSettings['services_s1_f2_title'] ?? 'Troubleshooting Cepat' }}</h3>
+                  <p class="profil-body-text mb-0" style="font-size: 0.88rem;">{{ $siteSettings['services_s1_f2_desc'] ?? 'Diagnosa masalah elektrikal & mekanikal cepat menggunakan 100% suku cadang orisinal prinsipal.' }}</p>
                 </div>
               </div>
               <div class="col-md-4">
                 <div class="layanan-feature-card">
                   <div class="profil-stat-num mb-2"><i data-lucide="gauge"></i></div>
-                  <h3 class="layanan-feature-title">Verifikasi &amp; Kalibrasi</h3>
-                  <p class="profil-body-text mb-0" style="font-size: 0.88rem;">Pengujian akurasi berkala berstandar baku mutu agar hasil analisis pengujian lab Anda selalu valid.</p>
+                  <h3 class="layanan-feature-title">{{ $siteSettings['services_s1_f3_title'] ?? 'Verifikasi & Kalibrasi' }}</h3>
+                  <p class="profil-body-text mb-0" style="font-size: 0.88rem;">{{ $siteSettings['services_s1_f3_desc'] ?? 'Pengujian akurasi berkala berstandar baku mutu agar hasil analisis pengujian lab Anda selalu valid.' }}</p>
                 </div>
               </div>
             </div>
 
             <div class="layanan-cta-strip mt-5">
-              <h3 class="layanan-cta-title">Jadwalkan Kunjungan Teknisi</h3>
-              <p class="profil-body-text mb-4">Mengalami kendala pada instrumen analitika atau alat ukur Anda? Tim servis kami siap melakukan inspeksi langsung ke fasilitas Anda.</p>
+              <h3 class="layanan-cta-title">{{ $siteSettings['services_s1_cta_title'] ?? 'Jadwalkan Kunjungan Teknisi' }}</h3>
+              <p class="profil-body-text mb-4">{{ $siteSettings['services_s1_cta_desc'] ?? 'Mengalami kendala pada instrumen analitika atau alat ukur Anda? Tim servis kami siap melakukan inspeksi langsung ke fasilitas Anda.' }}</p>
               <a href="{{ url('/kontak') }}?subjek=service" class="nb-btn nb-btn-primary">
                 Formulir Permintaan Servis <i data-lucide="arrow-right" class="ms-1"></i>
               </a>
@@ -114,36 +114,36 @@
               <img src="https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" alt="Lab Design & Build" class="w-100" loading="lazy" decoding="async">
             </div>
             <span class="profil-section-label"><i data-lucide="layout" class="me-1"></i> Layanan 02</span>
-            <h2 class="profil-section-title">Desain &amp; Pembangunan Laboratorium</h2>
-            <p class="profil-body-text">Kami merancang dan merealisasikan laboratorium modern yang memenuhi standar K3, alur kerja efisien, serta regulasi nasional dan internasional (ISO 17025 / GLP). Tim ahli kami mendampingi dari tahap blueprint hingga commissioning.</p>
+            <h2 class="profil-section-title">{{ $siteSettings['services_s2_title'] ?? 'Desain & Pembangunan Laboratorium' }}</h2>
+            <p class="profil-body-text">{!! $siteSettings['services_s2_desc'] ?? 'Kami merancang dan merealisasikan laboratorium modern yang memenuhi standar K3, alur kerja efisien, serta regulasi nasional dan internasional (ISO 17025 / GLP). Tim ahli kami mendampingi dari tahap blueprint hingga commissioning.' !!}</p>
 
             <div class="row g-3 mt-3">
               <div class="col-md-4">
                 <div class="layanan-feature-card">
                   <div class="profil-stat-num mb-2"><i data-lucide="layout-grid"></i></div>
-                  <h3 class="layanan-feature-title">Layout &amp; Ergonomi</h3>
-                  <p class="profil-body-text mb-0" style="font-size: 0.88rem;">Penataan meja lab anti-kimia, lemari asam (fume hood), biosafety cabinet, dan sirkulasi udara bertekanan.</p>
+                  <h3 class="layanan-feature-title">{{ $siteSettings['services_s2_f1_title'] ?? 'Layout & Ergonomi' }}</h3>
+                  <p class="profil-body-text mb-0" style="font-size: 0.88rem;">{{ $siteSettings['services_s2_f1_desc'] ?? 'Penataan meja lab anti-kimia, lemari asam (fume hood), biosafety cabinet, dan sirkulasi udara bertekanan.' }}</p>
                 </div>
               </div>
               <div class="col-md-4">
                 <div class="layanan-feature-card">
                   <div class="profil-stat-num mb-2"><i data-lucide="badge-check"></i></div>
-                  <h3 class="layanan-feature-title">Kepatuhan Regulasi</h3>
-                  <p class="profil-body-text mb-0" style="font-size: 0.88rem;">Memastikan rancangan fasilitas lab Anda lolos audit standar K3, ISO 17025, dan regulasi dinas lingkungan.</p>
+                  <h3 class="layanan-feature-title">{{ $siteSettings['services_s2_f2_title'] ?? 'Kepatuhan Regulasi' }}</h3>
+                  <p class="profil-body-text mb-0" style="font-size: 0.88rem;">{{ $siteSettings['services_s2_f2_desc'] ?? 'Memastikan rancangan fasilitas lab Anda lolos audit standar K3, ISO 17025, dan regulasi dinas lingkungan.' }}</p>
                 </div>
               </div>
               <div class="col-md-4">
                 <div class="layanan-feature-card">
                   <div class="profil-stat-num mb-2"><i data-lucide="picture-in-picture"></i></div>
-                  <h3 class="layanan-feature-title">Instalasi Utilitas Lab</h3>
-                  <p class="profil-body-text mb-0" style="font-size: 0.88rem;">Pemasangan instalasi gas murni (high purity), sistem suplai listrik stabil terisolasi, dan saluran netralisasi limbah.</p>
+                  <h3 class="layanan-feature-title">{{ $siteSettings['services_s2_f3_title'] ?? 'Instalasi Utilitas Lab' }}</h3>
+                  <p class="profil-body-text mb-0" style="font-size: 0.88rem;">{{ $siteSettings['services_s2_f3_desc'] ?? 'Pemasangan instalasi gas murni (high purity), sistem suplai listrik stabil terisolasi, dan saluran netralisasi limbah.' }}</p>
                 </div>
               </div>
             </div>
 
             <div class="layanan-cta-strip mt-5">
-              <h3 class="layanan-cta-title">Mulai Rencana Pengembangan Lab Anda</h3>
-              <p class="profil-body-text mb-4">Konsultasikan kebutuhan ekspansi atau renovasi laboratorium Anda bersama konsultan arsitektur lab kami.</p>
+              <h3 class="layanan-cta-title">{{ $siteSettings['services_s2_cta_title'] ?? 'Mulai Rencana Pengembangan Lab Anda' }}</h3>
+              <p class="profil-body-text mb-4">{{ $siteSettings['services_s2_cta_desc'] ?? 'Konsultasikan kebutuhan ekspansi atau renovasi laboratorium Anda bersama konsultan arsitektur lab kami.' }}</p>
               <a href="{{ url('/kontak') }}?subjek=labdesign" class="nb-btn nb-btn-primary">
                 Konsultasi Desain Lab <i data-lucide="arrow-right" class="ms-1"></i>
               </a>
@@ -156,36 +156,36 @@
               <img src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" alt="Konsultasi &amp; Pelatihan" class="w-100" loading="lazy" decoding="async">
             </div>
             <span class="profil-section-label"><i data-lucide="graduation-cap" class="me-1"></i> Layanan 03</span>
-            <h2 class="profil-section-title">Konsultasi Metode &amp; Pelatihan Analis</h2>
-            <p class="profil-body-text">Tingkatkan kompetensi analis laboratorium Anda melalui pelatihan pengoperasian instrumen, interpretasi data spektrum/kromatografi, serta optimasi pemilihan metode uji analitika.</p>
+            <h2 class="profil-section-title">{{ $siteSettings['services_s3_title'] ?? 'Konsultasi Metode & Pelatihan Analis' }}</h2>
+            <p class="profil-body-text">{!! $siteSettings['services_s3_desc'] ?? 'Tingkatkan kompetensi analis laboratorium Anda melalui pelatihan pengoperasian instrumen, interpretasi data spektrum/kromatografi, serta optimasi pemilihan metode uji analitika.' !!}</p>
 
             <div class="row g-3 mt-3">
               <div class="col-md-4">
                 <div class="layanan-feature-card">
                   <div class="profil-stat-num mb-2"><i data-lucide="users"></i></div>
-                  <h3 class="layanan-feature-title">Pelatihan Alat Baru</h3>
-                  <p class="profil-body-text mb-0" style="font-size: 0.88rem;">Sesi workshop langsung (hands-on) di lokasi fasilitas Anda dipandu oleh spesialis aplikasi instrumen.</p>
+                  <h3 class="layanan-feature-title">{{ $siteSettings['services_s3_f1_title'] ?? 'Pelatihan Alat Baru' }}</h3>
+                  <p class="profil-body-text mb-0" style="font-size: 0.88rem;">{{ $siteSettings['services_s3_f1_desc'] ?? 'Sesi workshop langsung (hands-on) di lokasi fasilitas Anda dipandu oleh spesialis aplikasi instrumen.' }}</p>
                 </div>
               </div>
               <div class="col-md-4">
                 <div class="layanan-feature-card">
                   <div class="profil-stat-num mb-2"><i data-lucide="sliders"></i></div>
-                  <h3 class="layanan-feature-title">Optimasi Metode Uji</h3>
-                  <p class="profil-body-text mb-0" style="font-size: 0.88rem;">Panduan pemilihan reagen dan parameter pengujian untuk efisiensi biaya serta akurasi hasil analisis.</p>
+                  <h3 class="layanan-feature-title">{{ $siteSettings['services_s3_f2_title'] ?? 'Optimasi Metode Uji' }}</h3>
+                  <p class="profil-body-text mb-0" style="font-size: 0.88rem;">{{ $siteSettings['services_s3_f2_desc'] ?? 'Panduan pemilihan reagen dan parameter pengujian untuk efisiensi biaya serta akurasi hasil analisis.' }}</p>
                 </div>
               </div>
               <div class="col-md-4">
                 <div class="layanan-feature-card">
                   <div class="profil-stat-num mb-2"><i data-lucide="file-check"></i></div>
-                  <h3 class="layanan-feature-title">Jaminan Mutu (QA/QC)</h3>
-                  <p class="profil-body-text mb-0" style="font-size: 0.88rem;">Pendampingan standarisasi SOP, logbook instrumen, dan penyiapan berkas verifikasi harian.</p>
+                  <h3 class="layanan-feature-title">{{ $siteSettings['services_s3_f3_title'] ?? 'Jaminan Mutu (QA/QC)' }}</h3>
+                  <p class="profil-body-text mb-0" style="font-size: 0.88rem;">{{ $siteSettings['services_s3_f3_desc'] ?? 'Pendampingan standarisasi SOP, logbook instrumen, dan penyiapan berkas verifikasi harian.' }}</p>
                 </div>
               </div>
             </div>
 
             <div class="layanan-cta-strip mt-5">
-              <h3 class="layanan-cta-title">Butuh Sesi Pelatihan In-House?</h3>
-              <p class="profil-body-text mb-4">Ajukan workshop spesifik sesuai jenis instrumen dan modul yang ingin didalami oleh tim laboratorium Anda.</p>
+              <h3 class="layanan-cta-title">{{ $siteSettings['services_s3_cta_title'] ?? 'Butuh Sesi Pelatihan In-House?' }}</h3>
+              <p class="profil-body-text mb-4">{{ $siteSettings['services_s3_cta_desc'] ?? 'Ajukan workshop spesifik sesuai jenis instrumen dan modul yang ingin didalami oleh tim laboratorium Anda.' }}</p>
               <a href="{{ url('/kontak') }}?subjek=consultation" class="nb-btn nb-btn-primary">
                 Hubungi Tim Pelatihan <i data-lucide="arrow-right" class="ms-1"></i>
               </a>

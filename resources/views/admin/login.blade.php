@@ -7,7 +7,8 @@
   <meta name="description" content="Portal administrasi sistem katalog, RFQ, dan manajemen konten PT Prolabios Mitra Analitika.">
 
   <!-- Self-Hosted Typography & Preload -->
-  <link rel="preload" href="{{ asset('fonts/ibm-plex-sans-latin.woff2') }}" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{{ asset('fonts/outfit-latin.woff2') }}" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{{ asset('fonts/dm-sans-latin.woff2') }}" as="font" type="font/woff2" crossorigin>
 
   <!-- Vite Asset Loading (Bundled Bootstrap 5 + Admin Design System) -->
   @vite(['resources/css/admin.css', 'resources/js/admin.js'])

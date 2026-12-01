@@ -25,6 +25,28 @@
 @section('title', $pageTitle)
 @section('page_title', $pageTitle)
 
+@if($section === 'pages')
+@section('admin_styles')
+  <link href="https://cdn.jsdelivr.net/npm/summernote@0.9.0/dist/summernote-lite.min.css" rel="stylesheet">
+  <style>
+    .note-editor.note-frame {
+      border: 1px solid var(--color-border) !important;
+      border-radius: 6px !important;
+      background: #FFFFFF !important;
+    }
+    .note-editor.note-frame .note-toolbar {
+      background: var(--color-surface-2) !important;
+      border-bottom: 1px solid var(--color-border) !important;
+      border-radius: 6px 6px 0 0 !important;
+      padding: 6px 10px !important;
+    }
+    .note-editor.note-frame .note-statusbar {
+      display: none !important;
+    }
+  </style>
+@endsection
+@endif
+
 @section('admin_content')
 <div class="container-fluid px-0">
 
@@ -179,6 +201,10 @@
 @endsection
 
 @section('admin_scripts')
+  @if($section === 'pages')
+    <script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js" @nonce></script>
+    <script src="https://cdn.jsdelivr.net/npm/summernote@0.9.0/dist/summernote-lite.min.js" @nonce></script>
+  @endif
   @if($section)
   <script @nonce>
     function bindPreviewListener(fileInputId, imgPreviewId) {
@@ -266,6 +292,50 @@
         bindUrlListener('site_favicon_url', 'site_favicon_preview');
       @endif
 
+      @if($section === 'pages')
+        if (window.jQuery && $.fn.summernote) {
+          $('.js-summernote-compact').summernote({
+            placeholder: 'Tulis pengantar singkat halaman profil...',
+            tabsize: 2,
+            height: 95,
+            toolbar: [
+              ['font', ['bold', 'italic', 'underline', 'clear']]
+            ]
+          });
+
+          $('.js-summernote-body').summernote({
+            placeholder: 'Tulis deskripsi operasional perusahaan...',
+            tabsize: 2,
+            height: 220,
+            toolbar: [
+              ['font', ['bold', 'italic', 'underline', 'clear']],
+              ['para', ['ul', 'ol', 'paragraph']]
+            ]
+          });
+
+          const syncSummernoteFields = function() {
+            $('.js-summernote-compact, .js-summernote-body').each(function() {
+              if ($(this).data('summernote')) {
+                let html = $(this).summernote('code') || '';
+                const textOnly = $('<div>').html(html).text().trim();
+                if (!textOnly) {
+                  html = '';
+                } else if ($(this).hasClass('js-summernote-compact')) {
+                  // Hapus pembungkus <p> tunggal agar rapi di dalam tag <p class="profil-main-subtitle">
+                  html = html.replace(/^<p>(.*)<\/p>$/is, '$1');
+                }
+                $(this).val(html);
+              }
+            });
+          };
+
+          const pagesForm = document.querySelector('form[action="{{ route('admin.home.update') }}"]');
+          if (pagesForm) {
+            pagesForm.addEventListener('submit', syncSummernoteFields);
+          }
+        }
+      @endif
+
       // Sticky Save Button Trigger: auto-submit the active form
       const saveBtn = document.querySelector('.js-trigger-save-settings');
       if (saveBtn) {
@@ -273,6 +343,7 @@
           const form = document.querySelector('form[action="{{ route('admin.home.update') }}"]');
           if (form) {
             if (form.reportValidity()) {
+              form.dispatchEvent(new Event('submit', { cancelable: true }));
               saveBtn.disabled = true;
               saveBtn.innerHTML = '<span class="spinner-border spinner-border-sm me-1" role="status" aria-hidden="true"></span> Menyimpan...';
               form.submit();

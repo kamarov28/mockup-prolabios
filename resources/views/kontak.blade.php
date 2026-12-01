@@ -52,12 +52,12 @@
         <!-- Contact Form -->
         <div class="col-12 col-lg-8 order-1 order-lg-2">
           <div class="card p-4 p-md-5">
-            <h2 class="profil-section-title mb-3">Kirim Pesan & Pertanyaan</h2>
+            <h2 class="profil-section-title mb-3">{{ $siteSettings['contact_form_title'] ?? 'Kirim Pesan & Pertanyaan' }}</h2>
 
             {{-- RFQ Redirection Notice --}}
             <div class="mb-4 px-3 py-2.5 d-flex align-items-center gap-2 rounded-2" style="background: rgba(166, 23, 28, 0.05); border: 1px solid rgba(166, 23, 28, 0.15); font-size: 0.84rem; color: var(--nb-ink);">
               <i data-lucide="info" style="width: 16px; height: 16px; color: var(--nb-primary);" class="flex-shrink-0"></i>
-              <span>Untuk permintaan penawaran harga resmi institusi (RFQ), ajukan langsung melalui <a href="{{ url('/produk') }}" class="fw-semibold text-decoration-underline" style="color: var(--nb-primary);">Katalog Produk</a>.</span>
+              <span>{{ $siteSettings['contact_rfq_notice'] ?? 'Untuk permintaan penawaran harga resmi institusi (RFQ), ajukan langsung melalui Katalog Produk.' }} <a href="{{ url('/produk') }}" class="fw-semibold text-decoration-underline ms-1" style="color: var(--nb-primary);">Buka Katalog &rarr;</a></span>
             </div>
 
             <form id="contactForm" class="contact-form" action="{{ route('contact.submit', [], false) }}" method="POST" data-recaptcha-key="{{ config('services.recaptcha.site_key') ?? '' }}">
@@ -115,8 +115,8 @@
               <div class="nb-status-icon-box mb-3 mx-auto">
                 <i data-lucide="check-circle-2"></i>
               </div>
-              <h3 class="profil-section-title detail-empty-title mb-2">Pesan Berhasil Terkirim</h3>
-              <p class="profil-body-text mb-4 mx-auto" style="max-width: 500px;">Terima kasih. Pesan Anda sudah diteruskan ke tim representatif kami dan akan direspons via Email/WhatsApp hari ini.</p>
+              <h3 class="profil-section-title detail-empty-title mb-2">{{ $siteSettings['contact_success_title'] ?? 'Pesan Berhasil Terkirim' }}</h3>
+              <p class="profil-body-text mb-4 mx-auto" style="max-width: 500px;">{{ $siteSettings['contact_success_desc'] ?? 'Terima kasih. Pesan Anda sudah diteruskan ke tim representatif kami dan akan direspons via Email/WhatsApp hari ini.' }}</p>
               <a href="{{ url('/') }}" class="nb-btn nb-btn-primary d-inline-flex mx-auto">Kembali ke Beranda <i data-lucide="arrow-right" class="ms-1"></i></a>
             </div>
           </div>

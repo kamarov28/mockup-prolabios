@@ -60,9 +60,9 @@
           <div id="visi-misi" class="mb-5">
             <div class="mb-4">
               <span class="profil-section-label">Standar Layanan</span>
-              <h2 class="profil-section-title">3 Komitmen Operasional Kami</h2>
+              <h2 class="profil-section-title">{{ $siteSettings['profil_commitments_title'] ?? '3 Komitmen Operasional Kami' }}</h2>
               <p class="profil-body-text text-muted">
-                Standar kerja harian tim Prolabios dalam mengawal pengadaan material uji Anda.
+                {{ $siteSettings['profil_commitments_sub'] ?? 'Standar kerja harian tim Prolabios dalam mengawal pengadaan material uji Anda.' }}
               </p>
             </div>
 
@@ -73,9 +73,9 @@
                     <span class="nb-badge-sm">01. MUTU &amp; LOT</span>
                     <i data-lucide="clipboard-check" class="text-primary fs-5"></i>
                   </div>
-                  <h4 class="profil-mission-title">Ketertelusuran Batch</h4>
+                  <h4 class="profil-mission-title">{{ $siteSettings['profil_commit_1_title'] ?? 'Ketertelusuran Batch' }}</h4>
                   <p class="profil-body-text mb-0" style="font-size: 0.88rem;">
-                    Seluruh reagen dan media memiliki masa kedaluwarsa panjang serta COA spesifik nomor lot untuk kebutuhan akreditasi ISO 17025.
+                    {{ $siteSettings['profil_commit_1_desc'] ?? 'Seluruh reagen dan media memiliki masa kedaluwarsa panjang serta COA spesifik nomor lot untuk kebutuhan akreditasi ISO 17025.' }}
                   </p>
                 </div>
               </div>
@@ -86,9 +86,9 @@
                     <span class="nb-badge-sm">02. LOGISTIK</span>
                     <i data-lucide="truck" class="text-primary fs-5"></i>
                   </div>
-                  <h4 class="profil-mission-title">Proteksi Pengiriman</h4>
+                  <h4 class="profil-mission-title">{{ $siteSettings['profil_commit_2_title'] ?? 'Proteksi Pengiriman' }}</h4>
                   <p class="profil-body-text mb-0" style="font-size: 0.88rem;">
-                    Pengemasan khusus untuk material cairan, glassware kaca presisi, dan kotak berinsulasi pendingin untuk produk termo-labil.
+                    {{ $siteSettings['profil_commit_2_desc'] ?? 'Pengemasan khusus untuk material cairan, glassware kaca presisi, dan kotak berinsulasi pendingin untuk produk termo-labil.' }}
                   </p>
                 </div>
               </div>
@@ -99,9 +99,9 @@
                     <span class="nb-badge-sm">03. TEKNIS</span>
                     <i data-lucide="headset" class="text-primary fs-5"></i>
                   </div>
-                  <h4 class="profil-mission-title">Dukungan Aplikasi</h4>
+                  <h4 class="profil-mission-title">{{ $siteSettings['profil_commit_3_title'] ?? 'Dukungan Aplikasi' }}</h4>
                   <p class="profil-body-text mb-0" style="font-size: 0.88rem;">
-                    Pendampingan pemilihan formulasi media yang cocok dengan metode uji SNI, AOAC, atau Farmakope Indonesia.
+                    {{ $siteSettings['profil_commit_3_desc'] ?? 'Pendampingan pemilihan formulasi media yang cocok dengan metode uji SNI, AOAC, atau Farmakope Indonesia.' }}
                   </p>
                 </div>
               </div>
@@ -112,9 +112,9 @@
           <div class="mb-5">
             <div class="mb-4">
               <span class="profil-section-label">Nilai Inti</span>
-              <h2 class="profil-section-title">Nilai-Nilai P-R-O</h2>
+              <h2 class="profil-section-title">{{ $siteSettings['profil_values_title'] ?? 'Nilai-Nilai P-R-O' }}</h2>
               <p class="profil-body-text text-muted">
-                Tiga pilar karakter kerja yang membentuk budaya pelayanan PT. Prolabios Mitra Analitika.
+                {{ $siteSettings['profil_values_sub'] ?? 'Tiga pilar karakter kerja yang membentuk budaya pelayanan PT. Prolabios Mitra Analitika.' }}
               </p>
             </div>
 
@@ -125,7 +125,7 @@
                   <div class="profil-value-letter-wrap letter-p">P</div>
                   <h3 class="profil-value-title">Professional</h3>
                   <p class="profil-body-text flex-grow-1" style="font-size: 0.9rem;">
-                    Menunjukkan tingkat keahlian teknis yang tinggi, integritas moral, serta standar operasional profesional dalam melayani setiap mitra industri maupun institusi pendidikan.
+                    {{ $siteSettings['profil_val_p_desc'] ?? 'Menunjukkan tingkat keahlian teknis yang tinggi, integritas moral, serta standar operasional profesional dalam melayani setiap mitra industri maupun institusi pendidikan.' }}
                   </p>
                   <div class="pt-3 nb-card-foot text-muted small" style="font-weight: 600;">
                     <i data-lucide="check-circle-2" class="text-primary me-1"></i> Integritas &amp; Mutu
@@ -139,7 +139,7 @@
                   <div class="profil-value-letter-wrap letter-r">R</div>
                   <h3 class="profil-value-title">Robust</h3>
                   <p class="profil-body-text flex-grow-1" style="font-size: 0.9rem;">
-                    Tangguh dan sigap menghadapi tantangan distribusi rantai pasok untuk memastikan ketersediaan barang dan stabilitas kualitas reagen yang kami kirimkan.
+                    {{ $siteSettings['profil_val_r_desc'] ?? 'Tangguh dan sigap menghadapi tantangan distribusi rantai pasok untuk memastikan ketersediaan barang dan stabilitas kualitas reagen yang kami kirimkan.' }}
                   </p>
                   <div class="pt-3 nb-card-foot text-muted small" style="font-weight: 600;">
                     <i data-lucide="check-circle-2" class="text-primary me-1"></i> Rantai Pasok Kuat
@@ -153,7 +153,7 @@
                   <div class="profil-value-letter-wrap letter-o">O</div>
                   <h3 class="profil-value-title">Offering the Best</h3>
                   <p class="profil-body-text flex-grow-1" style="font-size: 0.9rem;">
-                    Berkomitmen menghadirkan produk-produk terbaik dari prinsipal berkelas dunia serta solusi menyeluruh demi memajukan kemampuan riset lab Anda.
+                    {{ $siteSettings['profil_val_o_desc'] ?? 'Berkomitmen menghadirkan produk-produk terbaik dari prinsipal berkelas dunia serta solusi menyeluruh demi memajukan kemampuan riset lab Anda.' }}
                   </p>
                   <div class="pt-3 nb-card-foot text-muted small" style="font-weight: 600;">
                     <i data-lucide="check-circle-2" class="text-primary me-1"></i> Solusi Terdepan
@@ -167,10 +167,10 @@
           <div class="profil-trust-box">
             <div class="d-flex align-items-center gap-2 mb-3">
               <i data-lucide="shield-alert" class="text-primary fs-4"></i>
-              <h3 class="profil-section-title m-0 fs-5">Standar Regulasi &amp; Jaminan Distribusi</h3>
+              <h3 class="profil-section-title m-0 fs-5">{{ $siteSettings['profil_reg_title'] ?? 'Standar Regulasi & Jaminan Distribusi' }}</h3>
             </div>
             <p class="profil-body-text mb-3" style="font-size: 0.92rem;">
-              Setiap produk instrumen, media kultur, dan reagen diagnostik yang kami distribusikan melewati tahapan verifikasi ketat untuk menjamin kesesuaian dengan ketentuan regulasi di Indonesia:
+              {{ $siteSettings['profil_reg_desc'] ?? 'Setiap produk instrumen, media kultur, dan reagen diagnostik yang kami distribusikan melewati tahapan verifikasi ketat untuk menjamin kesesuaian dengan ketentuan regulasi di Indonesia:' }}
             </p>
             <div class="row g-3">
               <div class="col-sm-6">
@@ -230,19 +230,19 @@
                 </tr>
                 <tr>
                   <th>Sektor</th>
-                  <td>Distributor Alat Lab &amp; Reagen Mikrobiologi</td>
+                  <td>{{ $siteSettings['profil_info_sector'] ?? 'Distributor Alat Lab & Reagen Mikrobiologi' }}</td>
                 </tr>
                 <tr>
                   <th>Slogan</th>
-                  <td><em>"Professional, Robust, Offering the best"</em></td>
+                  <td><em>{{ $siteSettings['profil_info_slogan'] ?? '"Professional, Robust, Offering the best"' }}</em></td>
                 </tr>
                 <tr>
                   <th>Cakupan</th>
-                  <td>Pengiriman ke Seluruh Indonesia</td>
+                  <td>{{ $siteSettings['profil_info_coverage'] ?? 'Pengiriman ke Seluruh Indonesia' }}</td>
                 </tr>
                 <tr>
                   <th>Layanan</th>
-                  <td>Distribusi, Konsultasi, Purna Jual &amp; Kalibrasi</td>
+                  <td>{{ $siteSettings['profil_info_services'] ?? 'Distribusi, Konsultasi, Purna Jual & Kalibrasi' }}</td>
                 </tr>
               </tbody>
             </table>

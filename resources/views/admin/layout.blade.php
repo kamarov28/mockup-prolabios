@@ -16,7 +16,8 @@
   <link rel="apple-touch-icon" href="{{ asset('images/favicon.png') }}">
 
   <!-- Self-Hosted Typography & Preload -->
-  <link rel="preload" href="{{ asset('fonts/ibm-plex-sans-latin.woff2') }}" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{{ asset('fonts/outfit-latin.woff2') }}" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{{ asset('fonts/dm-sans-latin.woff2') }}" as="font" type="font/woff2" crossorigin>
 
   <!-- Admin Design System & Scripts via Vite (Bundled Bootstrap 5 + SweetAlert2 + Lucide) -->
   @vite(['resources/css/admin.css', 'resources/js/admin.js'])
