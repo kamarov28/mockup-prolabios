@@ -840,3 +840,8 @@ p a:not(.nb-btn):not(.btn):not([class*="btn"]):not(.dash-item-link):not(.editori
   }
 }
 
+/* ── Batch 1: M3 Expressive Cookie Consent Banner ────────────────────────── */
+.cookie-consent-banner {
+  border-radius: 22px 10px 22px 10px !important;
+  box-shadow: 0 16px 36px -10px rgba(15, 23, 42, 0.16) !important;
+}

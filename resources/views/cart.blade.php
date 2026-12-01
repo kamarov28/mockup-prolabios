@@ -49,7 +49,7 @@
     </div>
 
     <!-- Recovery Banner (When server cart is empty but browser localStorage has backup) -->
-    <div id="cart-recovery-banner" class="alert alert-info border-0 rounded-0 mb-4 d-none" style="background: rgba(14, 116, 144, 0.08); border-left: 4px solid #0891b2 !important; color: #0e7490;">
+    <div id="cart-recovery-banner" class="alert alert-info border-0 rounded-4 mb-4 d-none" style="background: rgba(14, 116, 144, 0.08); border-left: 4px solid #0891b2 !important; color: #0e7490;">
       <div class="d-flex flex-wrap align-items-center justify-content-between gap-3">
         <div class="d-flex align-items-center gap-2">
           <i data-lucide="history" style="width: 20px; height: 20px;" class="flex-shrink-0"></i>
@@ -70,14 +70,14 @@
 
     <!-- Alerts -->
     @if(session('success'))
-      <div class="alert alert-success bg-success bg-opacity-10 text-success border-success border-opacity-20 alert-dismissible fade show rounded-0 mb-4" role="alert">
+      <div class="alert alert-success bg-success bg-opacity-10 text-success border-success border-opacity-20 alert-dismissible fade show rounded-4 mb-4" role="alert">
         <i data-lucide="check-circle-2" class="me-2"></i> {{ session('success') }}
         <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Tutup"></button>
       </div>
     @endif
 
     @if(session('error'))
-      <div class="alert alert-danger bg-danger bg-opacity-10 text-danger border-danger border-opacity-20 alert-dismissible fade show rounded-0 mb-4" role="alert">
+      <div class="alert alert-danger bg-danger bg-opacity-10 text-danger border-danger border-opacity-20 alert-dismissible fade show rounded-4 mb-4" role="alert">
         <i data-lucide="alert-triangle" class="me-2"></i> {{ session('error') }}
         <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Tutup"></button>
       </div>
@@ -223,7 +223,7 @@
               {{ $totalEstimate > 0 ? 'Rp ' . number_format($totalEstimate, 0, ',', '.') : 'Konfirmasi SPH' }}
             </strong>
           </div>
-          <a href="{{ route('rfq.checkout') }}" class="nb-btn nb-btn-primary py-2 px-3 text-nowrap" style="font-size: 0.85rem; border-radius: 6px;">
+          <a href="{{ route('rfq.checkout') }}" class="nb-btn nb-btn-primary py-2 px-3 text-nowrap" style="font-size: 0.85rem;">
             Lanjut RFQ <i data-lucide="arrow-right" class="ms-1"></i>
           </a>
         </div>

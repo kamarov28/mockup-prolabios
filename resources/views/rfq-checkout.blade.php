@@ -14,7 +14,7 @@
       </div>
 
       @if($errors->any())
-        <div class="alert alert-danger bg-danger bg-opacity-10 text-danger border-danger border-opacity-20 alert-dismissible fade show rounded-0 mb-4" role="alert">
+        <div class="alert alert-danger bg-danger bg-opacity-10 text-danger border-danger border-opacity-20 alert-dismissible fade show rounded-4 mb-4" role="alert">
           <ul class="mb-0 ps-3">
             @foreach($errors->all() as $err)
               <li>{{ $err }}</li>

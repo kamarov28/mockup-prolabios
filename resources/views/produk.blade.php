@@ -86,7 +86,7 @@
 
               <!-- 2. High-Density Laboratory Catalog Table -->
               <div class="catalog-table-panel d-none">
-                <div class="table-responsive card border-0 shadow-none" style="border: var(--nb-border) !important; border-radius: var(--nb-radius-lg); overflow: hidden; background: var(--nb-card);">
+                <div class="table-responsive card border-0 shadow-none" style="border: var(--nb-border) !important; border-radius: 26px 10px 26px 10px; overflow: hidden; background: var(--nb-card);">
                   <table class="table align-middle mb-0 catalog-precision-table">
                     <thead>
                       <tr>
@@ -152,11 +152,11 @@
                                 <input type="hidden" name="id" value="{{ $prod['id'] ?? '' }}">
                                 <input type="hidden" name="title" value="{{ $prod['title'] }}">
                                 <input type="hidden" name="quantity" value="1">
-                                <button type="submit" class="nb-btn nb-btn-primary py-1 px-2" style="font-size: 0.78rem; border-radius: 6px;" title="Tambahkan ke Pengajuan Penawaran">
+                                <button type="submit" class="nb-btn nb-btn-primary py-1 px-2" style="font-size: 0.78rem;" title="Tambahkan ke Pengajuan Penawaran">
                                   <i data-lucide="plus" style="width: 13px; height: 13px;"></i> RFQ
                                 </button>
                               </form>
-                              <a href="{{ $cardUrl }}" class="nb-btn nb-btn-ghost py-1 px-2 text-decoration-none" style="font-size: 0.78rem; border-radius: 6px;" title="Lihat Spesifikasi Lengkap">
+                              <a href="{{ $cardUrl }}" class="nb-btn nb-btn-ghost py-1 px-2 text-decoration-none" style="font-size: 0.78rem;" title="Lihat Spesifikasi Lengkap">
                                 <i data-lucide="arrow-right" style="width: 13px; height: 13px;"></i>
                               </a>
                             </div>
@@ -168,7 +168,7 @@
                 </div>
               </div>
             @else
-              <div class="col-12 text-center p-5 card border-0" style="border: var(--nb-border) !important; border-radius: var(--nb-radius-lg);">
+              <div class="col-12 text-center p-5 card border-0" style="border: var(--nb-border) !important; border-radius: 28px 10px 28px 10px;">
                 <i data-lucide="package-search" style="width: 48px; height: 48px; color: var(--nb-muted); display: block; margin: 0 auto 16px;"></i>
                 <h3 class="fs-5 fw-bold" style="color: var(--nb-ink); font-family: var(--font-display);">{{ $siteSettings['products_empty_title'] ?? 'Produk Tidak Ditemukan' }}</h3>
                 <p class="text-muted mb-4" style="max-width: 520px; margin-inline: auto; font-size: 0.92rem;">

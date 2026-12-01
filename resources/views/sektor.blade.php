@@ -203,7 +203,7 @@
 
               <div id="sektor-pagination-or-empty">
                 @if(!$hasProducts)
-                  <div class="card p-5 d-flex flex-column align-items-center justify-content-center text-center mt-3" style="background: var(--nb-card); border: var(--nb-border); border-radius: var(--nb-radius-lg); box-shadow: var(--nb-shadow-sm);">
+                  <div class="card p-5 d-flex flex-column align-items-center justify-content-center text-center mt-3" style="background: var(--nb-card); border: var(--nb-border); box-shadow: var(--nb-shadow-sm);">
                     <div class="mb-3 d-flex align-items-center justify-content-center" style="width: 56px; height: 56px; border-radius: 50%; background: var(--nb-bg-soft, #F8FAFC); border: 1px solid #E2E8F0;">
                       <i data-lucide="inbox" style="width: 28px; height: 28px; color: var(--nb-muted, #94A3B8); stroke-width: 1.5;"></i>
                     </div>

@@ -22,12 +22,12 @@
     </div>
 
     @if(session('success'))
-      <div class="alert alert-success mb-4" role="alert" style="font-size: 0.85rem; border-radius: 6px;">
+      <div class="alert alert-success mb-4" role="alert" style="font-size: 0.85rem; border-radius: 14px;">
         {{ session('success') }}
       </div>
     @endif
 
-    <div class="card p-4 p-md-5 border-0" style="background: #FFFFFF; border: 1px solid #E2E8F0 !important; border-radius: 12px; box-shadow: 0 4px 20px rgba(15, 23, 42, 0.05);">
+    <div class="card p-4 p-md-5 border-0" style="background: #FFFFFF; border: 1px solid #E2E8F0 !important; border-radius: 32px 12px 32px 12px; box-shadow: 0 4px 20px rgba(15, 23, 42, 0.05);">
 
       <form action="{{ route('newsletter.account.update') }}" method="POST">
         @csrf

@@ -65,7 +65,7 @@
   <section class="section-main detail-product-page">
     <div class="container">
       @if(session('success'))
-        <div class="alert alert-success bg-success bg-opacity-10 text-success border-success border-opacity-20 alert-dismissible fade show rounded-0 mb-4" role="alert">
+        <div class="alert alert-success bg-success bg-opacity-10 text-success border-success border-opacity-20 alert-dismissible fade show rounded-4 mb-4" role="alert">
           <i data-lucide="check-circle-2" class="me-2"></i> {{ session('success') }}
           <a href="{{ route('cart.index') }}" class="fw-bold text-success text-decoration-underline ms-2">Buka Keranjang Pengajuan &rarr;</a>
           <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Tutup"></button>
@@ -298,13 +298,13 @@
                         </div>
                       </div>
 
-                      <button type="submit" class="nb-btn nb-btn-primary flex-grow-1 detail-add-btn" style="height: 48px; border-radius: 8px; font-weight: 600;" aria-label="Tambah {{ $product['title'] }} ke keranjang penawaran" title="Tambah ke Keranjang Penawaran">
+                      <button type="submit" class="nb-btn nb-btn-primary flex-grow-1 detail-add-btn" style="height: 48px; font-weight: 600;" aria-label="Tambah {{ $product['title'] }} ke keranjang penawaran" title="Tambah ke Keranjang Penawaran">
                         <i data-lucide="shopping-cart" class="me-2"></i>
                         <span class="d-none d-xxl-inline">Tambah ke Keranjang Penawaran</span>
                         <span class="d-inline d-xxl-none">Tambah ke RFQ</span>
                       </button>
 
-                      <a href="tel:{{ preg_replace('/[^0-9+]/', '', $siteSettings['contact_phone_marketing'] ?? '02138741447') }}" class="nb-btn nb-btn-ghost detail-wa-btn" style="height: 48px; border-radius: 8px; font-weight: 600;" title="Hubungi Telepon Kantor">
+                      <a href="tel:{{ preg_replace('/[^0-9+]/', '', $siteSettings['contact_phone_marketing'] ?? '02138741447') }}" class="nb-btn nb-btn-ghost detail-wa-btn" style="height: 48px; font-weight: 600;" title="Hubungi Telepon Kantor">
                         <i data-lucide="phone" class="me-1"></i> Hubungi Kantor
                       </a>
                     </div>
@@ -416,7 +416,7 @@
                     <span class="text-success fw-medium">Ready Indefinite</span>
                   </div>
                 </div>
-                <button type="button" id="btn-sticky-add-cart" class="nb-btn nb-btn-primary flex-shrink-0" style="height: 38px; padding: 0.35rem 0.85rem; font-size: 0.82rem; border-radius: 6px;">
+                <button type="button" id="btn-sticky-add-cart" class="nb-btn nb-btn-primary flex-shrink-0" style="height: 38px; padding: 0.35rem 0.85rem; font-size: 0.82rem;">
                   <i data-lucide="shopping-cart"></i> Tambah
                 </button>
               </div>

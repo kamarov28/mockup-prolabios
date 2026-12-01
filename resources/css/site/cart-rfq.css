@@ -322,3 +322,63 @@
     padding: 1.5rem !important;
   }
 }
+
+/* ── Batch 4: M3 Expressive Cart & RFQ Flow ──────────────────────────────── */
+.cart-stepper-wrap {
+  border-radius: 24px 10px 24px 10px !important;
+}
+
+.cart-item-card {
+  border-radius: 24px 10px 24px 10px !important;
+  transition:
+    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    border-radius 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.28s ease,
+    border-color 0.25s ease !important;
+}
+
+.cart-item-card:nth-child(even) {
+  border-radius: 10px 24px 10px 24px !important;
+}
+
+.cart-item-card:hover {
+  transform: translateY(-2px);
+  border-radius: 14px 22px 14px 22px !important;
+  box-shadow: 0 12px 26px -12px rgba(15, 23, 42, 0.1) !important;
+}
+
+.cart-item-card:nth-child(even):hover {
+  border-radius: 22px 14px 22px 14px !important;
+}
+
+.cart-img-box {
+  border-radius: 16px 8px 16px 8px !important;
+}
+
+.cart-sidebar-panel {
+  border-radius: 28px 12px 28px 12px !important;
+}
+
+.rfq-info-box,
+.rfq-trust-box {
+  border-radius: 18px 8px 18px 8px !important;
+}
+
+.rfq-details-box {
+  border-radius: 22px 10px 22px 10px !important;
+}
+
+.rfq-success-card,
+.cart-empty-card {
+  border-radius: 34px 14px 34px 14px !important;
+}
+
+.rfq-primary-btn,
+.rfq-secondary-btn,
+.cart-clear-btn {
+  border-radius: 999px !important;
+}
+
+.cart-remove-btn {
+  border-radius: 14px 6px 14px 6px !important;
+}

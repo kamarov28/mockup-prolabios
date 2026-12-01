@@ -1496,7 +1496,7 @@ tr:hover td.table-col-catalog {
   height: 215px;
   border-bottom: none !important;
   background: #F1F5F9;
-  transition: border-radius 0.38s cubic-bezier(0.2, 0.9, 0.3, 1);
+  transition: border-radius 0.42s cubic-bezier(0.22, 1, 0.36, 1) !important;
 }
 
 .blog-card--m3 .blog-card-img-wrap img {
@@ -1519,7 +1519,7 @@ tr:hover td.table-col-catalog {
 
 /* Shape 2: Soft Editorial Arch */
 .blog-card--m3.m3-shape-arch .blog-card-img-wrap {
-  border-radius: 999px 999px 18px 18px;
+  border-radius: 108px 108px 18px 18px;
 }
 .blog-card--m3.m3-shape-arch:hover .blog-card-img-wrap {
   border-radius: 48px 48px 20px 20px;
@@ -1747,4 +1747,115 @@ tr:hover td.table-col-catalog {
 .product-card .nb-card-btn--rfq:hover svg,
 .product-card .nb-card-btn--rfq:hover i {
   transform: rotate(90deg);
+}
+
+/* ── Batch 3: M3 Expressive Detail Produk, Katalog & Detail Artikel ────────── */
+.detail-product-img-wrap {
+  border-radius: 16px 40px 16px 16px !important;
+  border: 1px solid #E2E8F0 !important;
+  background: #FAFBFD !important;
+  transition: border-color 0.25s ease, box-shadow 0.28s ease !important;
+}
+
+.detail-product-img-wrap:hover {
+  border-color: #CBD5E1 !important;
+  box-shadow: 0 14px 30px -14px rgba(15, 23, 42, 0.1) !important;
+}
+
+.detail-spec-card {
+  border-radius: 16px 40px 16px 16px !important;
+  border: 1px solid #E2E8F0 !important;
+  box-shadow: 0 4px 18px -6px rgba(15, 23, 42, 0.05) !important;
+}
+
+.detail-principal-card {
+  border-radius: 22px 10px 22px 10px !important;
+  transition:
+    transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    border-radius 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.25s ease,
+    box-shadow 0.25s ease !important;
+}
+
+.detail-principal-card:hover {
+  transform: translateY(-2px);
+  border-radius: 10px 22px 10px 22px !important;
+  box-shadow: 0 10px 22px -10px rgba(15, 23, 42, 0.09) !important;
+}
+
+.detail-principal-logo-box {
+  border-radius: 12px 6px 12px 6px !important;
+}
+
+.detail-indent-notice {
+  border-radius: 18px 8px 18px 8px !important;
+}
+
+.gallery-thumb {
+  border-radius: 14px 6px 14px 6px !important;
+}
+
+.lightbox-image-wrapper {
+  border-radius: 26px 12px 26px 12px !important;
+}
+
+/* Detail Page Split-Pill Action Pair */
+.detail-add-btn {
+  border-radius: 999px 10px 10px 999px !important;
+}
+
+.detail-add-btn:hover {
+  border-radius: 999px !important;
+}
+
+.detail-wa-btn {
+  border-radius: 10px 999px 999px 10px !important;
+  background: #E8EEF5 !important;
+  border: none !important;
+  color: #1E293B !important;
+}
+
+.detail-wa-btn:hover {
+  border-radius: 999px !important;
+  background: #DCE4EE !important;
+  color: #0F172A !important;
+}
+
+/* Catalog Controls, Sidebar Cards & Blog Detail */
+.catalog-view-switcher {
+  border-radius: 999px !important;
+  padding: 4px !important;
+}
+
+.catalog-view-toggle {
+  border-radius: 999px !important;
+}
+
+.produk-search-wrap input {
+  border-radius: 999px !important;
+}
+
+.catalog-filter-toggle-btn {
+  border-radius: 999px !important;
+}
+
+.blog-detail-card,
+.editorial-page-header + section .col-lg-4 > .card,
+.editorial-page-header + section .col-lg-3 > .card {
+  border-radius: 28px 10px 28px 10px !important;
+  border: 1px solid #E2E8F0 !important;
+  box-shadow: 0 4px 18px -6px rgba(15, 23, 42, 0.05) !important;
+}
+
+.blog-recent-item {
+  border-radius: 18px 8px 18px 8px !important;
+  transition:
+    transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    border-radius 0.35s ease,
+    background-color 0.2s ease !important;
+}
+
+.blog-recent-item:hover {
+  transform: translateX(3px);
+  border-radius: 8px 18px 8px 18px !important;
 }

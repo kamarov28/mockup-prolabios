@@ -854,3 +854,52 @@ input[type=number].hide-spinner {
     min-height: 36px !important;
   }
 }
+
+/* ── Batch 1: M3 Expressive Global Buttons & Badges ───────────────────────── */
+.nb-btn {
+  border-radius: 999px !important;
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease,
+    border-color 0.25s ease,
+    transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.25s ease !important;
+}
+
+.nb-btn:hover {
+  transform: translateY(-1px);
+}
+
+.nb-btn:active {
+  transform: translateY(0);
+}
+
+.nb-badge,
+.nb-badge-sm {
+  border-radius: 999px !important;
+}
+
+/* ── Batch 4: M3 Expressive Choice Cards, Steppers & Empty States ────────── */
+.sector-choice-card {
+  border-radius: 22px 8px 22px 8px !important;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-radius 0.35s ease, border-color 0.25s ease !important;
+}
+
+.sector-choice-card:hover {
+  transform: translateY(-2px);
+  border-radius: 8px 22px 8px 22px !important;
+}
+
+.sector-choice-overlay {
+  border-radius: 20px 6px 20px 6px !important;
+}
+
+.empty-state-card {
+  border-radius: 32px 12px 32px 12px !important;
+}
+
+.nb-stepper-wrap,
+.b2b-qty-pill {
+  border-radius: 999px !important;
+  overflow: hidden;
+}

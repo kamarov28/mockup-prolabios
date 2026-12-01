@@ -458,3 +458,12 @@ a.editorial-side-card:hover {
     transform: none !important;
   }
 }
+
+/* ── Batch 1: M3 Expressive Search Overlay Card ──────────────────────────── */
+.search-modal-card {
+  border-radius: 28px 12px 28px 12px !important;
+}
+
+.search-input-box input#search-overlay-input {
+  border-radius: 999px !important;
+}

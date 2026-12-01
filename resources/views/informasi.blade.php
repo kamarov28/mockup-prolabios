@@ -86,10 +86,10 @@
                       {{ $siteSettings['info_detail_cta_desc'] ?? 'PT. Prolabios Mitra Analitika melayani suplai media mikrobiologi siap pakai, reagen analitika (USP/EP), indikator sterilisasi, serta instrumen preparasi lab bergaransi resmi prinsipal dengan fasilitas cold-chain di Indonesia.' }}
                     </p>
                     <div class="d-flex flex-wrap gap-2">
-                      <a href="{{ url('/produk') }}" class="nb-btn nb-btn-primary py-1 px-3 text-decoration-none" style="font-size: 0.8rem; border-radius: 4px;">
+                      <a href="{{ url('/produk') }}" class="nb-btn nb-btn-primary py-1 px-3 text-decoration-none" style="font-size: 0.8rem;">
                         <i data-lucide="package" style="width: 13px; height: 13px;"></i> Jelajahi Katalog Produk
                       </a>
-                      <a href="{{ url('/kontak') }}" class="nb-btn nb-btn-ghost py-1 px-3 text-decoration-none" style="font-size: 0.8rem; border-radius: 4px;">
+                      <a href="{{ url('/kontak') }}" class="nb-btn nb-btn-ghost py-1 px-3 text-decoration-none" style="font-size: 0.8rem;">
                         <i data-lucide="phone" style="width: 13px; height: 13px;"></i> Kontak Dukungan Teknis
                       </a>
                     </div>
@@ -250,7 +250,7 @@
             </div>
 
             <!-- Official Office Landline Info Box (Corporate Policy Compliance) -->
-            <div class="card p-4 border-0" style="background: #FFFFFF; border: 1px solid #E2E8F0 !important; border-radius: var(--nb-radius-lg); box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);">
+            <div class="card p-4 border-0" style="background: #FFFFFF; border: 1px solid #E2E8F0 !important; border-radius: 28px 10px 28px 10px; box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);">
               <div class="d-flex align-items-center gap-2 mb-2 pb-2 border-bottom" style="border-color: #F1F5F9 !important;">
                 <div class="d-flex align-items-center justify-content-center" style="width: 28px; height: 28px; border-radius: 6px; background: rgba(166, 23, 28, 0.08); color: var(--nb-primary, #A6171C);">
                   <i data-lucide="headphones" style="width: 15px; height: 15px;"></i>

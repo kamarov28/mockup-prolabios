@@ -41,7 +41,7 @@
           </div>
 
           <!-- Document Card Container -->
-          <div class="card p-4 p-md-5 border-0 shadow-sm" style="border: 1px solid var(--color-border) !important; border-radius: 12px; background: #FFFFFF;">
+          <div class="card p-4 p-md-5 border-0 shadow-sm" style="border: 1px solid var(--color-border) !important; border-radius: 32px 12px 32px 12px; background: #FFFFFF;">
 
             <!-- ============================================================== -->
             <!-- PANEL 1: KEBIJAKAN PRIVASI                                     -->
