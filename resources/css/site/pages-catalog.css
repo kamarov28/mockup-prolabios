@@ -1635,3 +1635,116 @@ tr:hover td.table-col-catalog {
 .blog-card--m3:hover .blog-card-readmore svg {
   transform: translate(2px, -2px);
 }
+
+/* ── Product Cards: Single-Corner Sweep (Distinct from Editorial, Full Visibility) ── */
+.product-card {
+  border-radius: 14px 34px 14px 14px !important;
+  border: 1px solid #E2E8F0 !important;
+  background: #FFFFFF !important;
+  box-shadow: 0 2px 10px -4px rgba(15, 23, 42, 0.04) !important;
+  transition:
+    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.28s ease,
+    border-color 0.25s ease !important;
+}
+
+.product-card:hover {
+  transform: translateY(-4px);
+  border-color: #CBD5E1 !important;
+  box-shadow: 0 16px 32px -14px rgba(15, 23, 42, 0.12) !important;
+}
+
+.product-card .img-wrap {
+  margin: 8px 8px 0 !important;
+  height: 188px !important;
+  padding: 14px !important;
+  background-color: #FAFBFD !important;
+  border: 1px solid #F1F5F9 !important;
+  border-radius: 10px 28px 12px 12px !important;
+  transition: background-color 0.25s ease, border-color 0.25s ease;
+}
+
+.product-card:hover .img-wrap {
+  background-color: #FFFFFF !important;
+  border-color: #E2E8F0 !important;
+}
+
+.product-card .img-wrap img {
+  object-fit: contain !important;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
+.product-card:hover .img-wrap img {
+  transform: scale(1.045);
+}
+
+.product-card .product-badge {
+  top: 10px !important;
+  left: 10px !important;
+  border-radius: 999px !important;
+}
+
+/* ── Product Card Action Buttons: M3 Expressive Split-Pill + Hover Morph ─── */
+.product-card .nb-card-foot {
+  gap: 6px !important;
+  padding-top: 0.9rem !important;
+}
+
+.product-card .nb-card-btn {
+  height: 40px !important;
+  font-weight: 600 !important;
+  font-size: 0.82rem !important;
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease,
+    border-color 0.25s ease,
+    border-radius 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.25s ease !important;
+}
+
+.product-card .nb-card-btn svg,
+.product-card .nb-card-btn i {
+  width: 15px !important;
+  height: 15px !important;
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* Detail (Left Half of Split Pill) */
+.product-card .nb-card-btn--detail {
+  border-radius: 999px 8px 8px 999px !important;
+  background: #E8EEF5 !important;
+  border: none !important;
+  color: #1E293B !important;
+}
+
+.product-card .nb-card-btn--detail:hover {
+  border-radius: 999px !important;
+  background: #DCE4EE !important;
+  color: #0F172A !important;
+}
+
+.product-card .nb-card-btn--detail:hover svg,
+.product-card .nb-card-btn--detail:hover i {
+  transform: translateX(3px);
+}
+
+/* + RFQ (Right Half of Split Pill) */
+.product-card .nb-card-btn--rfq {
+  border-radius: 8px 999px 999px 8px !important;
+  background: var(--nb-primary, #A6171C) !important;
+  border: 1px solid transparent !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 4px 12px -4px rgba(166, 23, 28, 0.45) !important;
+}
+
+.product-card .nb-card-btn--rfq:hover {
+  border-radius: 999px !important;
+  background: var(--nb-primary-dark, #881216) !important;
+  box-shadow: 0 8px 18px -4px rgba(166, 23, 28, 0.55) !important;
+}
+
+.product-card .nb-card-btn--rfq:hover svg,
+.product-card .nb-card-btn--rfq:hover i {
+  transform: rotate(90deg);
+}

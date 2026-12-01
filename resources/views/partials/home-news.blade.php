@@ -36,16 +36,17 @@
           <div class="col-lg-7">
             <article class="editorial-featured-card h-100 d-flex flex-column">
               <!-- Thumbnail -->
-              <div class="editorial-featured-thumb">
+              <a href="{{ url('/informasi/' . $leadPost['slug']) }}" class="editorial-featured-thumb d-block text-decoration-none" aria-label="{{ $leadPost['title'] }}">
                 <img
                   src="{{ $leadImage }}"
                   alt="{{ $leadPost['title'] }}"
                   width="600"
-                  height="220"
+                  height="240"
                   loading="lazy"
                   decoding="async"
                 >
-              </div>
+                <span class="editorial-thumb-pill">{{ $leadPost['category'] ?? 'Berita' }}</span>
+              </a>
 
               <!-- Body -->
               <div class="editorial-featured-body d-flex flex-column flex-grow-1">
@@ -96,7 +97,7 @@
                     {{ $pDateRaw }}
                   </span>
                 </div>
-                <i data-lucide="arrow-right" class="text-muted editorial-card-arrow"></i>
+                <span class="editorial-side-arrow-wrap"><i data-lucide="arrow-up-right" class="editorial-card-arrow"></i></span>
               </div>
 
               <h4 class="editorial-list-title mb-0">

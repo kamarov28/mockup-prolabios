@@ -67,7 +67,7 @@
     <div class="hitech-tab-panels">
       @foreach($sectors as $id => $sec)
         <div class="hitech-tab-panel {{ $loop->first ? 'active' : '' }}" id="panel-{{ $id }}" role="tabpanel" aria-labelledby="tab-{{ $id }}" tabindex="0">
-          <div class="card p-4 p-md-5 single-sector-card" style="border: 1px solid #E5E7EB; border-radius: 12px; background: #FFFFFF; box-shadow: 0 1px 3px rgba(0,0,0,0.04);">
+          <div class="card p-4 p-md-5 single-sector-card">
             <div class="row g-4 g-lg-5 align-items-center">
               <div class="col-lg-7">
                 <span class="nb-badge-sm mb-3 d-inline-flex">
@@ -94,8 +94,12 @@
               </div>
 
               <div class="col-lg-5">
-                <div style="border-radius: 10px; overflow: hidden; border: 1px solid #E5E7EB; aspect-ratio: 16/10; box-shadow: 0 1px 3px rgba(0,0,0,0.03);">
+                <div class="sector-editorial-media">
                   <img src="{{ asset($sec['image']) }}" alt="{{ $sec['label'] }}" class="w-100 h-100" style="object-fit: cover; display: block;" loading="lazy">
+                  <span class="sector-media-pill">
+                    <i data-lucide="{{ $sec['icon'] }}" style="width: 13px; height: 13px;"></i>
+                    <span>{{ $sec['label'] }}</span>
+                  </span>
                 </div>
               </div>
             </div>
