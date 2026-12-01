@@ -882,9 +882,10 @@
 
 .profil-social-link.is-active .blog-cat-count,
 .layanan-sidebar-link.is-active .blog-cat-count {
-  background: var(--color-accent, #A6171C) !important;
+  background: var(--nb-primary, #A6171C) !important;
+  background-color: var(--nb-primary, #A6171C) !important;
   color: #FFFFFF !important;
-  border-color: var(--color-accent, #A6171C) !important;
+  border-color: var(--nb-primary, #A6171C) !important;
   font-weight: 700;
 }
 

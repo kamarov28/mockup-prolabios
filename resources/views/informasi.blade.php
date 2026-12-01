@@ -149,31 +149,27 @@
         <div class="col-12 col-lg-4 order-2">
           <div class="blog-sidebar-sticky">
 
-            <!-- Sector Newsletter / Reserved Area Prompt (Liofilchem Style) -->
-            <div class="card p-4 mb-4 border-0" style="background: linear-gradient(145deg, #FFFFFF 0%, #F8FAFC 100%); border: 1px solid #E2E8F0 !important; border-top: 3px solid var(--nb-primary) !important; border-radius: var(--nb-radius-lg); box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);">
-              <div class="d-flex align-items-center gap-2 mb-2">
-                <span class="badge" style="background: rgba(166, 23, 28, 0.08); color: var(--nb-primary); font-size: 0.7rem; font-weight: 700; border-radius: 4px; padding: 3px 8px;">
-                  <i data-lucide="mail" style="width: 12px; height: 12px; vertical-align: -1px;"></i> SECTOR BUZZ
-                </span>
-                <span class="text-muted small" style="font-size: 0.75rem;">Buletin Teknis</span>
-              </div>
-              <h3 class="fs-6 fw-bold text-dark mb-1" style="font-family: var(--font-display);">{{ $siteSettings['info_newsletter_title'] ?? 'Pembaruan Sesuai Sektor' }}</h3>
-              <p class="small text-muted mb-3" style="font-size: 0.8rem; line-height: 1.5;">
+            <!-- Sector Newsletter / Reserved Area Prompt -->
+            <div class="card p-4 mb-4">
+              <h3 class="profil-sidebar-title mb-3">
+                <i data-lucide="mail" class="me-2 text-primary"></i>{{ $siteSettings['info_newsletter_title'] ?? 'Buletin Sektor' }}
+              </h3>
+              <p class="small text-muted mb-3" style="font-size: 0.84rem; line-height: 1.6;">
                 {{ $siteSettings['info_newsletter_desc'] ?? 'Dapatkan notifikasi email langsung saat ada rilis metode ISO, regulasi BPOM, atau katalog produk baru yang sesuai spesialisasi lab Anda.' }}
               </p>
               @if(auth('subscriber')->check())
-                <div class="p-2.5 rounded mb-3" style="background: #ECFDF5; border: 1px solid #A7F3D0; font-size: 0.78rem; color: #065F46;">
+                <div class="p-2.5 rounded mb-3" style="background: #ECFDF5; border: 1px solid #A7F3D0; font-size: 0.8rem; color: #065F46;">
                   <i data-lucide="check-circle-2" style="width: 13px; height: 13px; vertical-align: -2px;"></i> Anda masuk sebagai <strong>{{ auth('subscriber')->user()->full_name }}</strong>.
                 </div>
-                <a href="{{ route('newsletter.account') }}" class="nb-btn nb-btn-outline w-100 justify-content-center py-2" style="font-size: 0.8rem;">
+                <a href="{{ route('newsletter.account') }}" class="nb-btn nb-btn-outline w-100 justify-content-center py-2" style="font-size: 0.82rem;">
                   <i data-lucide="sliders"></i> Atur Sektor Minat
                 </a>
               @else
                 <div class="d-flex flex-column gap-2">
-                  <a href="{{ route('newsletter.signup') }}" class="nb-btn nb-btn-primary w-100 justify-content-center py-2 text-uppercase fw-bold" style="font-size: 0.78rem; letter-spacing: 0.5px;">
-                    <i data-lucide="mail"></i> Sign Up Newsletter
+                  <a href="{{ route('newsletter.signup') }}" class="nb-btn nb-btn-primary w-100 justify-content-center py-2" style="font-size: 0.82rem;">
+                    <i data-lucide="mail"></i> Daftar Buletin Sektor
                   </a>
-                  <a href="{{ route('newsletter.login') }}" class="nb-btn nb-btn-ghost w-100 justify-content-center py-1.5" style="font-size: 0.78rem;">
+                  <a href="{{ route('newsletter.login') }}" class="nb-btn nb-btn-ghost w-100 justify-content-center py-2" style="font-size: 0.8rem;">
                     Masuk ke Akun Buletin &rarr;
                   </a>
                 </div>
@@ -182,15 +178,17 @@
 
             <!-- Category Filter -->
             <div class="card p-4 mb-4">
-              <div class="d-flex justify-content-between align-items-center mb-3 pb-2 border-bottom blog-sidebar-head">
-                <h3 class="profil-sidebar-title mb-0 border-0 p-0"><i data-lucide="tags" class="me-2"></i>Kategori</h3>
+              <div class="d-flex justify-content-between align-items-center mb-3" style="border-bottom: 1px solid #F1F5F9; padding-bottom: 8px;">
+                <h3 class="profil-sidebar-title mb-0 border-0 p-0">
+                  <i data-lucide="tags" class="me-2 text-primary"></i>Kategori
+                </h3>
                 @if($selectedCategory)
                   <a href="{{ url('/informasi') }}" class="nb-badge blog-reset-badge">
                     <i data-lucide="x-circle" class="me-1"></i>Reset
                   </a>
                 @endif
               </div>
-              <nav class="layanan-sidebar-nav d-flex flex-column gap-2">
+              <nav class="layanan-sidebar-nav">
                 @foreach($categoryCounts as $catName => $count)
                   @php
                     $catSlug = '';
@@ -201,7 +199,7 @@
                     elseif ($catName === 'Kegiatan') $catSlug = 'kegiatan';
                   @endphp
                   <a href="{{ url('/informasi') }}?kategori={{ $catSlug }}"
-                     class="layanan-sidebar-link justify-content-between mb-0 {{ $selectedCategory == $catSlug ? 'is-active' : '' }}">
+                     class="layanan-sidebar-link d-flex align-items-center justify-content-between {{ $selectedCategory == $catSlug ? 'is-active' : '' }}">
                     <span>{{ $catName }}</span>
                     <span class="blog-cat-count {{ (int)$count === 0 ? 'is-zero' : '' }}">{{ $count }}</span>
                   </a>
