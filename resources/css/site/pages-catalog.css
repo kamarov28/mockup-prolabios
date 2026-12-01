@@ -1470,3 +1470,168 @@ tr:hover td.table-col-catalog {
   margin-bottom: 0;
 }
 
+/* ── Material 3 Expressive Editorial Cards (Experimental) ────────────────── */
+.blog-card--m3 {
+  border-radius: 26px !important;
+  padding: 12px;
+  background: #FFFFFF !important;
+  border: 1px solid #E2E8F0 !important;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03) !important;
+  transition: transform 0.28s cubic-bezier(0.2, 0.9, 0.3, 1), box-shadow 0.28s ease, border-color 0.28s ease !important;
+}
+
+.blog-card--m3:hover {
+  transform: translateY(-4px);
+  border-color: #CBD5E1 !important;
+  box-shadow: 0 16px 32px -12px rgba(15, 23, 42, 0.12) !important;
+}
+
+.blog-card--m3 .blog-card-media-link {
+  display: block;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.blog-card--m3 .blog-card-img-wrap {
+  height: 215px;
+  border-bottom: none !important;
+  background: #F1F5F9;
+  transition: border-radius 0.38s cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+
+.blog-card--m3 .blog-card-img-wrap img {
+  filter: grayscale(8%);
+  transition: transform 0.45s cubic-bezier(0.2, 0.9, 0.3, 1), filter 0.3s ease;
+}
+
+.blog-card--m3:hover .blog-card-img-wrap img {
+  transform: scale(1.04);
+  filter: grayscale(0%);
+}
+
+/* Shape 1: Asymmetric Petal */
+.blog-card--m3.m3-shape-petal .blog-card-img-wrap {
+  border-radius: 36px 12px 36px 12px;
+}
+.blog-card--m3.m3-shape-petal:hover .blog-card-img-wrap {
+  border-radius: 16px 32px 16px 32px;
+}
+
+/* Shape 2: Soft Editorial Arch */
+.blog-card--m3.m3-shape-arch .blog-card-img-wrap {
+  border-radius: 999px 999px 18px 18px;
+}
+.blog-card--m3.m3-shape-arch:hover .blog-card-img-wrap {
+  border-radius: 48px 48px 20px 20px;
+}
+
+/* Shape 3: Tilted Squircle */
+.blog-card--m3.m3-shape-squircle .blog-card-img-wrap {
+  border-radius: 18px 40px 14px 36px;
+}
+.blog-card--m3.m3-shape-squircle:hover .blog-card-img-wrap {
+  border-radius: 34px 16px 34px 16px;
+}
+
+/* Featured First Card (Horizontal Spotlight) */
+@media (min-width: 768px) {
+  .blog-card--featured {
+    flex-direction: row !important;
+    align-items: stretch;
+    gap: 8px;
+  }
+  .blog-card--featured .blog-card-media-link {
+    width: 48%;
+  }
+  .blog-card--featured .blog-card-img-wrap {
+    height: 100%;
+    min-height: 260px;
+    border-radius: 22px 64px 22px 22px;
+  }
+  .blog-card--featured:hover .blog-card-img-wrap {
+    border-radius: 44px 22px 44px 22px;
+  }
+  .blog-card--featured .blog-card-body {
+    padding: 20px 22px;
+    justify-content: center;
+  }
+  .blog-card--featured .blog-card-title a {
+    font-size: 1.24rem;
+    line-height: 1.35;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .blog-card--featured .blog-card-img-wrap {
+    border-radius: 28px 14px 28px 14px;
+  }
+}
+
+/* Frosted Category Pill on Image */
+.blog-card-cat-pill {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.86);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  color: var(--nb-ink, #0F172A);
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.1);
+}
+
+.blog-card--m3.m3-shape-arch .blog-card-cat-pill {
+  top: auto;
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.blog-featured-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #FEE2E2;
+  color: var(--nb-primary, #A6171C);
+  font-size: 0.68rem;
+  font-weight: 700;
+}
+
+.blog-card--m3 .blog-card-body {
+  padding: 16px 10px 8px;
+}
+
+.blog-card-readmore {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--nb-primary, #A6171C);
+  text-decoration: none;
+  transition: gap 0.2s ease, color 0.2s ease;
+}
+
+.blog-card-readmore svg {
+  width: 15px;
+  height: 15px;
+  transition: transform 0.2s ease;
+}
+
+.blog-card--m3:hover .blog-card-readmore {
+  gap: 8px;
+}
+
+.blog-card--m3:hover .blog-card-readmore svg {
+  transform: translate(2px, -2px);
+}

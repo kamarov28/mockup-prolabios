@@ -99,28 +99,49 @@
             </article>
 
           @else
-            <!-- List View -->
+            <!-- List View (Material 3 Expressive Editorial Shapes) -->
             @if(count($posts) > 0)
-              <div class="row row-cols-1 row-cols-md-2 g-4">
+              @php
+                $m3Shapes = ['m3-shape-petal', 'm3-shape-arch', 'm3-shape-squircle'];
+                $isFirstPage = method_exists($posts, 'currentPage') ? $posts->currentPage() === 1 : true;
+              @endphp
+              <div class="row g-4 blog-editorial-grid">
                 @foreach($posts as $post)
-                  <div class="col">
-                    <div class="card h-100 blog-card">
-                      <div class="blog-card-img-wrap">
-                        <img src="{{ $post['image'] ?: asset('images/placeholder.svg') }}" class="card-img-top" alt="{{ $post['title'] }}" loading="lazy" decoding="async">
-                      </div>
+                  @php
+                    $isFeatured = $loop->first && $isFirstPage && count($posts) > 1;
+                    $shapeClass = $isFeatured ? 'm3-shape-featured' : $m3Shapes[$loop->index % count($m3Shapes)];
+                  @endphp
+                  <div class="{{ $isFeatured ? 'col-12' : 'col-12 col-md-6' }}">
+                    <article class="card h-100 blog-card blog-card--m3 {{ $isFeatured ? 'blog-card--featured' : '' }} {{ $shapeClass }}">
+                      <a href="{{ url('/informasi/' . $post['slug']) }}" class="blog-card-media-link" aria-label="{{ $post['title'] }}">
+                        <div class="blog-card-img-wrap">
+                          <img src="{{ $post['image'] ?: asset('images/placeholder.svg') }}" alt="{{ $post['title'] }}" loading="lazy" decoding="async">
+                          <span class="blog-card-cat-pill">{{ $post['category'] }}</span>
+                        </div>
+                      </a>
                       <div class="blog-card-body">
-                        <div class="d-flex align-items-center justify-content-between mb-2">
-                          <span class="blog-card-category mb-0">{{ $post['category'] }}</span>
+                        <div class="d-flex align-items-center gap-2 mb-2">
                           <span class="blog-card-date-inline">
                             <i data-lucide="calendar" class="me-1"></i>{{ $post['date'] }}
                           </span>
+                          @if($isFeatured)
+                            <span class="blog-featured-tag">Terbaru</span>
+                          @endif
                         </div>
                         <h3 class="blog-card-title">
                           <a href="{{ url('/informasi/' . $post['slug']) }}">{{ $post['title'] }}</a>
                         </h3>
-                        <p class="blog-card-text">{{ Str::limit(strip_tags(html_entity_decode($post['content'])), 120) }}</p>
+                        <p class="blog-card-text">
+                          {{ Str::limit(strip_tags(html_entity_decode($post['content'])), $isFeatured ? 190 : 115) }}
+                        </p>
+                        <div class="pt-2 mt-auto">
+                          <a href="{{ url('/informasi/' . $post['slug']) }}" class="blog-card-readmore">
+                            <span>Baca artikel</span>
+                            <i data-lucide="arrow-up-right"></i>
+                          </a>
+                        </div>
                       </div>
-                    </div>
+                    </article>
                   </div>
                 @endforeach
               </div>
