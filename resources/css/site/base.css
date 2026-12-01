@@ -316,7 +316,7 @@ p a:not(.nb-btn):not(.btn):not([class*="btn"]):not(.dash-item-link):not(.editori
   padding-left: 0.35rem !important;
   padding-right: 0.35rem !important;
   z-index: 99999 !important;
-  border-radius: 999px !important;
+  border-radius: 20px !important;
   background: rgba(255, 255, 255, 0.52) !important;
   -webkit-backdrop-filter: blur(24px) !important;
   backdrop-filter: blur(24px) !important;
