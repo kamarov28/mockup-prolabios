@@ -7,6 +7,7 @@ export function initHeroSlideshow() {
   initHeroBgSlideshow();
   initPrincipalSlider();
   initMarqueeVisibility();
+  initHeroSinkParallax();
 }
 
 export function initHeroBgSlideshow() {
@@ -199,4 +200,57 @@ export function initMarqueeVisibility() {
 
     marquees.forEach(el => observer.observe(el));
   }
+}
+
+export function initHeroSinkParallax() {
+  if (prefersReducedMotion()) return;
+
+  const hero = document.querySelector('.nb-hero--immersive');
+  if (!hero) return;
+
+  const backdrop = hero.querySelector('.nb-hero-backdrop');
+  const content = hero.querySelector('.nb-hero-immersive-content');
+  if (!backdrop) return;
+
+  backdrop.style.willChange = 'transform, opacity';
+  if (content) {
+    content.style.willChange = 'transform, opacity';
+  }
+
+  let ticking = false;
+
+  function updateSink() {
+    ticking = false;
+    const rect = hero.getBoundingClientRect();
+    const height = rect.height || window.innerHeight;
+
+    // Hanya aktif selama hero masih terlihat di viewport
+    if (rect.bottom <= 0) return;
+
+    const scrolled = Math.max(0, -rect.top);
+    const progress = Math.min(1, scrolled / height);
+
+    // Backdrop tertahan ke bawah (0.45x) sehingga tampak tenggelam ke balik lengkungan bawah hero
+    const backdropOffset = scrolled * 0.45;
+    backdrop.style.transform = `translate3d(0, ${backdropOffset.toFixed(1)}px, 0)`;
+    backdrop.style.opacity = (1 - progress * 0.35).toFixed(3);
+
+    // Teks hero ikut turun halus dan memudar perlahan
+    if (content) {
+      const contentOffset = scrolled * 0.22;
+      content.style.transform = `translate3d(0, ${contentOffset.toFixed(1)}px, 0)`;
+      content.style.opacity = (1 - progress * 0.85).toFixed(3);
+    }
+  }
+
+  function onScroll() {
+    if (!ticking) {
+      ticking = true;
+      requestAnimationFrame(updateSink);
+    }
+  }
+
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll, { passive: true });
+  updateSink();
 }
