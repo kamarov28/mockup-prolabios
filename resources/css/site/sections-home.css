@@ -143,16 +143,77 @@
   max-width: 60ch;
 }
 
-.nb-hero--immersive .nb-btn-ghost {
-  background: rgba(255, 255, 255, 0.15) !important;
-  color: #FFFFFF !important;
-  border: 1px solid rgba(255, 255, 255, 0.25) !important;
-  backdrop-filter: blur(4px) !important;
+.nb-hero--immersive .nb-hero-actions {
+  gap: 1.75rem !important;
 }
 
-.nb-hero--immersive .nb-btn-ghost:hover {
-  background: rgba(255, 255, 255, 0.25) !important;
+.nb-hero--immersive .nb-hero-actions .nb-btn {
+  position: relative;
+  background: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  padding: 0.45rem 0 !important;
   color: #FFFFFF !important;
+  font-weight: 600 !important;
+  font-size: 0.96rem !important;
+  letter-spacing: 0.01em;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.45);
+  transition: color 0.2s ease, transform 0.2s ease !important;
+}
+
+.nb-hero--immersive .nb-hero-actions .nb-btn i,
+.nb-hero--immersive .nb-hero-actions .nb-btn svg {
+  color: #FFFFFF !important;
+  stroke: #FFFFFF !important;
+  transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.nb-hero--immersive .nb-hero-actions .nb-btn::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 2px;
+  height: 2px;
+  border-radius: 2px;
+  transition: background-color 0.2s ease, transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.2s ease;
+}
+
+/* Primary: garis bawah merah aksen */
+.nb-hero--immersive .nb-hero-actions .nb-btn-primary::after {
+  background: #EF4444;
+  height: 2.5px;
+}
+
+.nb-hero--immersive .nb-hero-actions .nb-btn-primary:hover {
+  color: #FFFFFF !important;
+}
+
+.nb-hero--immersive .nb-hero-actions .nb-btn-primary:hover::after {
+  background: #F87171;
+  transform: translateY(1px);
+}
+
+/* Secondary: garis bawah putih lembut */
+.nb-hero--immersive .nb-hero-actions .nb-btn-ghost::after {
+  background: rgba(255, 255, 255, 0.55);
+}
+
+.nb-hero--immersive .nb-hero-actions .nb-btn-ghost:hover {
+  color: #FFFFFF !important;
+}
+
+.nb-hero--immersive .nb-hero-actions .nb-btn-ghost:hover::after {
+  background: #FFFFFF;
+  transform: translateY(1px);
+}
+
+.nb-hero--immersive .nb-hero-actions .nb-btn:hover i,
+.nb-hero--immersive .nb-hero-actions .nb-btn:hover svg {
+  transform: translateX(3px);
 }
 
 .nb-hero-title {
@@ -206,6 +267,11 @@
   .nb-hero-actions .nb-btn {
     width: 100%;
     justify-content: center;
+  }
+  .nb-hero--immersive .nb-hero-actions .nb-btn {
+    width: auto !important;
+    align-self: flex-start;
+    justify-content: flex-start !important;
   }
 }
 
