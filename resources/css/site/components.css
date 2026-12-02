@@ -855,23 +855,56 @@ input[type=number].hide-spinner {
   }
 }
 
-/* ── Batch 1: M3 Expressive Global Buttons & Badges ───────────────────────── */
+/* ── Batch 1: M3 Expressive Global Universal Buttons (.nb-btn) ────────────── */
 .nb-btn {
   border-radius: 999px !important;
   transition:
-    background-color 0.25s ease,
-    color 0.25s ease,
-    border-color 0.25s ease,
-    transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.24s ease,
+    color 0.24s ease,
+    border-color 0.24s ease,
+    border-radius 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1),
     box-shadow 0.25s ease !important;
 }
 
-.nb-btn:hover {
-  transform: translateY(-1px);
+.nb-btn svg,
+.nb-btn i {
+  transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
 }
 
-.nb-btn:active {
-  transform: translateY(0);
+.nb-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+}
+
+.nb-btn-primary:hover:not(:disabled) {
+  box-shadow: 0 8px 18px -5px rgba(166, 23, 28, 0.36) !important;
+}
+
+.nb-btn-ghost:hover:not(:disabled) {
+  background: #DCE4EE;
+  color: #0F172A !important;
+  box-shadow: 0 6px 14px -6px rgba(15, 23, 42, 0.14) !important;
+}
+
+.nb-btn-secondary:hover:not(:disabled),
+.nb-btn-tinted:hover:not(:disabled) {
+  box-shadow: 0 6px 14px -6px rgba(15, 23, 42, 0.12) !important;
+}
+
+/* Trailing/solo arrow icon nudges forward; leading icon before <span> pops subtly */
+.nb-btn:hover:not(:disabled) > svg:last-child,
+.nb-btn:hover:not(:disabled) > i:last-child {
+  transform: translateX(4px);
+}
+
+.nb-btn:hover:not(:disabled) > svg:first-child:not(:last-child),
+.nb-btn:hover:not(:disabled) > i:first-child:not(:last-child) {
+  transform: scale(1.08);
+}
+
+.nb-btn:active:not(:disabled) {
+  transform: translateY(0) scale(0.96) !important;
+  transition-duration: 0.12s !important;
 }
 
 .nb-badge,

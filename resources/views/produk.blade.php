@@ -90,11 +90,11 @@
                   <table class="table align-middle mb-0 catalog-precision-table">
                     <thead>
                       <tr>
-                        <th scope="col" style="width: 130px;" class="table-col-catalog">KODE CAT.</th>
+                        <th scope="col" style="width: 112px;" class="table-col-catalog">KODE CAT.</th>
                         <th scope="col">PRODUK &amp; SPESIFIKASI</th>
-                        <th scope="col" class="d-none d-md-table-cell" style="width: 170px;">KATEGORI</th>
-                        <th scope="col" style="width: 140px;">STATUS</th>
-                        <th scope="col" class="text-end" style="width: 140px;">AKSI</th>
+                        <th scope="col" class="d-none d-xl-table-cell" style="width: 145px;">KATEGORI</th>
+                        <th scope="col" style="width: 130px;">STATUS</th>
+                        <th scope="col" class="text-end" style="width: 118px;">AKSI</th>
                       </tr>
                     </thead>
                     <tbody>
@@ -135,7 +135,7 @@
                               </div>
                             </div>
                           </td>
-                          <td class="d-none d-md-table-cell">
+                          <td class="d-none d-xl-table-cell">
                             <span class="text-muted small text-capitalize">
                               {{ str_replace('-', ' ', $prod['category'] ?? 'Umum') }}
                             </span>
@@ -146,18 +146,18 @@
                             </span>
                           </td>
                           <td class="text-end">
-                            <div class="d-inline-flex align-items-center gap-1">
-                              <form action="{{ route('cart.add') }}" method="POST" class="m-0 d-inline-block">
+                            <div class="d-inline-flex align-items-center catalog-table-actions">
+                              <form action="{{ route('cart.add') }}" method="POST" class="m-0 d-inline-flex">
                                 @csrf
                                 <input type="hidden" name="id" value="{{ $prod['id'] ?? '' }}">
                                 <input type="hidden" name="title" value="{{ $prod['title'] }}">
                                 <input type="hidden" name="quantity" value="1">
-                                <button type="submit" class="nb-btn nb-btn-primary py-1 px-2" style="font-size: 0.78rem;" title="Tambahkan ke Pengajuan Penawaran">
-                                  <i data-lucide="plus" style="width: 13px; height: 13px;"></i> RFQ
+                                <button type="submit" class="nb-btn nb-btn-primary table-rfq-btn" title="Tambahkan ke Pengajuan Penawaran">
+                                  <i data-lucide="plus"></i><span>RFQ</span>
                                 </button>
                               </form>
-                              <a href="{{ $cardUrl }}" class="nb-btn nb-btn-ghost py-1 px-2 text-decoration-none" style="font-size: 0.78rem;" title="Lihat Spesifikasi Lengkap">
-                                <i data-lucide="arrow-right" style="width: 13px; height: 13px;"></i>
+                              <a href="{{ $cardUrl }}" class="nb-btn nb-btn-ghost table-detail-btn text-decoration-none" title="Lihat Spesifikasi Lengkap" aria-label="Lihat Spesifikasi Lengkap">
+                                <i data-lucide="arrow-right"></i>
                               </a>
                             </div>
                           </td>

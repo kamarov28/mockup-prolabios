@@ -1033,49 +1033,99 @@
   margin-bottom: 20px;
 }
 
-/* ── Specifications & Custom Tables ─────────────────────────────────────── */
+/* ── Specifications & Custom Tables (M3 Expressive Editorial Style) ──────── */
+.sektor-table-card {
+  background: var(--nb-card, #FFFFFF) !important;
+  border: var(--nb-border, 1px solid #E2E8F0) !important;
+  border-radius: 26px 10px 26px 10px !important;
+  overflow-x: auto;
+  overflow-y: hidden;
+  box-shadow: none !important;
+  transition:
+    border-radius 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.3s ease !important;
+}
+
+.sektor-table-card:hover {
+  box-shadow: 0 14px 28px -14px rgba(15, 23, 42, 0.08) !important;
+}
+
 .custom-table {
-  background-color: var(--nb-card);
-  border: var(--nb-border);
-  border-radius: var(--nb-radius-lg);
-  overflow: hidden;
-  box-shadow: var(--nb-shadow);
-}
-
-.custom-table th {
-  background-color: var(--nb-bg-soft);
-  color: var(--nb-ink);
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 0.85rem;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-  border-bottom: var(--nb-border);
-  padding: 14px 18px;
-}
-
-.custom-table td {
-  background-color: var(--nb-card);
-  color: var(--nb-ink);
-  border-bottom: 1px solid rgba(30, 30, 30, 0.12);
-  padding: 14px 18px;
-  vertical-align: middle;
-}
-
-.custom-table tr:last-child td {
-  border-bottom: none;
-}
-
-.custom-table tr:hover td {
-  background-color: rgba(241, 192, 69, 0.08);
-}
-.custom-table {
+  background-color: transparent;
+  border: none !important;
+  border-collapse: separate;
+  border-spacing: 0;
   --bs-table-hover-bg: transparent;
 }
-.custom-table tr:hover > * {
+
+.custom-table thead th {
+  background-color: #F8F9FA !important;
+  color: #475569 !important;
+  font-family: var(--font-headline) !important;
+  font-weight: 700 !important;
+  font-size: 0.74rem !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.04em !important;
+  border-bottom: 1px solid #E2E8F0 !important;
+  padding: 13px 18px !important;
+  white-space: nowrap;
+}
+
+.custom-table tbody td {
+  background-color: #FFFFFF !important;
+  color: var(--nb-ink);
+  border-bottom: 1px solid #F1F5F9 !important;
+  padding: 14px 18px !important;
+  vertical-align: middle !important;
+  transition: background-color 0.22s ease, border-color 0.22s ease !important;
+}
+
+.custom-table tbody tr:last-child td {
+  border-bottom: none !important;
+}
+
+.custom-table tbody tr {
+  transition: background-color 0.22s ease;
+}
+
+.custom-table tbody tr:hover td,
+.custom-table tbody tr:hover > * {
   --bs-table-bg-state: transparent;
   box-shadow: none !important;
-  background-color: rgba(241, 192, 69, 0.08) !important;
+  background-color: #FFF8F8 !important;
+}
+
+.custom-table .catalog-code-text {
+  white-space: nowrap;
+  display: inline-block;
+  font-family: var(--font-mono, monospace);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #475569;
+}
+
+.custom-table .table-product-link {
+  color: var(--nb-ink) !important;
+  font-family: var(--font-display);
+  font-size: 0.94rem;
+  transition: color 0.22s ease, transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
+  display: inline-block;
+}
+
+.custom-table tbody tr:hover .table-product-link {
+  color: var(--nb-primary, #A6171C) !important;
+  transform: translateX(3px);
+}
+
+.custom-table .table-principal-logo img {
+  max-height: 26px;
+  width: auto;
+  object-fit: contain;
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.custom-table tbody tr:hover .table-principal-logo img {
+  transform: scale(1.07);
 }
 
 .detail-product-img {
@@ -1858,4 +1908,162 @@ tr:hover td.table-col-catalog {
 .blog-recent-item:hover {
   transform: translateX(3px);
   border-radius: 8px 18px 8px 18px !important;
+}
+
+/* ── Catalog Table: M3 Connected Split-Pill Actions & Micro-Animations ───── */
+@keyframes catalogTableReveal {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.catalog-table-panel:not(.d-none) {
+  animation: catalogTableReveal 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.catalog-precision-table thead th,
+.catalog-precision-table tbody td {
+  padding: 12px 12px !important;
+}
+
+.catalog-precision-table thead th:first-child,
+.catalog-precision-table tbody td:first-child {
+  padding-left: 16px !important;
+}
+
+.catalog-precision-table thead th:last-child,
+.catalog-precision-table tbody td:last-child {
+  padding-right: 16px !important;
+}
+
+.catalog-precision-table .product-cat-code {
+  white-space: nowrap;
+  display: inline-block;
+}
+
+.catalog-precision-table .nb-badge-stock {
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.76rem !important;
+  padding: 4px 10px !important;
+  border-radius: 999px !important;
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.catalog-precision-table tbody tr {
+  transition: background-color 0.22s ease;
+}
+
+.catalog-precision-table tbody tr td {
+  transition: background-color 0.22s ease, border-color 0.22s ease;
+}
+
+.catalog-precision-table tbody tr:hover td {
+  background-color: #FFF8F8 !important;
+}
+
+.catalog-precision-table tbody tr:hover > * {
+  background-color: #FFF8F8 !important;
+}
+
+.catalog-precision-table tbody tr td img {
+  border-radius: 10px !important;
+  transition: transform 0.32s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.22s ease;
+}
+
+.catalog-precision-table tbody tr:hover td img {
+  transform: scale(1.07);
+  border-color: rgba(166, 23, 28, 0.3) !important;
+}
+
+.catalog-precision-table tbody tr:hover .nb-badge-stock {
+  transform: scale(1.03);
+}
+
+/* Connected Horizontal Split-Pill Action Pair */
+.catalog-table-actions {
+  gap: 4px !important;
+}
+
+.catalog-table-actions .table-rfq-btn,
+.catalog-table-actions .table-detail-btn {
+  height: 32px !important;
+  min-height: 32px !important;
+  font-size: 0.78rem !important;
+  font-weight: 600 !important;
+  line-height: 1 !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  transition:
+    background-color 0.22s ease,
+    color 0.22s ease,
+    border-radius 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 0.22s ease !important;
+}
+
+.catalog-table-actions .table-rfq-btn svg,
+.catalog-table-actions .table-rfq-btn i,
+.catalog-table-actions .table-detail-btn svg,
+.catalog-table-actions .table-detail-btn i {
+  width: 13px !important;
+  height: 13px !important;
+  transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
+}
+
+/* Left Half: + RFQ */
+.catalog-table-actions .table-rfq-btn {
+  padding: 0 11px !important;
+  gap: 4px !important;
+  border-radius: 999px 4px 4px 999px !important;
+}
+
+.catalog-table-actions .table-rfq-btn:hover {
+  border-radius: 999px !important;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 14px -4px rgba(166, 23, 28, 0.38) !important;
+}
+
+.catalog-table-actions .table-rfq-btn:hover svg,
+.catalog-table-actions .table-rfq-btn:hover i {
+  transform: rotate(90deg);
+}
+
+.catalog-table-actions .table-rfq-btn:active {
+  transform: scale(0.94) !important;
+}
+
+/* Right Half: Detail Arrow (Flat Tonal Borderless) */
+.catalog-table-actions .table-detail-btn {
+  padding: 0 10px !important;
+  border-radius: 4px 999px 999px 4px !important;
+  background: #E8EEF5 !important;
+  border: none !important;
+  color: #1E293B !important;
+}
+
+.catalog-table-actions .table-detail-btn:hover {
+  border-radius: 999px !important;
+  background: #DCE4EE !important;
+  color: #0F172A !important;
+  transform: translateY(-1px);
+}
+
+.catalog-table-actions .table-detail-btn:hover svg,
+.catalog-table-actions .table-detail-btn:hover i {
+  transform: translateX(3px);
+}
+
+.catalog-table-actions .table-detail-btn:active {
+  transform: scale(0.94) !important;
 }

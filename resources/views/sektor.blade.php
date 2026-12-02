@@ -147,7 +147,7 @@
                 </span>
               </div>
 
-              <div class="table-responsive" id="sektor-product-table-wrap">
+              <div class="table-responsive sektor-table-card" id="sektor-product-table-wrap">
                 <table class="table custom-table align-middle mb-0" style="min-width: 650px;">
                   <thead>
                     <tr>
@@ -180,7 +180,8 @@
                               <div class="table-principal-logo" title="Prinsipal: {{ $prod->principal->name }}">
                                 <img src="{{ str_starts_with($prod->principal->logo, 'http') || str_starts_with($prod->principal->logo, '/') ? $prod->principal->logo : asset('storage/' . $prod->principal->logo) }}"
                                      alt="Logo {{ $prod->principal->name }}"
-                                     loading="lazy">
+                                     loading="lazy"
+                                     data-hide-parent-on-error="1">
                               </div>
                             @elseif(!empty($prod->principal))
                               <span class="fw-semibold text-secondary small">{{ $prod->principal->name }}</span>
