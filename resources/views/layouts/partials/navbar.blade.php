@@ -65,8 +65,9 @@
                 {{ $cartCount }}
               </span>
             </a>
-            <button type="button" id="nav-search-open" class="nb-icon-btn" title="Cari produk (Ctrl+K atau /)" aria-label="Cari produk (Ctrl+K atau /)" aria-haspopup="dialog" aria-controls="search-overlay">
+            <button type="button" id="nav-search-open" class="nb-icon-btn position-relative" title="Cari produk (Tekan / atau Ctrl+K)" aria-label="Cari produk (Tekan / atau Ctrl+K)" aria-haspopup="dialog" aria-controls="search-overlay">
               <i data-lucide="search"></i>
+              <kbd class="nav-search-shortcut-hint" aria-hidden="true">/</kbd>
             </button>
           </li>
         </ul>

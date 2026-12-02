@@ -96,14 +96,18 @@
                 <!-- 1. Thumbnail Image -->
                 <div class="col-auto">
                   <div class="cart-img-box">
-                    <img src="{{ $item['image'] ?: asset('images/placeholder.svg') }}" alt="{{ $item['title'] }} — Item keranjang" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='{{ asset('images/placeholder.svg') }}';">
+                    <img src="{{ $item['image'] ?: asset('images/placeholder.svg') }}" alt="{{ $item['title'] }} — Item keranjang" loading="lazy" decoding="async" data-fallback-src="{{ asset('images/placeholder.svg') }}">
                   </div>
                 </div>
 
                 <!-- 2. Product Name & Catalog & Stock Status -->
-                <div class="col">
-                  <a href="{{ product_url($item) }}" class="text-decoration-none fw-semibold d-block mb-1" style="color: var(--nb-ink) !important; font-family: var(--font-headline); font-size: 1.05rem; line-height: 1.35;">
-                    {{ $item['title'] }}
+                @php
+                  $rawCartTitle = trim(preg_replace('/\s+/', ' ', (string)($item['title'] ?? '')));
+                  $displayCartTitle = trim(preg_split('/\r\n|\r|\n|,\s*Consists?\s+of\s*:|\s+Consists?\s+of\s*:/i', (string)($item['title'] ?? ''))[0] ?? $rawCartTitle);
+                @endphp
+                <div class="col" style="min-width: 0;">
+                  <a href="{{ product_url($item) }}" title="{{ $rawCartTitle }}" class="text-decoration-none fw-semibold d-block mb-1" style="color: var(--nb-ink) !important; font-family: var(--font-headline); font-size: 1.02rem; line-height: 1.35; display: -webkit-box !important; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;">
+                    {{ $displayCartTitle }}
                   </a>
                   <div class="d-flex flex-wrap align-items-center gap-2 mt-2">
                     @if(!empty($item['catalog']))

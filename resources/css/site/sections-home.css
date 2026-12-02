@@ -980,8 +980,23 @@ a.hitech-bento-card:active {
 }
 
 @media (max-width: 575.98px) {
-  .nb-rfq-actions .nb-btn-primary,
+  .nb-rfq-actions {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 6px !important;
+    width: 100% !important;
+  }
+  .nb-rfq-actions .nb-btn {
+    width: 100% !important;
+    justify-content: center !important;
+    font-size: 0.9rem !important;
+    font-weight: 600 !important;
+    box-shadow: none !important;
+  }
+  .nb-rfq-actions .nb-btn-primary {
+    border-radius: 24px 24px 4px 4px !important;
+  }
   .nb-rfq-actions .nb-btn-ghost {
-    border-radius: 999px !important;
+    border-radius: 4px 4px 24px 24px !important;
   }
 }

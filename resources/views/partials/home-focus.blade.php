@@ -83,7 +83,7 @@
                 <p class="text-muted mb-4" style="line-height: 1.75; font-size: 0.95rem;">
                   {{ $sec['desc'] }}
                 </p>
-                <div class="d-flex align-items-center gap-3 flex-wrap pt-2">
+                <div class="d-flex align-items-center flex-wrap pt-2 sector-panel-actions">
                   <a href="{{ url($sec['link']) }}" class="nb-btn nb-btn-primary d-inline-flex align-items-center gap-2">
                     Jelajahi Sektor Ini <i data-lucide="arrow-right"></i>
                   </a>

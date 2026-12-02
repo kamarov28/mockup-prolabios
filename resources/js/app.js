@@ -22,7 +22,31 @@ import { initBacteriaSwarm } from './modules/bacteria-swarm.js';
 import { initSubpages } from './modules/subpages.js';
 import { initCatalogAjax } from './modules/catalog-ajax.js';
 
+// CSP-compliant global image fallback handler (replaces inline onerror attributes)
+function applyImageFallback(img) {
+  if (!img || img.tagName !== 'IMG' || img.dataset.fallbackApplied === '1') return;
+  img.dataset.fallbackApplied = '1';
+
+  if (img.dataset.hideParentOnError === '1' && img.parentElement) {
+    img.parentElement.style.display = 'none';
+    return;
+  }
+
+  if (img.dataset.fallbackSrc) {
+    img.src = img.dataset.fallbackSrc;
+  }
+}
+
+document.addEventListener('error', function (e) {
+  if (e.target && e.target.tagName === 'IMG') {
+    applyImageFallback(e.target);
+  }
+}, true);
 document.addEventListener('DOMContentLoaded', function () {
+  document.querySelectorAll('img[data-fallback-src], img[data-hide-parent-on-error]').forEach(function (img) {
+    if (img.complete && img.naturalWidth === 0) applyImageFallback(img);
+  });
+
   function safeInit(name, fn) {
     if (typeof fn === 'function') {
       try {

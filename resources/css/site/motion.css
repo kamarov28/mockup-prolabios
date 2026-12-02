@@ -459,11 +459,394 @@ a.editorial-side-card:hover {
   }
 }
 
-/* ── Batch 1: M3 Expressive Search Overlay Card ──────────────────────────── */
+/* ── Search Overlay: Material 3 Expressive Command Palette ───────────────── */
+.search-overlay {
+  background: rgba(15, 23, 42, 0.52) !important;
+  backdrop-filter: blur(12px) !important;
+  -webkit-backdrop-filter: blur(12px) !important;
+  padding: 20px !important;
+  transition: opacity 0.28s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s ease 0.28s !important;
+}
+
+.search-overlay.active {
+  transition: opacity 0.28s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s ease 0s !important;
+}
+
 .search-modal-card {
-  border-radius: 28px 12px 28px 12px !important;
+  max-width: 620px !important;
+  border-radius: 36px 14px 36px 14px !important;
+  border: 1px solid rgba(255, 255, 255, 0.85) !important;
+  background: rgba(255, 255, 255, 0.98) !important;
+  padding: 26px 28px 28px !important;
+  box-shadow:
+    0 28px 60px -15px rgba(15, 23, 42, 0.28),
+    0 0 0 1px rgba(15, 23, 42, 0.04) !important;
+  transform: translateY(18px) scale(0.96);
+  opacity: 0;
+  transition:
+    transform 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.28s ease !important;
+}
+
+.search-overlay.active .search-modal-card {
+  transform: translateY(0) scale(1);
+  opacity: 1;
+}
+
+/* Integrated Close Button inside Top-Right Corner */
+.search-close-btn {
+  position: absolute !important;
+  top: 16px !important;
+  right: 16px !important;
+  width: 36px !important;
+  height: 36px !important;
+  border-radius: 14px 6px 14px 6px !important;
+  background: #F1F5F9 !important;
+  border: none !important;
+  box-shadow: none !important;
+  color: #475569 !important;
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease,
+    border-radius 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.32s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
+}
+
+.search-close-btn:hover {
+  background: #FEE2E2 !important;
+  color: var(--nb-primary, #A6171C) !important;
+  border-radius: 6px 14px 6px 14px !important;
+  transform: rotate(90deg);
+}
+
+.search-modal-header {
+  padding-right: 46px;
+}
+
+.search-input-box {
+  margin-bottom: 22px !important;
+}
+
+.search-modal-icon {
+  left: 18px !important;
+  color: #64748B !important;
+  transition: color 0.25s ease, transform 0.25s ease;
+}
+
+.search-input-box:focus-within .search-modal-icon {
+  color: var(--nb-primary, #A6171C) !important;
+  transform: scale(1.06);
 }
 
 .search-input-box input#search-overlay-input {
+  height: 54px !important;
   border-radius: 999px !important;
+  background: #F1F5F9 !important;
+  border: 1.5px solid transparent !important;
+  padding: 14px 64px 14px 50px !important;
+  font-size: 1rem !important;
+  font-weight: 500 !important;
+  color: #0F172A !important;
+  box-shadow: none !important;
+  transition:
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease !important;
+}
+
+.search-input-box input#search-overlay-input:focus {
+  background: #FFFFFF !important;
+  border-color: rgba(166, 23, 28, 0.35) !important;
+  box-shadow: 0 8px 24px -8px rgba(166, 23, 28, 0.18) !important;
+}
+
+.search-modal-kbd {
+  right: 16px !important;
+  border-radius: 999px !important;
+  background: #FFFFFF !important;
+  border: 1px solid #E2E8F0 !important;
+  color: #64748B !important;
+  padding: 4px 10px !important;
+  font-size: 0.68rem !important;
+}
+
+.search-section-label {
+  font-size: 0.72rem !important;
+  letter-spacing: 0.08em !important;
+  color: #64748B !important;
+  margin-bottom: 12px !important;
+}
+
+.search-suggestions {
+  gap: 8px !important;
+}
+
+.suggestion-tag {
+  display: inline-flex !important;
+  align-items: center !important;
+  border-radius: 999px !important;
+  background: #F1F5F9 !important;
+  border: 1px solid transparent !important;
+  color: #334155 !important;
+  font-weight: 600 !important;
+  font-size: 0.82rem !important;
+  padding: 7px 15px !important;
+  transition:
+    background-color 0.22s ease,
+    color 0.22s ease,
+    transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.22s ease !important;
+}
+
+.suggestion-tag svg,
+.suggestion-tag i {
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.22s ease;
+}
+
+.suggestion-tag:hover {
+  background: #FEE2E2 !important;
+  color: var(--nb-primary, #A6171C) !important;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px -6px rgba(166, 23, 28, 0.25) !important;
+}
+
+.suggestion-tag:hover svg,
+.suggestion-tag:hover i {
+  opacity: 1 !important;
+  transform: translate(2px, -2px);
+}
+
+/* ── Navbar Utility Icon Buttons: Micro-Animation & "/" Shortcut Hint ───── */
+.navbar .navbar-utilities .nb-icon-btn {
+  width: 42px !important;
+  height: 42px !important;
+  transition:
+    background-color 0.22s ease,
+    border-color 0.22s ease,
+    color 0.22s ease,
+    transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 0.25s ease !important;
+}
+
+.navbar .navbar-utilities #nav-search-open {
+  width: auto !important;
+  min-width: 60px !important;
+  padding: 0 10px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 6px !important;
+}
+
+.navbar .navbar-utilities .nb-icon-btn svg,
+.navbar .navbar-utilities .nb-icon-btn i {
+  width: 17px !important;
+  height: 17px !important;
+  flex-shrink: 0;
+  transition: transform 0.32s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
+}
+
+.navbar .navbar-utilities .nb-icon-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px -4px rgba(15, 23, 42, 0.12) !important;
+}
+
+.navbar .navbar-utilities .nb-icon-btn:active {
+  transform: scale(0.93) !important;
+}
+
+/* Cart icon subtle tilt on hover */
+.navbar .navbar-utilities a.nb-icon-btn:hover svg,
+.navbar .navbar-utilities a.nb-icon-btn:hover i {
+  transform: rotate(-10deg) scale(1.12);
+}
+
+/* Search icon zoom-tilt on hover */
+.navbar .navbar-utilities #nav-search-open:hover svg,
+.navbar .navbar-utilities #nav-search-open:hover i {
+  transform: rotate(10deg) scale(1.12);
+}
+
+/* Shortcut "/" Keycap Hint (Side-by-side, unobstructed) */
+.nav-search-shortcut-hint {
+  position: static;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono, monospace);
+  font-size: 0.68rem;
+  font-weight: 700;
+  line-height: 1;
+  color: #64748B;
+  background: #F1F5F9;
+  border: 1px solid #CBD5E1;
+  border-radius: 6px;
+  pointer-events: none;
+  flex-shrink: 0;
+  transition:
+    background-color 0.22s ease,
+    color 0.22s ease,
+    border-color 0.22s ease,
+    transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.navbar .navbar-utilities #nav-search-open:hover .nav-search-shortcut-hint {
+  background: #FEE2E2;
+  color: var(--nb-primary, #A6171C);
+  border-color: rgba(166, 23, 28, 0.25);
+  transform: scale(1.06);
+}
+
+/* ── Pagination: Material 3 Expressive Micro-Interactions ────────────────── */
+.pagination .page-item:not(.disabled):not(.active) .page-link {
+  transition:
+    background-color 0.22s ease,
+    border-color 0.22s ease,
+    color 0.22s ease,
+    transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 0.25s ease !important;
+}
+
+.pagination .page-item:not(.disabled):not(.active) .page-link:hover {
+  background: #FFF5F5 !important;
+  border-color: rgba(166, 23, 28, 0.35) !important;
+  color: var(--nb-primary, #A6171C) !important;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px -4px rgba(166, 23, 28, 0.16) !important;
+}
+
+.pagination .page-item:not(.disabled) .page-link:active {
+  transform: scale(0.93) !important;
+  transition-duration: 0.12s !important;
+}
+
+.pagination .page-item.active .page-link {
+  transition:
+    transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 0.25s ease !important;
+}
+
+.pagination .page-item.active .page-link:hover {
+  transform: translateY(-2px) !important;
+  box-shadow: 0 8px 18px -4px rgba(166, 23, 28, 0.38) !important;
+}
+
+/* Directional Chevron Nudge on Prev & Next */
+.pagination .page-item .page-link svg,
+.pagination .page-item .page-link i {
+  transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
+}
+
+.pagination .page-item:not(.disabled) .page-link[rel="prev"]:hover svg,
+.pagination .page-item:not(.disabled) .page-link[rel="prev"]:hover i {
+  transform: translateX(-3px);
+}
+
+.pagination .page-item:not(.disabled) .page-link[rel="next"]:hover svg,
+.pagination .page-item:not(.disabled) .page-link[rel="next"]:hover i {
+  transform: translateX(3px);
+}
+
+/* ── Sidebar Navigation Links & Accordion: M3 Expressive Micro-Interactions ─ */
+.nb-sidebar-link,
+.layanan-sidebar-link,
+.profil-social-link {
+  position: relative;
+  transition:
+    background-color 0.22s ease,
+    border-color 0.22s ease,
+    color 0.22s ease,
+    transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 0.25s ease !important;
+}
+
+.nb-sidebar-link:hover,
+.layanan-sidebar-link:hover,
+.profil-social-link:hover {
+  background: #FFF5F5 !important;
+  border-color: rgba(166, 23, 28, 0.28) !important;
+  color: var(--nb-primary, #A6171C) !important;
+  transform: translateX(4px) !important;
+  box-shadow: 0 6px 14px -6px rgba(166, 23, 28, 0.16) !important;
+}
+
+.nb-sidebar-link:active,
+.layanan-sidebar-link:active,
+.profil-social-link:active {
+  transform: translateX(2px) scale(0.98) !important;
+  transition-duration: 0.12s !important;
+}
+
+.nb-sidebar-link.is-active,
+.layanan-sidebar-link.is-active,
+.profil-social-link.is-active {
+  box-shadow: 0 4px 12px -4px rgba(166, 23, 28, 0.2) !important;
+}
+
+.nb-sidebar-link.is-active:hover,
+.layanan-sidebar-link.is-active:hover,
+.profil-social-link.is-active:hover {
+  background: #FECACA !important;
+  transform: translateX(3px) !important;
+}
+
+/* Chevron & icon micro-motion */
+.nb-sidebar-link svg,
+.nb-sidebar-link i,
+.layanan-sidebar-link svg,
+.layanan-sidebar-link i,
+.profil-social-link svg,
+.profil-social-link i {
+  transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
+}
+
+.nb-sidebar-link:hover > svg:last-child,
+.nb-sidebar-link:hover > i:last-child,
+.layanan-sidebar-link:not(.category-accordion-btn):hover > svg:last-child,
+.layanan-sidebar-link:not(.category-accordion-btn):hover > i:last-child,
+.profil-social-link:hover > svg:last-child,
+.profil-social-link:hover > i:last-child {
+  transform: translateX(3px);
+}
+
+.category-accordion-btn[aria-expanded="false"]:hover .chevron-icon,
+.category-accordion-btn[aria-expanded="false"]:hover svg:last-child {
+  transform: translateX(3px);
+}
+
+.category-accordion-btn[aria-expanded="true"]:hover .chevron-icon,
+.category-accordion-btn[aria-expanded="true"]:hover svg:last-child {
+  transform: translateY(2px);
+}
+
+/* Sub-category drawer reveal & item hover */
+@keyframes sidebarSubReveal {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.sub-category-group:not([hidden]) {
+  animation: sidebarSubReveal 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.sub-category-group a,
+.sub-category-link {
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
+}
+
+.sub-category-group a:hover,
+.sub-category-link:hover {
+  transform: translateX(3px);
 }

@@ -20,10 +20,6 @@
 
           <!-- 1. Operasional & Spesialisasi Kami -->
           <div class="card p-4 p-md-5 mb-5">
-            <div class="d-flex align-items-center justify-content-between mb-4 flex-wrap gap-2">
-              <span class="profil-section-label">Fokus Operasional</span>
-              <span class="nb-mono text-muted small">DISTRIBUSI RESMI &amp; COLD-CHAIN</span>
-            </div>
 
             <!-- Hero Image with Clean Precision Frame -->
             <div class="profil-hero-img mb-4">

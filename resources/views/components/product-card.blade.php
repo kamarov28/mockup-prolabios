@@ -26,7 +26,7 @@
 @endif
   <div class="card h-100 product-card border-0">
     <div class="img-wrap position-relative">
-      <img src="{{ $cardImage }}" alt="{{ $firstLineTitle }} — Produk Laboratorium" loading="lazy" decoding="async" width="400" height="250" onerror="this.onerror=null;this.src='{{ asset('images/placeholder.svg') }}';">
+      <img src="{{ $cardImage }}" alt="{{ $firstLineTitle }} — Produk Laboratorium" loading="lazy" decoding="async" width="400" height="250" data-fallback-src="{{ asset('images/placeholder.svg') }}">
       @if(!empty($p['is_featured']))
         <span class="product-badge product-badge--featured" title="Produk Pilihan Editor">
           <i data-lucide="star"></i>
@@ -54,7 +54,7 @@
                 <img src="{{ str_starts_with($p->principal->logo, 'http') || str_starts_with($p->principal->logo, '/') ? $p->principal->logo : asset('storage/' . $p->principal->logo) }}"
                      alt="Logo {{ $p->principal->name }}"
                      loading="lazy"
-                     onerror="this.onerror=null;this.parentElement.style.display='none';">
+                     data-hide-parent-on-error="1">
               </a>
             </div>
           @else
