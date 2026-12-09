@@ -247,9 +247,12 @@ class HomepageSettingsUpdater
         for ($i = 0; $i < 4; $i++) {
             $existingBento = $bentoCards[$i] ?? [];
             $bentoCards[$i] = [
-                'icon' => $request->input("bento_card_icon_$i", $existingBento['icon'] ?? 'bi-patch-check'),
+                'icon' => $request->input("bento_card_icon_$i", $existingBento['icon'] ?? 'badge-check'),
                 'title' => $this->decodeText((string) $request->input("bento_card_title_$i", $existingBento['title'] ?? '')),
                 'desc' => $this->decodeText((string) $request->input("bento_card_desc_$i", $existingBento['desc'] ?? '')),
+                'foot_text' => $this->decodeText((string) $request->input("bento_card_foot_text_$i", $existingBento['foot_text'] ?? '')),
+                'foot_link_text' => $this->decodeText((string) $request->input("bento_card_foot_link_text_$i", $existingBento['foot_link_text'] ?? '')),
+                'foot_link_url' => trim((string) $request->input("bento_card_foot_link_url_$i", $existingBento['foot_link_url'] ?? '')),
             ];
         }
         $patch['bento_cards'] = $bentoCards;

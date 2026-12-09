@@ -232,9 +232,23 @@
                     <label for="bento_card_title_{{ $i }}" class="form-label small fw-bold mb-1" style="color: var(--color-text-main);">Judul Pilar</label>
                     <input type="text" id="bento_card_title_{{ $i }}" class="form-control form-control-sm" name="bento_card_title_{{ $i }}" value="{{ old('bento_card_title_'.$i, html_entity_decode(html_entity_decode((string) ($bCard['title'] ?? ''), ENT_QUOTES | ENT_HTML5, 'UTF-8'), ENT_QUOTES | ENT_HTML5, 'UTF-8')) }}" required>
                   </div>
-                  <div>
+                                    <div class="mb-2">
                     <label for="bento_card_desc_{{ $i }}" class="form-label small fw-bold mb-1" style="color: var(--color-text-main);">Deskripsi Penjelasan</label>
                     <textarea id="bento_card_desc_{{ $i }}" class="form-control form-control-sm" name="bento_card_desc_{{ $i }}" rows="3" required>{{ old('bento_card_desc_'.$i, html_entity_decode(html_entity_decode((string) ($bCard['desc'] ?? ''), ENT_QUOTES | ENT_HTML5, 'UTF-8'), ENT_QUOTES | ENT_HTML5, 'UTF-8')) }}</textarea>
+                  </div>
+                  <div class="pt-2 mt-2 border-top">
+                    <span class="form-label small fw-bold mb-1 d-block" style="color: var(--color-text-muted); font-size: 0.72rem;">FOOTER KARTU (INFO KIRI &amp; LINK KANAN)</span>
+                    <div class="mb-2">
+                      <input type="text" class="form-control form-control-sm" name="bento_card_foot_text_{{ $i }}" value="{{ old('bento_card_foot_text_'.$i, html_entity_decode((string) ($bCard['foot_text'] ?? ''), ENT_QUOTES | ENT_HTML5, 'UTF-8')) }}" placeholder="Teks Info Kiri (misal: Temperatur Terjaga • Packing Farmasi)">
+                    </div>
+                    <div class="row g-2">
+                      <div class="col-5">
+                        <input type="text" class="form-control form-control-sm" name="bento_card_foot_link_text_{{ $i }}" value="{{ old('bento_card_foot_link_text_'.$i, html_entity_decode((string) ($bCard['foot_link_text'] ?? ''), ENT_QUOTES | ENT_HTML5, 'UTF-8')) }}" placeholder="Teks Link (misal: Lihat Layanan)">
+                      </div>
+                      <div class="col-7">
+                        <input type="text" class="form-control form-control-sm" name="bento_card_foot_link_url_{{ $i }}" value="{{ old('bento_card_foot_link_url_'.$i, $bCard['foot_link_url'] ?? '') }}" placeholder="URL Tujuan (misal: /layanan)">
+                      </div>
+                    </div>
                   </div>
                 </div>
               </div>
