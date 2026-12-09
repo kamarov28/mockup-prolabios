@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('title', 'Profil Perusahaan | PT Prolabios Mitra Analitika')
-@section('meta_description', 'Profil PT. Prolabios Mitra Analitika â€” Distributor resmi media kultur mikrobiologi, reagen kimia analitika, dan instrumen laboratorium dengan fasilitas cold-chain di Indonesia.')
+@section('meta_description', 'Profil PT. Prolabios Mitra Analitika — Distributor resmi media kultur mikrobiologi, reagen kimia analitika, dan instrumen laboratorium dengan fasilitas cold-chain di Indonesia.')
 
 @section('content')
   <x-subpage-hero
@@ -39,14 +39,14 @@
                   Didirikan untuk menjawab kendala pasokan laboratorium di Indonesia, <strong>PT. Prolabios Mitra Analitika (PMA)</strong> berfokus pada penyediaan media mikrobiologi siap pakai, dehidrasi media, indikator biologi, serta instrumen preparasi analitika.
                 </p>
                 <p>
-                  Setiap batch produk kami sertakan dengan dokumen ketertelusuran lengkap: <strong>Certificate of Analysis (COA)</strong>, <strong>Material Safety Data Sheet (MSDS)</strong>, dan izin edar resmi dari otoritas terkait. Untuk media kultur sensitif suhu, kami menerapkan sistem penyimpanan dan ekspedisi rantai dingin (<em>cold-chain 2Â°C â€“ 8Â°C</em>) dengan pemantau suhu guna menjaga viabilitas media hingga tiba di lab Anda.
+                  Setiap batch produk kami sertakan dengan dokumen ketertelusuran lengkap: <strong>Certificate of Analysis (COA)</strong>, <strong>Material Safety Data Sheet (MSDS)</strong>, dan izin edar resmi dari otoritas terkait. Untuk media kultur sensitif suhu, kami menerapkan sistem penyimpanan dan ekspedisi rantai dingin (<em>cold-chain 2°C – 8°C</em>) dengan pemantau suhu guna menjaga viabilitas media hingga tiba di lab Anda.
                 </p>
               @endif
             </div>
 
             <!-- Capability Chips -->
             <div class="pt-3 nb-card-foot d-flex flex-wrap gap-2">
-              <span class="nb-badge-sm"><i data-lucide="check" class="me-1 text-primary"></i> Cold-Chain 2Â°C â€“ 8Â°C</span>
+              <span class="nb-badge-sm"><i data-lucide="check" class="me-1 text-primary"></i> Cold-Chain 2°C – 8°C</span>
               <span class="nb-badge-sm"><i data-lucide="check" class="me-1 text-primary"></i> COA &amp; MSDS per Nomor Lot</span>
               <span class="nb-badge-sm"><i data-lucide="check" class="me-1 text-primary"></i> Registrasi Kemenkes / AKL-AKD</span>
               <span class="nb-badge-sm"><i data-lucide="check" class="me-1 text-primary"></i> Dukungan Instalasi IQ/OQ</span>
@@ -202,7 +202,7 @@
                   <i data-lucide="badge-check" class="text-primary mt-1"></i>
                   <div>
                     <strong class="d-block text-ink" style="font-size: 0.88rem;">Penyimpanan Rantai Dingin</strong>
-                    <span class="text-muted small">Fasilitas cold storage terkontrol 2Â°C â€“ 8Â°C.</span>
+                    <span class="text-muted small">Fasilitas cold storage terkontrol 2°C – 8°C.</span>
                   </div>
                 </div>
               </div>
