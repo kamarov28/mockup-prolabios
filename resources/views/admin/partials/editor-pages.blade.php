@@ -1,4 +1,4 @@
-﻿@php
+@php
   $activeTab = request('tab', 'profil');$val = fn (string $k) => old($k, html_entity_decode((string) ($homeData[$k] ?? ''), ENT_QUOTES | ENT_HTML5, 'UTF-8'));
 
   $pagesConfig = [
@@ -64,7 +64,7 @@
     </ul>
   </div>
 
-  <form action="{{ route('admin.home.update') }}" method="POST" class="admin-card-body p-4" style="background: var(--color-surface);">
+  <form action="{{ route('admin.home.update') }}" method="POST" enctype="multipart/form-data" class="admin-card-body p-4" style="background: var(--color-surface);">
     @csrf
     <input type="hidden" name="section" value="pages">
     <input type="hidden" name="tab" value="{{ $activeTab }}">
@@ -99,6 +99,27 @@
             <div class="p-3 p-md-4 rounded mb-4" style="background: var(--color-surface-2); border: 1px solid var(--color-border);">
               <span class="admin-badge admin-badge-accent mb-2">Narasi Utama Profil</span>
               <h3 class="h6 fw-bold mb-3" style="font-family: var(--font-headline);">Bagian Fokus Operasional &amp; Spesialisasi</h3>
+                            <div class="mb-3">
+                <label class="admin-form-label mb-2">Gambar Utama Halaman Profil</label>
+                @php $profilImg = $val('profil_hero_image') ?: '/images/sectors/general-purpose.jpg'; @endphp
+                <div class="row g-3 align-items-center">
+                  <div class="col-md-5">
+                    <div class="overflow-hidden" style="aspect-ratio: 16/9; background: #fff; border: 1px solid var(--color-border); border-radius: 8px;">
+                      <img src="{{ str_starts_with($profilImg, 'http') ? $profilImg : asset(ltrim($profilImg, '/')) }}" alt="Preview Gambar Profil" class="w-100 h-100" style="object-fit: cover;">
+                    </div>
+                  </div>
+                  <div class="col-md-7">
+                    <div class="mb-2">
+                      <label for="profil_hero_image_file" class="form-label small fw-bold mb-1">Upload File Gambar Baru</label>
+                      <input type="file" id="profil_hero_image_file" name="profil_hero_image_file" class="form-control form-control-sm" accept="image/jpeg,image/png,image/webp,image/gif">
+                    </div>
+                    <div>
+                      <label for="profil_hero_image_url" class="form-label small fw-bold mb-1">Atau Gunakan URL / Path Gambar</label>
+                      <input type="text" id="profil_hero_image_url" name="profil_hero_image_url" class="form-control form-control-sm" value="{{ $profilImg }}" placeholder="/images/... atau https://...">
+                    </div>
+                  </div>
+                </div>
+              </div>
               <div class="mb-3">
                 <label for="profil_story_title" class="admin-form-label mb-2">Sub-Judul Bagian Operasional</label>
                 <input type="text" class="form-control" id="profil_story_title" name="profil_story_title" value="{{ $val('profil_story_title') }}">
@@ -201,7 +222,35 @@
                     </button>
                   </h2>
                   <div id="accLayanan_{{ $sCode }}" class="accordion-collapse collapse {{ $sCode === 's1' ? 'show' : '' }}" data-bs-parent="#layananSectionsAcc">
-                    <div class="accordion-body p-3 p-md-4" style="background: var(--color-surface-2);">
+                                        <div class="accordion-body p-3 p-md-4" style="background: var(--color-surface-2);">
+                      <div class="mb-3">
+                        <label class="admin-form-label mb-2">Gambar Utama {{ $sMeta['badge'] }}</label>
+                        @php
+                          $sImgDefaults = [
+                            's1' => 'https://images.unsplash.com/photo-1581093588401-fbb62a02f120?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80',
+                            's2' => 'https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80',
+                            's3' => 'https://images.unsplash.com/photo-1524178232363-1fb2b075b655?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80',
+                          ];
+                          $sImgVal = $val("services_{$sCode}_image") ?: ($sImgDefaults[$sCode] ?? '');
+                        @endphp
+                        <div class="row g-3 align-items-center">
+                          <div class="col-md-5">
+                            <div class="overflow-hidden" style="aspect-ratio: 16/9; background: #fff; border: 1px solid var(--color-border); border-radius: 8px;">
+                              <img src="{{ str_starts_with($sImgVal, 'http') ? $sImgVal : asset(ltrim($sImgVal, '/')) }}" alt="Preview {{ $sMeta['badge'] }}" class="w-100 h-100" style="object-fit: cover;">
+                            </div>
+                          </div>
+                          <div class="col-md-7">
+                            <div class="mb-2">
+                              <label for="services_{{ $sCode }}_image_file" class="form-label small fw-bold mb-1">Upload File Gambar Baru</label>
+                              <input type="file" id="services_{{ $sCode }}_image_file" name="services_{{ $sCode }}_image_file" class="form-control form-control-sm" accept="image/jpeg,image/png,image/webp,image/gif">
+                            </div>
+                            <div>
+                              <label for="services_{{ $sCode }}_image_url" class="form-label small fw-bold mb-1">Atau Gunakan URL / Path Gambar</label>
+                              <input type="text" id="services_{{ $sCode }}_image_url" name="services_{{ $sCode }}_image_url" class="form-control form-control-sm" value="{{ $sImgVal }}" placeholder="/storage/... atau https://...">
+                            </div>
+                          </div>
+                        </div>
+                      </div>
                       <div class="mb-3"><label class="admin-form-label mb-1">Judul Blok {{ $sMeta['badge'] }}</label><input type="text" class="form-control" name="services_{{ $sCode }}_title" value="{{ $val("services_{$sCode}_title") }}"></div>
                       <div class="mb-3"><label class="admin-form-label mb-1">Deskripsi Utama {{ $sMeta['badge'] }}</label><textarea class="form-control js-summernote-compact" name="services_{{ $sCode }}_desc" rows="2">{{ $val("services_{$sCode}_desc") }}</textarea></div>
                       <div class="row g-3 mb-3">
@@ -287,3 +336,4 @@
     </div>
   </form>
 </div>
+

@@ -97,6 +97,10 @@ class HomepageSettingsUpdater
     private function validatePages(Request $request): void
     {
         $rules = ['profil_story_body' => 'nullable|string|max:15000'];
+        $rules['profil_hero_image_url'] = 'nullable|string|max:1000';
+        $rules['services_s1_image_url'] = 'nullable|string|max:1000';
+        $rules['services_s2_image_url'] = 'nullable|string|max:1000';
+        $rules['services_s3_image_url'] = 'nullable|string|max:1000';
         $shortKeys = [ 'profil_title', 'profil_story_title', 'profil_commitments_title', 'profil_commit_1_title', 'profil_commit_2_title', 'profil_commit_3_title', 'profil_values_title', 'profil_reg_title', 'profil_info_sector', 'profil_info_slogan', 'profil_info_coverage', 'profil_info_services', 'services_title', 'services_s1_title', 'services_s1_f1_title', 'services_s1_f2_title', 'services_s1_f3_title', 'services_s1_cta_title', 'services_s2_title', 'services_s2_f1_title', 'services_s2_f2_title', 'services_s2_f3_title', 'services_s2_cta_title', 'services_s3_title', 'services_s3_f1_title', 'services_s3_f2_title', 'services_s3_f3_title', 'services_s3_cta_title', 'products_title', 'products_empty_title', 'sectors_title', 'sectors_table_sub', 'sectors_related_title', 'sectors_cta_title', 'info_title', 'info_newsletter_title', 'info_detail_cta_title', 'contact_title', 'contact_form_title', 'contact_success_title', ];$textKeys = [
             'profil_subtitle', 'profil_commitments_sub',
             'profil_commit_1_desc', 'profil_commit_2_desc', 'profil_commit_3_desc',
@@ -161,6 +165,23 @@ class HomepageSettingsUpdater
                 $patch['profil_story_body'] = HtmlSanitizer::clean($normalized);
             }
         }
+                $existingProfilImg = $homeData['profil_hero_image'] ?? '/images/sectors/general-purpose.jpg';
+        $patch['profil_hero_image'] = $this->handleImageUpload(
+            $request, 'profil_hero_image_file', 'profil_hero_image_url', $existingProfilImg
+        );
+
+                $serviceDefaults = [
+            's1' => 'https://images.unsplash.com/photo-1581093588401-fbb62a02f120?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80',
+            's2' => 'https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80',
+            's3' => 'https://images.unsplash.com/photo-1524178232363-1fb2b075b655?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80',
+        ];
+        foreach ($serviceDefaults as $sCode => $defImg) {
+            $existingSImg = $homeData["services_{$sCode}_image"] ?? $defImg;
+            $patch["services_{$sCode}_image"] = $this->handleImageUpload(
+                $request, "services_{$sCode}_image_file", "services_{$sCode}_image_url", $existingSImg
+            );
+        }
+
         return $patch;
     }
 
@@ -348,3 +369,4 @@ class HomepageSettingsUpdater
         );
     }
 }
+

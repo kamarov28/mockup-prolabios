@@ -69,7 +69,7 @@
           <!-- Service Block: Maintenance & Repair -->
           <div id="service-content-maintenance" class="service-content-block {{ $activeService == 'maintenance' ? '' : 'd-none' }}">
             <div class="profil-hero-img mb-4">
-              <img src="https://images.unsplash.com/photo-1581093588401-fbb62a02f120?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" alt="Layanan Perawatan" class="w-100" loading="lazy" decoding="async">
+              @php $s1Img = $siteSettings['services_s1_image'] ?? 'https://images.unsplash.com/photo-1581093588401-fbb62a02f120?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80'; @endphp<img src="{{ str_starts_with($s1Img, 'http') ? $s1Img : asset(ltrim($s1Img, '/')) }}" alt="Layanan Perawatan" class="w-100" loading="lazy" decoding="async">
             </div>
             <span class="profil-section-label"><i data-lucide="wrench" class="me-1"></i> Layanan 01</span>
             <h2 class="profil-section-title">{{ $siteSettings['services_s1_title'] ?? 'Perawatan & Perbaikan Instrumen' }}</h2>
@@ -111,7 +111,7 @@
           <!-- Service Block: Lab Design & Build -->
           <div id="service-content-labdesign" class="service-content-block {{ $activeService == 'labdesign' ? '' : 'd-none' }}">
             <div class="profil-hero-img mb-4">
-              <img src="https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" alt="Lab Design & Build" class="w-100" loading="lazy" decoding="async">
+              @php $s2Img = $siteSettings['services_s2_image'] ?? 'https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80'; @endphp<img src="{{ str_starts_with($s2Img, 'http') ? $s2Img : asset(ltrim($s2Img, '/')) }}" alt="Lab Design & Build" class="w-100" loading="lazy" decoding="async">
             </div>
             <span class="profil-section-label"><i data-lucide="layout" class="me-1"></i> Layanan 02</span>
             <h2 class="profil-section-title">{{ $siteSettings['services_s2_title'] ?? 'Desain & Pembangunan Laboratorium' }}</h2>
@@ -153,7 +153,7 @@
           <!-- Service Block: Consultation & Training -->
           <div id="service-content-consultation" class="service-content-block {{ $activeService == 'consultation' ? '' : 'd-none' }}">
             <div class="profil-hero-img mb-4">
-              <img src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" alt="Konsultasi &amp; Pelatihan" class="w-100" loading="lazy" decoding="async">
+              @php $s3Img = $siteSettings['services_s3_image'] ?? 'https://images.unsplash.com/photo-1524178232363-1fb2b075b655?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80'; @endphp<img src="{{ str_starts_with($s3Img, 'http') ? $s3Img : asset(ltrim($s3Img, '/')) }}" alt="Konsultasi &amp; Pelatihan" class="w-100" loading="lazy" decoding="async">
             </div>
             <span class="profil-section-label"><i data-lucide="graduation-cap" class="me-1"></i> Layanan 03</span>
             <h2 class="profil-section-title">{{ $siteSettings['services_s3_title'] ?? 'Konsultasi Metode & Pelatihan Analis' }}</h2>

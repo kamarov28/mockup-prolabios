@@ -29,7 +29,7 @@ class HomepageService
     }
 
     /**
-     * Fresh read bypassing cache — use before admin updates to avoid stale overwrites.
+     * Fresh read bypassing cache â€” use before admin updates to avoid stale overwrites.
      */
     public function getHomepageDataFresh(): array
     {
@@ -43,7 +43,7 @@ class HomepageService
         try {
             $rows = HomepageSetting::query()->pluck('value', 'key')->toArray();
         } catch (\Exception $e) {
-            // Table not yet created (first boot before migrate) – fall back to defaults
+            // Table not yet created (first boot before migrate) â€“ fall back to defaults
             return $default;
         }
 
@@ -139,7 +139,7 @@ class HomepageService
                 [
                     'icon' => 'thermometer-snowflake',
                     'title' => 'Logistik Cold-Chain Terpantau',
-                    'desc' => 'Distribusi berinsulasi termal khusus menjaga kestabilan enzim, media siap pakai, dan reagen sensitif suhu (2°C–8°C).',
+                    'desc' => 'Distribusi berinsulasi termal khusus menjaga kestabilan enzim, media siap pakai, dan reagen sensitif suhu (2Â°Câ€“8Â°C).',
                 ],
                 [
                     'icon' => 'wrench',
@@ -181,7 +181,7 @@ class HomepageService
             // 4. CTA Banner
             'cta_banner_badge' => 'PENGAJUAN PENAWARAN (RFQ)',
             'cta_banner_title' => 'Butuh Surat Penawaran Harga (SPH) Resmi untuk Pengadaan?',
-            'cta_banner_sub' => 'Kirim daftar kebutuhan instrumen atau reagen Anda — tim sales teknis kami akan menerbitkan penawaran harga resmi dan konfirmasi lot dalam 1–2 jam kerja.',
+            'cta_banner_sub' => 'Kirim daftar kebutuhan instrumen atau reagen Anda â€” tim sales teknis kami akan menerbitkan penawaran harga resmi dan konfirmasi lot dalam 1â€“2 jam kerja.',
             'cta_banner_btn_text' => 'Konsultasi Kebutuhan Pengadaan',
             'cta_banner_btn_url' => '/kontak',
 
@@ -214,9 +214,10 @@ class HomepageService
 
             // Sub-page Headers & Editorial Copy
             'profil_title' => 'Distribusi Reagen & Alat Laboratorium Bergaransi Resmi',
+            'profil_hero_image' => '/images/sectors/general-purpose.jpg',
             'profil_subtitle' => '<strong>PT. Prolabios Mitra Analitika (PMA)</strong> menyuplai media kultur mikrobiologi, reagen kimia analitik, dan instrumen uji untuk laboratorium industri pangan, farmasi, universitas, dan fasilitas riset di Indonesia.',
             'profil_story_title' => 'Pasokan Reagen & Instrumen Siap Audit',
-                        'profil_story_body' => "<p>Didirikan untuk menjawab kendala pasokan laboratorium di Indonesia, <strong>PT. Prolabios Mitra Analitika (PMA)</strong> berfokus pada penyediaan media mikrobiologi siap pakai, dehidrasi media, indikator biologi, serta instrumen preparasi analitika.</p>\n<p>Setiap batch produk kami sertakan dengan dokumen ketertelusuran lengkap: <strong>Certificate of Analysis (COA)</strong>, <strong>Material Safety Data Sheet (MSDS)</strong>, dan izin edar resmi dari otoritas terkait. Untuk media kultur sensitif suhu, kami menerapkan sistem penyimpanan dan ekspedisi rantai dingin (<em>cold-chain 2°C – 8°C</em>) dengan pemantau suhu guna menjaga viabilitas media hingga tiba di lab Anda.</p>",
+                        'profil_story_body' => "<p>Didirikan untuk menjawab kendala pasokan laboratorium di Indonesia, <strong>PT. Prolabios Mitra Analitika (PMA)</strong> berfokus pada penyediaan media mikrobiologi siap pakai, dehidrasi media, indikator biologi, serta instrumen preparasi analitika.</p>\n<p>Setiap batch produk kami sertakan dengan dokumen ketertelusuran lengkap: <strong>Certificate of Analysis (COA)</strong>, <strong>Material Safety Data Sheet (MSDS)</strong>, dan izin edar resmi dari otoritas terkait. Untuk media kultur sensitif suhu, kami menerapkan sistem penyimpanan dan ekspedisi rantai dingin (<em>cold-chain 2Â°C â€“ 8Â°C</em>) dengan pemantau suhu guna menjaga viabilitas media hingga tiba di lab Anda.</p>",
             'profil_commitments_title' => '3 Komitmen Operasional Kami',
             'profil_commitments_sub' => 'Standar kerja harian tim Prolabios dalam mengawal pengadaan material uji Anda.',
             'profil_commit_1_title' => 'Ketertelusuran Batch',
@@ -297,6 +298,9 @@ class HomepageService
             'sectors_subtitle' => 'Mendukung akurasi kendali mutu (QC/QA), riset aplikasi, dan kepatuhan regulasi di industri farmasi, makanan & minuman, agrikultur, hingga pengolahan air di seluruh Indonesia.',
             'sectors_banner_image' => 'https://images.unsplash.com/photo-1574585141047-92e105e4d9eb?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80',
 
+            'services_s1_image' => 'https://images.unsplash.com/photo-1581093588401-fbb62a02f120?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80',
+            'services_s2_image' => 'https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80',
+            'services_s3_image' => 'https://images.unsplash.com/photo-1524178232363-1fb2b075b655?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80',
             'services_title' => 'Layanan Purna Jual & Rekayasa Laboratorium',
             'services_subtitle' => 'Solusi komprehensif mulai dari pemeliharaan instrumen, kalibrasi internal, perancangan layout lab berstandar ISO/GLP, hingga pelatihan terakreditasi prinsipal.',
             'services_banner_image' => 'https://images.unsplash.com/photo-1581093588401-fbb62a02f120?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80',
@@ -311,3 +315,4 @@ class HomepageService
         ];
     }
 }
+
