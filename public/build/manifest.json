@@ -1,6 +1,6 @@
 {
-  "_lucide-icons-Lq6trHgR.js": {
-    "file": "assets/lucide-icons-Lq6trHgR.js",
+  "_lucide-icons-B0Wzd5RG.js": {
+    "file": "assets/lucide-icons-B0Wzd5RG.js",
     "name": "lucide-icons"
   },
   "resources/css/admin.css": {
@@ -13,7 +13,7 @@
     "isEntry": true
   },
   "resources/css/site.css": {
-    "file": "assets/site-Dv5jbdt6.css",
+    "file": "assets/site-CITuah9F.css",
     "name": "site",
     "names": [
       "site.css"
@@ -31,21 +31,21 @@
     "isEntry": true
   },
   "resources/js/admin.js": {
-    "file": "assets/admin-jNSF43ul.js",
+    "file": "assets/admin-Bfcb-9k_.js",
     "name": "admin",
     "src": "resources/js/admin.js",
     "isEntry": true,
     "imports": [
-      "_lucide-icons-Lq6trHgR.js"
+      "_lucide-icons-B0Wzd5RG.js"
     ]
   },
   "resources/js/app.js": {
-    "file": "assets/app-DO9-H3uY.js",
+    "file": "assets/app-ywt-AWbS.js",
     "name": "app",
     "src": "resources/js/app.js",
     "isEntry": true,
     "imports": [
-      "_lucide-icons-Lq6trHgR.js"
+      "_lucide-icons-B0Wzd5RG.js"
     ]
   }
 }

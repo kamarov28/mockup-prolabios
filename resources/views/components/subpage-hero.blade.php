@@ -7,7 +7,7 @@
 <section {{ $attributes->merge(['class' => 'profil-hero-banner subpage-hero-banner']) }}>
   <div class="container">
     <div class="row align-items-center">
-      <div class="col-lg-9">
+      <div class="col-12">
         @if(!empty($badge))
           <span class="nb-badge">
             {!! $badge !!}
