@@ -1,3 +1,57 @@
+<style>
+.lang-capsule-switch {
+position: relative;
+display: inline-flex;
+align-items: center;
+justify-content: space-between;
+width: 68px;
+height: 30px;
+padding: 2px;
+border-radius: 9999px;
+background: rgba(30, 30, 30, 0.08);
+border: 1px solid rgba(30, 30, 30, 0.10);
+cursor: pointer;
+user-select: none;
+vertical-align: middle;
+transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+.lang-capsule-switch:hover {
+background: rgba(30, 30, 30, 0.13);
+}
+.lang-capsule-switch__label {
+position: relative;
+z-index: 1;
+flex: 1;
+font-size: 0.72rem;
+font-weight: 700;
+line-height: 1;
+text-align: center;
+color: rgba(30, 30, 30, 0.55);
+pointer-events: none;
+}
+.lang-capsule-switch__thumb {
+position: absolute;
+z-index: 2;
+top: 2px;
+left: 2px;
+width: 31px;
+height: 24px;
+border-radius: 9999px;
+background: #ffffff;
+color: #111827;
+font-size: 0.72rem;
+font-weight: 700;
+display: inline-flex;
+align-items: center;
+justify-content: center;
+box-shadow: 0 1px 4px rgba(0, 0, 0, 0.16);
+transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+pointer-events: none;
+}
+.lang-capsule-switch[data-locale="en"] .lang-capsule-switch__thumb {
+transform: translateX(31px);
+}
+</style>
 <!-- Header / Navigation -->
 <nav class="navbar navbar-expand-lg navbar-light py-2 py-lg-2.5">
   <div class="container-fluid px-3 px-lg-4">
@@ -12,10 +66,26 @@
         $currLocale = app()->getLocale();
       @endphp
 
-      <div class="d-inline-flex align-items-center rounded-pill p-1" style="background: rgba(30,30,30,0.06); font-size: 0.72rem; font-weight: 700;" aria-label="Language Switcher">
-        <a href="{{ route('locale.switch', 'id') }}" class="text-decoration-none px-2 py-1 rounded-pill {{ $currLocale === 'id' ? 'bg-white text-dark shadow-sm' : 'text-muted' }}">ID</a>
-        <a href="{{ route('locale.switch', 'en') }}" class="text-decoration-none px-2 py-1 rounded-pill {{ $currLocale === 'en' ? 'bg-white text-dark shadow-sm' : 'text-muted' }}">EN</a>
-      </div>
+        @php
+    $currLocale = app()->getLocale();
+    $nextLocale = $currLocale === 'en' ? 'id' : 'en';
+  @endphp
+
+  <button
+    type="button"
+    class="lang-capsule-switch js-lang-switch"
+    data-locale="{{ $currLocale }}"
+    data-id-url="{{ route('locale.switch', 'id') }}"
+    data-en-url="{{ route('locale.switch', 'en') }}"
+    data-toggle-url="{{ route('locale.switch', $nextLocale) }}"
+    aria-label="Language Switcher"
+    aria-pressed="{{ $currLocale === 'en' ? 'true' : 'false' }}"
+    title="{{ $currLocale === 'en' ? 'Switch to Bahasa Indonesia' : 'Switch to English' }}"
+  >
+    <span class="lang-capsule-switch__thumb" aria-hidden="true">{{ strtoupper($currLocale) }}</span>
+    <span class="lang-capsule-switch__label">ID</span>
+    <span class="lang-capsule-switch__label">EN</span>
+  </button>
 
       <a href="{{ route('cart.index') }}" class="nb-icon-btn position-relative text-decoration-none" title="{{ __('Keranjang pengajuan penawaran') }}" aria-label="{{ __('Keranjang pengajuan penawaran') }}">
         <i data-lucide="shopping-cart"></i>
@@ -67,10 +137,25 @@
             </a>
           </li>
           <li class="nav-item d-none d-lg-flex align-items-center gap-2 ms-lg-2 navbar-utilities">
-            <div class="d-inline-flex align-items-center rounded-pill p-1" style="background: rgba(30,30,30,0.06); border: 1px solid rgba(30,30,30,0.08); font-size: 0.74rem; font-weight: 700;" aria-label="Language Switcher">
-              <a href="{{ route('locale.switch', 'id') }}" class="text-decoration-none px-2 py-1 rounded-pill {{ $currLocale === 'id' ? 'bg-white text-dark shadow-sm' : 'text-muted' }}" title="Bahasa Indonesia">ID</a>
-              <a href="{{ route('locale.switch', 'en') }}" class="text-decoration-none px-2 py-1 rounded-pill {{ $currLocale === 'en' ? 'bg-white text-dark shadow-sm' : 'text-muted' }}" title="English">EN</a>
-            </div>
+                    @php
+          $currLocale = app()->getLocale();
+          $nextLocale = $currLocale === 'en' ? 'id' : 'en';
+        @endphp
+        <button
+          type="button"
+          class="lang-capsule-switch js-lang-switch"
+          data-locale="{{ $currLocale }}"
+          data-id-url="{{ route('locale.switch', 'id') }}"
+          data-en-url="{{ route('locale.switch', 'en') }}"
+          data-toggle-url="{{ route('locale.switch', $nextLocale) }}"
+          aria-label="Language Switcher"
+          aria-pressed="{{ $currLocale === 'en' ? 'true' : 'false' }}"
+          title="Bahasa Indonesia / English"
+        >
+          <span class="lang-capsule-switch__thumb" aria-hidden="true">{{ strtoupper($currLocale) }}</span>
+          <span class="lang-capsule-switch__label">ID</span>
+          <span class="lang-capsule-switch__label">EN</span>
+        </button>
 
             <a href="{{ route('cart.index') }}" class="nb-icon-btn position-relative text-decoration-none" title="{{ __('Keranjang pengajuan penawaran') }}" aria-label="{{ __('Keranjang pengajuan penawaran') }}">
               <i data-lucide="shopping-cart"></i>
@@ -89,3 +174,41 @@
     </div>
   </div>
 </nav>
+<script @nonce>
+(function() {
+if (window.__prolabiosLangSwitchBound) return;
+window.__prolabiosLangSwitchBound = true;
+
+document.addEventListener('click', function(e) {
+  const target = e.target instanceof Element ? e.target : null;
+  const btn = target ? target.closest('.js-lang-switch') : null;
+  if (!btn) return;
+
+  const current = btn.getAttribute('data-locale') || 'id';
+  const rect = btn.getBoundingClientRect();
+  const clickX = e.clientX - rect.left;
+  const isRightSide = rect.width > 0 && clickX >= rect.width / 2;
+
+  let targetLocale = current === 'en' ? 'id' : 'en';
+  if (rect.width > 0) {
+    targetLocale = isRightSide ? 'en' : 'id';
+    if (targetLocale === current) {
+      targetLocale = current === 'en' ? 'id' : 'en';
+    }
+  }
+
+  const nextUrl = targetLocale === 'en'
+    ? btn.getAttribute('data-en-url')
+    : btn.getAttribute('data-id-url');
+
+  btn.setAttribute('data-locale', targetLocale);
+  btn.setAttribute('aria-pressed', targetLocale === 'en' ? 'true' : 'false');
+  const thumb = btn.querySelector('.lang-capsule-switch__thumb');
+  if (thumb) thumb.textContent = targetLocale.toUpperCase();
+
+  if (nextUrl) {
+    window.location.href = nextUrl;
+  }
+});
+})();
+</script>

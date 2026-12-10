@@ -16,6 +16,9 @@
   } elseif ($section === 'contacts') {
       $pageTitle = 'Pengaturan Kontak & Alamat';
   } elseif ($section === 'general') {
+    $pageTitle = 'Pengaturan Umum';
+} elseif ($section === 'translations') {
+    $pageTitle = 'Terjemahan Konten (ID & EN)';
       $pageTitle = 'Pengaturan Umum, Logo & SEO';
   } else {
       $pageTitle = 'Pengaturan & Editor Halaman Website';
@@ -67,7 +70,7 @@
           <a href="{{ route('admin.home.edit', ['section' => 'contacts']) }}" class="admin-view-switcher-btn {{ $section === 'contacts' ? 'active' : '' }}" style="padding: 6px 14px; font-size: 0.78rem;">
             <i data-lucide="phone-outgoing" class="me-1"></i> <span>Kontak & Alamat</span>
           </a>
-          <a href="{{ route('admin.home.edit', ['section' => 'general']) }}" class="admin-view-switcher-btn {{ $section === 'general' ? 'active' : '' }}" style="padding: 6px 14px; font-size: 0.78rem;">
+<a href="{{ route('admin.home.edit', ['section' => 'general']) }}" class="admin-view-switcher-btn {{ $section === 'general' ? 'active' : '' }}" style="padding: 6px 14px; font-size: 0.78rem;">
             <i data-lucide="settings" class="me-1"></i> <span>Umum & SEO</span>
           </a>
         </div>
@@ -181,11 +184,31 @@
               Nama PT resmi, jam operasional, logo &amp; favicon, banner login, meta deskripsi SEO, dan media sosial.
             </p>
           </div>
-          <a href="{{ route('admin.home.edit', ['section' => 'general']) }}" class="admin-btn admin-btn-outline text-center w-100 justify-content-center">
+<a href="{{ route('admin.home.edit', ['section' => 'general']) }}" class="admin-btn admin-btn-outline text-center w-100 justify-content-center">
             <span>Edit Setelan</span> <i data-lucide="arrow-right" class="ms-1"></i>
           </a>
         </div>
       </div>
+
+  <div class="col-md-6">
+    <div class="admin-card h-100 d-flex flex-column justify-content-between p-4">
+      <div>
+        <div class="d-flex align-items-center justify-content-between mb-3">
+          <div class="d-flex align-items-center justify-content-center" style="width: 44px; height: 44px; border-radius: 10px; background: #E0E7FF; color: #3730A3;">
+            <i data-lucide="book-open" class="fs-5"></i>
+          </div>
+          <span class="admin-badge admin-badge-info">ID &amp; EN</span>
+        </div>
+        <h3 class="h5 fw-bold mb-2" style="font-family: var(--font-headline); color: var(--color-text-main);">Terjemahan Konten</h3>
+        <p style="color: var(--color-text-muted); font-size: 0.85rem; line-height: 1.6; margin-bottom: 24px;">
+          Kelola teks bahasa Indonesia (ID) dan Inggris (EN) dalam kartu terpisah dengan fallback otomatis ke ID jika EN kosong.
+        </p>
+      </div>
+      <a href="{{ route('admin.home.edit', ['section' => 'translations']) }}" class="admin-btn admin-btn-outline text-center w-100 justify-content-center">
+        <span>Kelola Terjemahan</span> <i data-lucide="arrow-right" class="ms-1"></i>
+      </a>
+    </div>
+  </div>
     </div>
   @endif
 
@@ -195,6 +218,8 @@
     @include('admin.partials.editor-pages')
   @elseif($section === 'contacts' || $section === 'general')
     @include('admin.partials.editor-settings')
+  @elseif($section === 'translations')
+    @include('admin.partials.editor-translations')
   @endif
 
 </div>

@@ -326,5 +326,46 @@ class HomepageService
             'contact_banner_image' => 'https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80',
         ];
     }
-}
 
+    /**
+     * Resolve a homepage setting key with automatic fallback to ID when EN is empty.
+     */
+    public static function resolveSetting(array $settings, string $key, mixed $default = '', ?string $locale = null): mixed
+    {
+        $locale = $locale ?: app()->getLocale();
+        $idValue = $settings[$key] ?? $default;
+
+        if ($locale === 'en') {
+            $enValue = $settings[$key . '_en'] ?? null;
+            if (is_string($enValue) && trim($enValue) !== '') {
+                return $enValue;
+            }
+            if (! is_string($enValue) && $enValue !== null && $enValue !== []) {
+                return $enValue;
+            }
+        }
+
+        return $idValue;
+    }
+
+    /**
+     * Resolve a localized sub-field (e.g. 'title' -> 'title_en') inside an associative item array.
+     */
+    public static function resolveArrayField(array $item, string $field, mixed $default = '', ?string $locale = null): mixed
+    {
+        $locale = $locale ?: app()->getLocale();
+        $idValue = $item[$field] ?? $default;
+
+        if ($locale === 'en') {
+            $enValue = $item[$field . '_en'] ?? null;
+            if (is_string($enValue) && trim($enValue) !== '') {
+                return $enValue;
+            }
+            if (! is_string($enValue) && $enValue !== null && $enValue !== []) {
+                return $enValue;
+            }
+        }
+
+        return $idValue;
+    }
+}
