@@ -4,19 +4,19 @@
 
     <div class="d-flex align-items-center gap-2 mb-2">
       <i data-lucide="shield-check" style="color: #A6171C; font-size: 1.25rem;"></i>
-      <span class="fw-bold" style="font-family: var(--font-headline, 'IBM Plex Sans', sans-serif); font-size: 0.95rem; color: #111827; letter-spacing: -0.01em;">Privasi &amp; Penggunaan Cookie</span>
+      <span class="fw-bold" style="font-family: var(--font-headline, 'IBM Plex Sans', sans-serif); font-size: 0.95rem; color: #111827; letter-spacing: -0.01em;">{{ __('Privasi & Penggunaan Cookie') }}</span>
     </div>
 
     <p class="mb-3" style="font-size: 0.84rem; line-height: 1.55; color: #4B5563;">
-      Kami menggunakan cookie untuk memastikan navigasi katalog instrumen dan reagen lab berjalan optimal serta memproses permintaan penawaran Anda sesuai UU No. 27 Tahun 2022 (UU PDP).
+      {{ __('Kami menggunakan cookie untuk memastikan navigasi katalog instrumen dan reagen lab berjalan optimal serta memproses permintaan penawaran Anda sesuai UU No. 27 Tahun 2022 (UU PDP).') }}
     </p>
 
     <div class="d-flex align-items-center justify-content-between gap-3 pt-2" style="border-top: 1px solid #E5E7EB;">
       <a href="{{ route('privacy') }}" style="font-size: 0.82rem; color: #A6171C; font-weight: 600; text-decoration: underline;">
-        Pelajari Selengkapnya
+        {{ __('Pelajari Selengkapnya') }}
       </a>
       <button id="acceptCookieConsentBtn" type="button" class="nb-btn nb-btn-primary" style="font-size: 0.78rem; padding: 6px 14px; font-weight: 700;">
-        Saya Mengerti
+        {{ __('Saya Mengerti') }}
       </button>
     </div>
 

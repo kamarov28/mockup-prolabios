@@ -61,6 +61,7 @@ class AdminSectorController extends Controller
         ];
 
         $this->sectors->addSector($sector);
+        if ($secModel = \App\Models\Sector::find($id)) { $enIn = $request->input('translations.en', []); if (isset($enIn['description'])) { $enIn['description'] = array_values(array_filter(array_map('trim', explode("\n", (string) $enIn['description'])))); } $this->syncEnTranslations($secModel, $enIn); }
 
         AuditLogger::log('sector.create', 'Sector', $id, [
             'name' => $sector['name'],
@@ -104,6 +105,7 @@ class AdminSectorController extends Controller
         ];
 
         $this->sectors->updateSector($id, $updatedSector);
+        if ($secModel = \App\Models\Sector::find($id)) { $enIn = $request->input('translations.en', []); if (isset($enIn['description'])) { $enIn['description'] = array_values(array_filter(array_map('trim', explode("\n", (string) $enIn['description'])))); } $this->syncEnTranslations($secModel, $enIn); }
 
         AuditLogger::log('sector.update', 'Sector', $id, [
             'old_name' => $oldName,
@@ -173,5 +175,31 @@ class AdminSectorController extends Controller
         app(ProductService::class)->clearProductsCache();
 
         return redirect()->route('admin.sectors')->with('success', "{$count} sektor berhasil dihapus!");
+    }
+
+    private function syncEnTranslations(\Illuminate\Database\Eloquent\Model $model, array $fields): void
+    {
+        $clean = [];
+        foreach ($fields as $k => $v) {
+            if (is_array($v)) {
+                $arr = array_values(array_filter(array_map('trim', $v), fn($item) => $item !== ''));
+                if (!empty($arr)) {
+                    $clean[$k] = $arr;
+                }
+            } else {
+                $val = trim((string) ($v ?? ''));
+                if ($val !== '' && $val !== '<p><br></p>') {
+                    $clean[$k] = $val;
+                }
+            }
+        }
+        $existing = is_array($model->translations) ? $model->translations : [];
+        if (empty($clean)) {
+            unset($existing['en']);
+        } else {
+            $existing['en'] = $clean;
+        }
+        $model->translations = empty($existing) ? null : $existing;
+        $model->saveQuietly();
     }
 }

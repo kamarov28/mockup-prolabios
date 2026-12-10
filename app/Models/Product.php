@@ -2,6 +2,8 @@
 
 namespace App\Models;
 
+use App\Traits\HasTranslations;
+
 use App\Services\StorageCleaner;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
@@ -39,6 +41,9 @@ use Illuminate\Support\Str;
  */
 class Product extends Model
 {
+    use HasTranslations;
+
+    public array $translatable = ['title', 'description', 'packaging', 'function', 'reference_method'];
     protected $fillable = [
         'catalog',
         'title',

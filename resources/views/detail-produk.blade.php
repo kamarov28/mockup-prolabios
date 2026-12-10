@@ -46,7 +46,7 @@
     <div class="container">
       <nav aria-label="breadcrumb" class="d-flex align-items-center gap-2 flex-nowrap overflow-x-auto mobile-pill-scroll py-1" style="scrollbar-width: none; -webkit-overflow-scrolling: touch;">
         <a href="{{ url('/produk') }}" class="small text-muted text-decoration-none text-nowrap flex-shrink-0">
-          <i data-lucide="arrow-left" style="width: 14px; height: 14px; vertical-align: -2px;"></i> Katalog Produk
+          <i data-lucide="arrow-left" style="width: 14px; height: 14px; vertical-align: -2px;"></i> {{ __('Katalog Produk') }}
         </a>
         @if(!empty($product['category']))
           <span class="text-muted small flex-shrink-0">/</span>
@@ -68,7 +68,7 @@
         <div class="alert alert-success bg-success bg-opacity-10 text-success border-success border-opacity-20 alert-dismissible fade show rounded-4 mb-4" role="alert">
           <i data-lucide="check-circle-2" class="me-2"></i> {{ session('success') }}
           <a href="{{ route('cart.index') }}" class="fw-bold text-success text-decoration-underline ms-2">Buka Keranjang Pengajuan &rarr;</a>
-          <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Tutup"></button>
+          <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="{{ __('Tutup') }}"></button>
         </div>
       @endif
 
@@ -132,14 +132,14 @@
                     </div>
                   @endif
                   <div>
-                    <span class="d-block text-uppercase detail-principal-label">Prinsipal Resmi</span>
+                    <span class="d-block text-uppercase detail-principal-label">{{ __('Prinsipal Resmi') }}</span>
                     <strong class="d-block detail-principal-name text-dark">{{ $product->principal->name }}</strong>
                     @if(!empty($product->principal->address))
                       <span class="text-muted small detail-principal-address"><i data-lucide="map-pin" class="me-1"></i>{{ $product->principal->address }}</span>
                     @endif
                   </div>
                   <div class="ms-auto d-flex align-items-center text-muted small pe-1">
-                    <span class="d-none d-sm-inline me-1" style="font-size: 0.76rem;">Lihat Produk</span>
+                    <span class="d-none d-sm-inline me-1" style="font-size: 0.76rem;">{{ __('Lihat Produk') }}</span>
                     <i data-lucide="arrow-right" style="width: 15px; height: 15px;"></i>
                   </div>
                 </a>
@@ -148,7 +148,7 @@
 
             <div class="row g-5">
               <div class="col-md-5">
-                <div class="detail-product-img-wrap" data-bs-toggle="modal" data-bs-target="#imageLightboxModal" title="Klik untuk memperbesar gambar">
+                <div class="detail-product-img-wrap" data-bs-toggle="modal" data-bs-target="#imageLightboxModal" title="{{ __('Klik untuk memperbesar gambar') }}">
                   <img id="main-product-image" src="{{ $mainImage }}" alt="{{ $product['title'] }} — Instrumen & Reagen Laboratorium" class="detail-product-img" width="500" height="350" fetchpriority="high" decoding="async" data-fallback-src="{{ asset('images/placeholder.svg') }}">
                 </div>
                 @if(count($allImages) > 1)
@@ -170,17 +170,17 @@
                     <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-3">
                       <h2 class="detail-spec-title mb-0 d-flex align-items-center gap-2">
                         <i data-lucide="file-text" style="width: 18px; height: 18px; color: var(--nb-primary);"></i>
-                        <span>Deskripsi &amp; Spesifikasi Produk</span>
+                        <span>{{ __('Deskripsi & Spesifikasi Produk') }}</span>
                       </h2>
                       <div class="d-flex align-items-center gap-3 flex-wrap">
                         @if(!empty($product['datasheet_url']))
                           <a href="{{ $product['datasheet_url'] }}" target="_blank" rel="noopener noreferrer" class="d-inline-flex align-items-center gap-1 text-decoration-none fw-semibold small" style="color: var(--nb-primary); font-size: 0.82rem;">
-                            <i data-lucide="download" style="width: 14px; height: 14px;"></i> Unduh Spesifikasi (PDF) <i data-lucide="external-link" style="width: 11px; height: 11px;" class="ms-1"></i>
+                            <i data-lucide="download" style="width: 14px; height: 14px;"></i> {{ __('Unduh Spesifikasi (PDF)') }} <i data-lucide="external-link" style="width: 11px; height: 11px;" class="ms-1"></i>
                           </a>
                         @endif
                         @if(!empty($product['msds_url']))
                           <a href="{{ $product['msds_url'] }}" target="_blank" rel="noopener noreferrer" class="d-inline-flex align-items-center gap-1 text-decoration-none fw-semibold small" style="color: #B45309; font-size: 0.82rem;">
-                            <i data-lucide="shield-alert" style="width: 14px; height: 14px;"></i> Unduh MSDS (PDF) <i data-lucide="external-link" style="width: 11px; height: 11px;" class="ms-1"></i>
+                            <i data-lucide="shield-alert" style="width: 14px; height: 14px;"></i> {{ __('Unduh MSDS (PDF)') }} <i data-lucide="external-link" style="width: 11px; height: 11px;" class="ms-1"></i>
                           </a>
                         @endif
                       </div>
@@ -208,11 +208,11 @@
                       <table class="table table-bordered mb-0 detail-spec-table" style="border-color: #E2E8F0; font-size: 0.88rem;">
                         <tbody>
                           <tr>
-                            <th scope="row" style="width: 32%; background: #F8FAFC; color: #475569; font-weight: 600; padding: 9px 14px; vertical-align: middle;">Kemasan</th>
+                            <th scope="row" style="width: 32%; background: #F8FAFC; color: #475569; font-weight: 600; padding: 9px 14px; vertical-align: middle;">{{ __('Kemasan') }}</th>
                             <td style="color: var(--nb-ink); padding: 9px 14px; vertical-align: middle;">{{ $packagingDisplay }}</td>
                           </tr>
                           <tr>
-                            <th scope="row" style="width: 32%; background: #F8FAFC; color: #475569; font-weight: 600; padding: 9px 14px; vertical-align: middle;">Kategori</th>
+                            <th scope="row" style="width: 32%; background: #F8FAFC; color: #475569; font-weight: 600; padding: 9px 14px; vertical-align: middle;">{{ __('Kategori') }}</th>
                             <td style="color: var(--nb-ink); padding: 9px 14px; vertical-align: middle;">
                               @if(!empty($product['category']))
                                 <a href="{{ url('/produk?kategori=' . ($product['category_slug'] ?? $product['category'])) }}" class="text-decoration-underline text-dark" title="Filter kategori {{ $catDisplay }}">{{ $catDisplay }}</a>
@@ -222,11 +222,11 @@
                             </td>
                           </tr>
                           <tr>
-                            <th scope="row" style="width: 32%; background: #F8FAFC; color: #475569; font-weight: 600; padding: 9px 14px; vertical-align: middle;">Sub-kategori</th>
+                            <th scope="row" style="width: 32%; background: #F8FAFC; color: #475569; font-weight: 600; padding: 9px 14px; vertical-align: middle;">{{ __('Sub-kategori') }}</th>
                             <td style="color: var(--nb-ink); padding: 9px 14px; vertical-align: middle;">{{ $subCatDisplay }}</td>
                           </tr>
                           <tr>
-                            <th scope="row" style="width: 32%; background: #F8FAFC; color: #475569; font-weight: 600; padding: 9px 14px; vertical-align: middle;">Sektor</th>
+                            <th scope="row" style="width: 32%; background: #F8FAFC; color: #475569; font-weight: 600; padding: 9px 14px; vertical-align: middle;">{{ __('Sektor') }}</th>
                             <td style="color: var(--nb-ink); padding: 9px 14px; vertical-align: middle;">
                               @if(isset($product->sectors) && $product->sectors->isNotEmpty())
                                 @foreach($product->sectors as $sec)
@@ -240,11 +240,11 @@
                             </td>
                           </tr>
                           <tr>
-                            <th scope="row" style="width: 32%; background: #F8FAFC; color: #475569; font-weight: 600; padding: 9px 14px; vertical-align: middle;">Fungsi</th>
+                            <th scope="row" style="width: 32%; background: #F8FAFC; color: #475569; font-weight: 600; padding: 9px 14px; vertical-align: middle;">{{ __('Fungsi') }}</th>
                             <td style="color: var(--nb-ink); padding: 9px 14px; vertical-align: middle;">{{ $functionDisplay }}</td>
                           </tr>
                           <tr>
-                            <th scope="row" style="width: 32%; background: #F8FAFC; color: #475569; font-weight: 600; padding: 9px 14px; vertical-align: middle;">Metode Referensi</th>
+                            <th scope="row" style="width: 32%; background: #F8FAFC; color: #475569; font-weight: 600; padding: 9px 14px; vertical-align: middle;">{{ __('Metode Referensi') }}</th>
                             <td style="color: var(--nb-ink); padding: 9px 14px; vertical-align: middle;">{{ $refMethodDisplay }}</td>
                           </tr>
                         </tbody>
@@ -286,26 +286,26 @@
 
                     <div class="d-flex flex-wrap align-items-end gap-2 gap-sm-3">
                       <div>
-                        <label class="d-block text-uppercase fw-bold mb-2 detail-qty-label" style="font-size: 0.72rem; color: var(--nb-muted);">Jumlah Unit</label>
+                        <label class="d-block text-uppercase fw-bold mb-2 detail-qty-label" style="font-size: 0.72rem; color: var(--nb-muted);">{{ __('Jumlah Unit') }}</label>
                         <div class="nb-stepper-wrap">
-                          <button type="button" class="nb-stepper-btn" data-step="-1" data-step-action="stepQty" aria-label="Kurangi jumlah unit">
+                          <button type="button" class="nb-stepper-btn" data-step="-1" data-step-action="stepQty" aria-label="{{ __('Kurangi jumlah unit') }}">
                             <i data-lucide="minus"></i>
                           </button>
                           <input type="number" id="qty-input" name="quantity" min="1" max="9999" value="1" class="nb-stepper-input hide-spinner" data-stock="{{ $stock }}">
-                          <button type="button" class="nb-stepper-btn" data-step="1" data-step-action="stepQty" aria-label="Tambah jumlah unit">
+                          <button type="button" class="nb-stepper-btn" data-step="1" data-step-action="stepQty" aria-label="{{ __('Tambah jumlah unit') }}">
                             <i data-lucide="plus"></i>
                           </button>
                         </div>
                       </div>
 
-                      <button type="submit" class="nb-btn nb-btn-primary flex-grow-1 detail-add-btn" style="height: 48px; font-weight: 600;" aria-label="Tambah {{ $product['title'] }} ke keranjang penawaran" title="Tambah ke Keranjang Penawaran">
+                      <button type="submit" class="nb-btn nb-btn-primary flex-grow-1 detail-add-btn" style="height: 48px; font-weight: 600;" aria-label="Tambah {{ $product['title'] }} ke keranjang penawaran" title="{{ __('Tambah ke Keranjang Penawaran') }}">
                         <i data-lucide="shopping-cart" class="me-2"></i>
-                        <span class="d-none d-xxl-inline">Tambah ke Keranjang Penawaran</span>
+                        <span class="d-none d-xxl-inline">{{ __('Tambah ke Keranjang Penawaran') }}</span>
                         <span class="d-inline d-xxl-none">Tambah ke RFQ</span>
                       </button>
 
-                      <a href="tel:{{ preg_replace('/[^0-9+]/', '', $siteSettings['contact_phone_marketing'] ?? '02138741447') }}" class="nb-btn nb-btn-ghost detail-wa-btn" style="height: 48px; font-weight: 600;" title="Hubungi Telepon Kantor">
-                        <i data-lucide="phone" class="me-1"></i> Hubungi Kantor
+                      <a href="tel:{{ preg_replace('/[^0-9+]/', '', $siteSettings['contact_phone_marketing'] ?? '02138741447') }}" class="nb-btn nb-btn-ghost detail-wa-btn" style="height: 48px; font-weight: 600;" title="{{ __('Hubungi Telepon Kantor') }}">
+                        <i data-lucide="phone" class="me-1"></i> {{ __('Hubungi Kantor') }}
                       </a>
                     </div>
                   </form>
@@ -313,13 +313,13 @@
                   {{-- 4. Subtle SLA Trust Micro-copy --}}
                   <div class="d-flex align-items-center gap-2 text-muted small pt-1" style="font-size: 0.8rem;">
                     <i data-lucide="shield-check" class="text-success flex-shrink-0" style="width: 15px; height: 15px;"></i>
-                    <span>Surat Penawaran Harga (SPH) resmi &amp; konfirmasi lot diterbitkan sales dalam 1–2 jam kerja.</span>
+                    <span>{{ __('Surat Penawaran Harga (SPH) resmi & konfirmasi lot diterbitkan sales dalam 1–2 jam kerja.') }}</span>
                   </div>
 
                   {{-- 5. Navigation Links --}}
                   <div class="pt-3 mt-4 border-top d-flex align-items-center justify-content-between flex-wrap gap-2" style="border-color: rgba(0,0,0,0.06) !important;">
                     <a href="{{ url('/produk') }}" class="text-muted text-decoration-none small d-inline-flex align-items-center gap-1">
-                      <i data-lucide="arrow-left" style="width: 14px; height: 14px;"></i> Kembali ke Katalog Produk
+                      <i data-lucide="arrow-left" style="width: 14px; height: 14px;"></i> {{ __('Kembali ke Katalog Produk') }}
                     </a>
                     <a href="{{ route('cart.index') }}" class="text-decoration-none fw-medium small d-inline-flex align-items-center gap-1" style="color: var(--nb-primary);">
                       <i data-lucide="receipt" style="width: 14px; height: 14px;"></i> Buka Keranjang Penawaran &rarr;
@@ -334,7 +334,7 @@
             <div class="modal fade" id="imageLightboxModal" tabindex="-1" aria-labelledby="imageLightboxModalLabel" aria-hidden="true" data-bs-backdrop="true">
               <div class="modal-dialog modal-dialog-centered modal-xl detail-lightbox-dialog">
                 <div class="modal-content bg-transparent border-0 shadow-none position-relative">
-                  <button type="button" class="btn-close-lightbox" data-bs-dismiss="modal" aria-label="Tutup">
+                  <button type="button" class="btn-close-lightbox" data-bs-dismiss="modal" aria-label="{{ __('Tutup') }}">
                     <i data-lucide="x"></i>
                   </button>
                   <div class="modal-body text-center p-0" data-bs-dismiss="modal">
@@ -417,7 +417,7 @@
                   </div>
                 </div>
                 <button type="button" id="btn-sticky-add-cart" class="nb-btn nb-btn-primary flex-shrink-0" style="height: 38px; padding: 0.35rem 0.85rem; font-size: 0.82rem;">
-                  <i data-lucide="shopping-cart"></i> Tambah
+                  <i data-lucide="shopping-cart"></i> {{ __('Tambah') }}
                 </button>
               </div>
             </div>
@@ -426,10 +426,10 @@
               <div class="mb-3 d-flex align-items-center justify-content-center" style="width: 56px; height: 56px; border-radius: 50%; background: var(--nb-bg-soft, #F8FAFC); border: 1px solid #E2E8F0;">
                 <i data-lucide="package" style="width: 28px; height: 28px; color: var(--nb-muted, #94A3B8); stroke-width: 1.5;"></i>
               </div>
-              <h2 class="profil-section-title detail-empty-title mb-2">Produk Tidak Ditemukan</h2>
-              <p class="profil-body-text mb-4" style="max-width: 440px; margin-left: auto; margin-right: auto;">Maaf, produk yang Anda cari tidak tersedia atau telah diperbarui.</p>
+              <h2 class="profil-section-title detail-empty-title mb-2">{{ __('Produk Tidak Ditemukan') }}</h2>
+              <p class="profil-body-text mb-4" style="max-width: 440px; margin-left: auto; margin-right: auto;">{{ __('Maaf, produk yang Anda cari tidak tersedia atau telah diperbarui.') }}</p>
               <a href="{{ url('/produk') }}" class="profil-cta-btn d-inline-flex align-items-center gap-2">
-                <span>Kembali ke Daftar Produk</span> <i data-lucide="arrow-right" style="width: 14px; height: 14px;"></i>
+                <span>{{ __('Kembali ke Daftar Produk') }}</span> <i data-lucide="arrow-right" style="width: 14px; height: 14px;"></i>
               </a>
             </div>
           @endif

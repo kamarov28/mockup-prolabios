@@ -64,6 +64,7 @@ class AdminPrincipalController extends Controller
             ]);
 
             $this->syncPrincipalCategories($principal, $request);
+            $this->syncEnTranslations($principal, $request->input('translations.en', []));
 
             return $principal;
         });
@@ -117,6 +118,7 @@ class AdminPrincipalController extends Controller
                 ]);
 
                 $this->syncPrincipalCategories($principal, $request);
+            $this->syncEnTranslations($principal, $request->input('translations.en', []));
             });
         } catch (\RuntimeException $e) {
             return back()->withInput()->with('error', $e->getMessage());
@@ -344,5 +346,31 @@ class AdminPrincipalController extends Controller
         ]);
 
         return redirect()->route('admin.principals')->with('success', "{$count} prinsipal berhasil dihapus!");
+    }
+
+    private function syncEnTranslations(\Illuminate\Database\Eloquent\Model $model, array $fields): void
+    {
+        $clean = [];
+        foreach ($fields as $k => $v) {
+            if (is_array($v)) {
+                $arr = array_values(array_filter(array_map('trim', $v), fn($item) => $item !== ''));
+                if (!empty($arr)) {
+                    $clean[$k] = $arr;
+                }
+            } else {
+                $val = trim((string) ($v ?? ''));
+                if ($val !== '' && $val !== '<p><br></p>') {
+                    $clean[$k] = $val;
+                }
+            }
+        }
+        $existing = is_array($model->translations) ? $model->translations : [];
+        if (empty($clean)) {
+            unset($existing['en']);
+        } else {
+            $existing['en'] = $clean;
+        }
+        $model->translations = empty($existing) ? null : $existing;
+        $model->saveQuietly();
     }
 }

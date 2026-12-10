@@ -21,45 +21,45 @@
 
       <!-- Col 2: Katalog & Solusi -->
       <div class="col-lg-2 col-md-3 col-6">
-        <h4 class="footer-section-title">Katalog &amp; Solusi</h4>
+        <h4 class="footer-section-title">{{ __('Katalog & Solusi') }}</h4>
         <ul class="list-unstyled footer-nav-list">
-          <li><a href="{{ url('/produk') }}">Katalog Produk</a></li>
-          <li><a href="{{ url('/sektor') }}">Sektor Industri</a></li>
-          <li><a href="{{ url('/layanan') }}">Layanan Teknis</a></li>
-          <li><a href="{{ route('newsletter.signup') }}">Buletin Sektor</a></li>
-          <li><a href="{{ url('/cart') }}">Pengajuan RFQ</a></li>
+          <li><a href="{{ url('/produk') }}">{{ __('Katalog Produk') }}</a></li>
+          <li><a href="{{ url('/sektor') }}">{{ __('Sektor Industri') }}</a></li>
+          <li><a href="{{ url('/layanan') }}">{{ __('Layanan Teknis') }}</a></li>
+          <li><a href="{{ route('newsletter.signup') }}">{{ __('Buletin Sektor') }}</a></li>
+          <li><a href="{{ url('/cart') }}">{{ __('Pengajuan RFQ') }}</a></li>
         </ul>
       </div>
 
       <!-- Col 3: Perusahaan -->
       <div class="col-lg-2 col-md-3 col-6">
-        <h4 class="footer-section-title">Perusahaan</h4>
+        <h4 class="footer-section-title">{{ __('Perusahaan') }}</h4>
         <ul class="list-unstyled footer-nav-list">
-          <li><a href="{{ url('/profil') }}">Tentang Kami</a></li>
-          <li><a href="{{ url('/profil') }}#visi-misi">Visi &amp; Misi</a></li>
-          <li><a href="{{ url('/informasi') }}">Berita &amp; Riset</a></li>
-          <li><a href="{{ url('/kontak') }}">Hubungi Kami</a></li>
+          <li><a href="{{ url('/profil') }}">{{ __('Tentang Kami') }}</a></li>
+          <li><a href="{{ url('/profil') }}#visi-misi">{{ __('Visi & Misi') }}</a></li>
+          <li><a href="{{ url('/informasi') }}">{{ __('Berita & Riset') }}</a></li>
+          <li><a href="{{ url('/kontak') }}">{{ __('Hubungi Kami') }}</a></li>
         </ul>
       </div>
 
       <!-- Col 4: Hubungi Kami & Penawaran -->
       <div class="col-lg-4 col-md-6 col-12 ps-lg-4">
-        <h4 class="footer-section-title">Layanan Pelanggan</h4>
+        <h4 class="footer-section-title">{{ __('Layanan Pelanggan') }}</h4>
         <ul class="list-unstyled footer-nav-list footer-contact-info">
           <li>
-            <span class="info-label">Marketing</span>
+            <span class="info-label">{{ __('Marketing') }}</span>
             <a href="tel:{{ preg_replace('/[^0-9+]/', '', $siteSettings['contact_phone_marketing'] ?? '021-3874-1447') }}">{{ $siteSettings['contact_phone_marketing'] ?? '021-3874-1447' }}</a>
           </li>
           <li>
-            <span class="info-label">Keuangan</span>
+            <span class="info-label">{{ __('Keuangan') }}</span>
             <a href="tel:{{ preg_replace('/[^0-9+]/', '', $siteSettings['contact_phone_finance'] ?? '021-8792-9433') }}">{{ $siteSettings['contact_phone_finance'] ?? '021-8792-9433' }}</a>
           </li>
           <li>
-            <span class="info-label">Email Resmi</span>
+            <span class="info-label">{{ __('Email Resmi') }}</span>
             <a href="mailto:{{ $siteSettings['contact_email'] ?? 'marketing@prolabios.com' }}">{{ $siteSettings['contact_email'] ?? 'marketing@prolabios.com' }}</a>
           </li>
           <li>
-            <span class="info-label">Jam Kerja</span>
+            <span class="info-label">{{ __('Jam Kerja') }}</span>
             <span>{{ $siteSettings['operational_hours'] ?? 'Senin – Jumat : 08.00 – 17.00 WIB' }}</span>
           </li>
         </ul>
@@ -71,13 +71,13 @@
     <div class="footer-bottom-bar pt-4 mt-2">
       <div class="row align-items-center gy-2">
         <div class="col-md-6 col-12">
-          <p class="mb-0 footer-copy-text">&copy; {{ date('Y') }} PT Prolabios Mitra Analitika. Hak cipta dilindungi.</p>
+          <p class="mb-0 footer-copy-text">&copy; {{ date('Y') }} PT Prolabios Mitra Analitika. {{ __('Hak cipta dilindungi.') }}</p>
         </div>
         <div class="col-md-6 col-12 text-md-end">
           <div class="footer-legal-links d-inline-flex flex-wrap align-items-center gap-3">
-            <a href="{{ url('/legal?tab=privacy') }}">Kebijakan Privasi</a>
+            <a href="{{ url('/legal?tab=privacy') }}">{{ __('Kebijakan Privasi') }}</a>
             <span class="sep" aria-hidden="true">&bull;</span>
-            <a href="{{ url('/legal?tab=terms') }}">Syarat &amp; Ketentuan</a>
+            <a href="{{ url('/legal?tab=terms') }}">{{ __('Syarat & Ketentuan') }}</a>
           </div>
         </div>
       </div>

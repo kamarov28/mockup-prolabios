@@ -56,7 +56,7 @@
           <!-- 2. Komitmen Operasional (Menggantikan Visi-Misi Klise) -->
           <div id="visi-misi" class="mb-5">
             <div class="mb-4">
-              <span class="profil-section-label">Standar Layanan</span>
+              <span class="profil-section-label">{{ __('Standar Layanan') }}</span>
               <h2 class="profil-section-title">{{ $siteSettings['profil_commitments_title'] ?? '3 Komitmen Operasional Kami' }}</h2>
               <p class="profil-body-text text-muted">
                 {{ $siteSettings['profil_commitments_sub'] ?? 'Standar kerja harian tim Prolabios dalam mengawal pengadaan material uji Anda.' }}
@@ -67,7 +67,7 @@
               <div class="col-md-4">
                 <div class="profil-mission-card h-100">
                   <div class="d-flex align-items-center justify-content-between mb-2">
-                    <span class="nb-badge-sm">01. MUTU &amp; LOT</span>
+                    <span class="nb-badge-sm">{{ __('01. MUTU & LOT') }}</span>
                     <i data-lucide="clipboard-check" class="text-primary fs-5"></i>
                   </div>
                   <h4 class="profil-mission-title">{{ $siteSettings['profil_commit_1_title'] ?? 'Ketertelusuran Batch' }}</h4>
@@ -80,7 +80,7 @@
               <div class="col-md-4">
                 <div class="profil-mission-card h-100">
                   <div class="d-flex align-items-center justify-content-between mb-2">
-                    <span class="nb-badge-sm">02. LOGISTIK</span>
+                    <span class="nb-badge-sm">{{ __('02. LOGISTIK') }}</span>
                     <i data-lucide="truck" class="text-primary fs-5"></i>
                   </div>
                   <h4 class="profil-mission-title">{{ $siteSettings['profil_commit_2_title'] ?? 'Proteksi Pengiriman' }}</h4>
@@ -93,7 +93,7 @@
               <div class="col-md-4">
                 <div class="profil-mission-card h-100">
                   <div class="d-flex align-items-center justify-content-between mb-2">
-                    <span class="nb-badge-sm">03. TEKNIS</span>
+                    <span class="nb-badge-sm">{{ __('03. TEKNIS') }}</span>
                     <i data-lucide="headset" class="text-primary fs-5"></i>
                   </div>
                   <h4 class="profil-mission-title">{{ $siteSettings['profil_commit_3_title'] ?? 'Dukungan Aplikasi' }}</h4>
@@ -108,7 +108,7 @@
           <!-- 3. Nilai Inti Perusahaan (Nilai P-R-O) -->
           <div class="mb-5">
             <div class="mb-4">
-              <span class="profil-section-label">Nilai Inti</span>
+              <span class="profil-section-label">{{ __('Nilai Inti') }}</span>
               <h2 class="profil-section-title">{{ $siteSettings['profil_values_title'] ?? 'Nilai-Nilai P-R-O' }}</h2>
               <p class="profil-body-text text-muted">
                 {{ $siteSettings['profil_values_sub'] ?? 'Tiga pilar karakter kerja yang membentuk budaya pelayanan PT. Prolabios Mitra Analitika.' }}
@@ -125,7 +125,7 @@
                     {{ $siteSettings['profil_val_p_desc'] ?? 'Menunjukkan tingkat keahlian teknis yang tinggi, integritas moral, serta standar operasional profesional dalam melayani setiap mitra industri maupun institusi pendidikan.' }}
                   </p>
                   <div class="pt-3 nb-card-foot text-muted small" style="font-weight: 600;">
-                    <i data-lucide="check-circle-2" class="text-primary me-1"></i> Integritas &amp; Mutu
+                    <i data-lucide="check-circle-2" class="text-primary me-1"></i> {{ __('Integritas & Mutu') }}
                   </div>
                 </div>
               </div>
@@ -139,7 +139,7 @@
                     {{ $siteSettings['profil_val_r_desc'] ?? 'Tangguh dan sigap menghadapi tantangan distribusi rantai pasok untuk memastikan ketersediaan barang dan stabilitas kualitas reagen yang kami kirimkan.' }}
                   </p>
                   <div class="pt-3 nb-card-foot text-muted small" style="font-weight: 600;">
-                    <i data-lucide="check-circle-2" class="text-primary me-1"></i> Rantai Pasok Kuat
+                    <i data-lucide="check-circle-2" class="text-primary me-1"></i> {{ __('Rantai Pasok Kuat') }}
                   </div>
                 </div>
               </div>
@@ -153,7 +153,7 @@
                     {{ $siteSettings['profil_val_o_desc'] ?? 'Berkomitmen menghadirkan produk-produk terbaik dari prinsipal berkelas dunia serta solusi menyeluruh demi memajukan kemampuan riset lab Anda.' }}
                   </p>
                   <div class="pt-3 nb-card-foot text-muted small" style="font-weight: 600;">
-                    <i data-lucide="check-circle-2" class="text-primary me-1"></i> Solusi Terdepan
+                    <i data-lucide="check-circle-2" class="text-primary me-1"></i> {{ __('Solusi Terdepan') }}
                   </div>
                 </div>
               </div>
@@ -217,44 +217,44 @@
           <!-- Sidebar Card 1: Data Perusahaan -->
           <div class="card p-4 mb-4">
             <h3 class="profil-sidebar-title">
-              <i data-lucide="clipboard-list" class="me-1 text-primary"></i> DATA PERUSAHAAN
+              <i data-lucide="clipboard-list" class="me-1 text-primary"></i> {{ __('DATA PERUSAHAAN') }}
             </h3>
             <table class="profil-info-table mb-3">
               <tbody>
                 <tr>
-                  <th>Nama Legal</th>
+                  <th>{{ __('Nama Legal') }}</th>
                   <td>PT. Prolabios Mitra Analitika</td>
                 </tr>
                 <tr>
-                  <th>Sektor</th>
+                  <th>{{ __('Sektor') }}</th>
                   <td>{{ $siteSettings['profil_info_sector'] ?? 'Distributor Alat Lab & Reagen Mikrobiologi' }}</td>
                 </tr>
                 <tr>
-                  <th>Slogan</th>
+                  <th>{{ __('Slogan') }}</th>
                   <td><em>{{ $siteSettings['profil_info_slogan'] ?? '"Professional, Robust, Offering the best"' }}</em></td>
                 </tr>
                 <tr>
-                  <th>Cakupan</th>
+                  <th>{{ __('Cakupan') }}</th>
                   <td>{{ $siteSettings['profil_info_coverage'] ?? 'Pengiriman ke Seluruh Indonesia' }}</td>
                 </tr>
                 <tr>
-                  <th>Layanan</th>
+                  <th>{{ __('Layanan') }}</th>
                   <td>{{ $siteSettings['profil_info_services'] ?? 'Distribusi, Konsultasi, Purna Jual & Kalibrasi' }}</td>
                 </tr>
               </tbody>
             </table>
             <div class="pt-2 nb-card-foot text-center">
-              <span class="nb-badge-sm mb-0">TERDAFTAR &amp; RESMI DI INDONESIA</span>
+              <span class="nb-badge-sm mb-0">{{ __('TERDAFTAR & RESMI DI INDONESIA') }}</span>
             </div>
           </div>
 
           <!-- Sidebar Card 2: Saluran Resmi & Media Sosial -->
           <div class="card p-4 mb-4">
             <h3 class="profil-sidebar-title">
-              <i data-lucide="share-2" class="me-1 text-primary"></i> TETAP TERHUBUNG
+              <i data-lucide="share-2" class="me-1 text-primary"></i> {{ __('TETAP TERHUBUNG') }}
             </h3>
             <p class="profil-body-text text-muted mb-3" style="font-size: 0.85rem;">
-              Ikuti publikasi resmi dan update produk melalui saluran media kami:
+              {{ __('Ikuti publikasi resmi dan update produk melalui saluran media kami:') }}
             </p>
             <x-social-links variant="list" />
           </div>

@@ -356,8 +356,54 @@
         <input type="file" id="gallery_files" name="gallery_files[]" accept="image/*" multiple style="display: none;">
       </div>
 
+            {{-- Terjemahan Bahasa Inggris (Opsional) --}}
+      <div class="p-3 rounded" style="background: #F8FAFC; border: 1px dashed #CBD5E1;">
+        <div class="d-flex align-items-center justify-content-between mb-2">
+          <span class="fw-bold small d-flex align-items-center gap-2" style="color: var(--color-text-main);">
+            <span class="badge bg-primary-subtle text-primary border border-primary-subtle">🇬🇧 English Version (Opsional)</span>
+            Terjemahan Konten Produk (Otomatis fallback ke Bahasa Indonesia jika dikosongkan)
+          </span>
+        </div>
+        @php
+          $prodEn = is_array($product['translations']['en'] ?? ($product->translations['en'] ?? null))
+              ? ($product['translations']['en'] ?? $product->translations['en'])
+              : [];
+        @endphp
+        <div class="row g-3 mt-1">
+          <div class="col-md-6">
+            <label class="form-label small fw-semibold mb-1">Product Name (EN)</label>
+            <input type="text" class="form-control form-control-sm" name="translations[en][title]"
+                   value="{{ old('translations.en.title', $prodEn['title'] ?? '') }}"
+                   placeholder="English product title (optional)">
+          </div>
+          <div class="col-md-6">
+            <label class="form-label small fw-semibold mb-1">Packaging / Unit (EN)</label>
+            <input type="text" class="form-control form-control-sm" name="translations[en][packaging]"
+                   value="{{ old('translations.en.packaging', $prodEn['packaging'] ?? '') }}"
+                   placeholder="e.g. 500 g, 100 tests/kit, 1 Unit">
+          </div>
+          <div class="col-md-6">
+            <label class="form-label small fw-semibold mb-1">Function / Application (EN)</label>
+            <input type="text" class="form-control form-control-sm" name="translations[en][function]"
+                   value="{{ old('translations.en.function', $prodEn['function'] ?? '') }}"
+                   placeholder="English application description">
+          </div>
+          <div class="col-md-6">
+            <label class="form-label small fw-semibold mb-1">Reference Method (EN)</label>
+            <input type="text" class="form-control form-control-sm" name="translations[en][reference_method]"
+                   value="{{ old('translations.en.reference_method', $prodEn['reference_method'] ?? '') }}"
+                   placeholder="e.g. ISO 11133, BAM Ch. 5">
+          </div>
+          <div class="col-12">
+            <label class="form-label small fw-semibold mb-1">Product Description (EN)</label>
+            <textarea class="form-control form-control-sm" name="translations[en][description]" rows="4"
+                      placeholder="English product description & technical overview...">{{ old('translations.en.description', $prodEn['description'] ?? '') }}</textarea>
+          </div>
+        </div>
+      </div>
+
       <div class="admin-form-group mb-0">
-        <label for="description" class="admin-form-label">Deskripsi Produk</label>
+        <label for="description" class="admin-form-label">Deskripsi Produk (🇮🇩 Indonesia)</label>
         <textarea class="form-control" id="description" name="description" rows="6" placeholder="Deskripsi, aplikasi, spesifikasi...">{{ old('description', $product['description'] ?? '') }}</textarea>
       </div>
 

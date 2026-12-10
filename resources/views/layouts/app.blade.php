@@ -7,6 +7,9 @@
   <meta name="description" content="@yield('meta_description', $siteSettings['meta_default_description'] ?? 'PROLABIOS Mitra Analitika : Professional, Robust, Offering the best. Distributor alat laboratorium dan instrumen.')">
   <meta name="keywords" content="@yield('meta_keywords', $siteSettings['meta_default_keywords'] ?? 'prolabios, alat laboratorium, mikrobiologi, instrumen lab')">
   <link rel="canonical" href="@yield('canonical', request()->url())">
+  <link rel="alternate" hreflang="id" href="{{ request()->fullUrl() }}">
+  <link rel="alternate" hreflang="en" href="{{ request()->fullUrl() }}">
+  <link rel="alternate" hreflang="x-default" href="{{ request()->fullUrl() }}">
   @if(!empty($siteSettings['google_search_console_id']))
     <meta name="google-site-verification" content="{{ $siteSettings['google_search_console_id'] }}">
   @endif
@@ -42,7 +45,7 @@
   <!-- Open Graph / Facebook Metadata -->
   <meta property="og:site_name" content="{{ $siteSettings['company_name'] ?? 'PT. Prolabios Mitra Analitika' }}">
   <meta property="og:type" content="@yield('og_type', 'website')">
-  <meta property="og:locale" content="id_ID">
+  <meta property="og:locale" content="{{ app()->getLocale() === 'en' ? 'en_US' : 'id_ID' }}">
   <meta property="og:url" content="{{ request()->url() }}">
   <meta property="og:title" content="@yield('og_title', 'PROLABIOS | Distributor Media Kultur, Reagen & Instrumen Lab')">
   <meta property="og:description" content="@yield('og_description', 'Distributor resmi media kultur mikrobiologi, reagen kimia analitika, dan instrumen laboratorium dengan jaminan cold-chain serta dokumen lot resmi.')">

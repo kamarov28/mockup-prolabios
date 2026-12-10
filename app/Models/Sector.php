@@ -2,6 +2,8 @@
 
 namespace App\Models;
 
+use App\Traits\HasTranslations;
+
 use App\Services\StorageCleaner;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
@@ -9,6 +11,9 @@ use Illuminate\Support\Facades\Cache;
 
 class Sector extends Model
 {
+    use HasTranslations;
+
+    public array $translatable = ['name', 'description'];
     protected $primaryKey = 'id';
 
     public $incrementing = false;

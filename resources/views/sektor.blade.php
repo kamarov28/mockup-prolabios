@@ -24,7 +24,7 @@
           <!-- Sector Selector Card -->
           <div class="card p-4 mb-4">
             <h3 class="profil-sidebar-title mb-3">
-              <i data-lucide="grid" class="me-2 text-primary"></i> Pilih Sektor Industri
+              <i data-lucide="grid" class="me-2 text-primary"></i> {{ __('Pilih Sektor Industri') }}
             </h3>
             <nav class="layanan-sidebar-nav">
               @if(isset($sectors) && count($sectors) > 0)
@@ -37,7 +37,7 @@
                 @endforeach
               @else
                 <a href="{{ url('/sektor') }}" class="layanan-sidebar-link d-flex align-items-center is-active">
-                  <span>Semua Sektor</span>
+                  <span>{{ __('Semua Sektor') }}</span>
                 </a>
               @endif
             </nav>
@@ -62,7 +62,7 @@
           @if(isset($sectors) && count($sectors) > 0)
             <div class="d-lg-none mb-4 pb-1" id="sektor-mobile-nav">
               <span class="text-muted small d-block mb-2 fw-semibold" style="font-size: 0.76rem; letter-spacing: 0.5px; text-transform: uppercase;">
-                <i data-lucide="grid" class="me-1" style="width: 14px; height: 14px;"></i> Pilih Sektor Industri:
+                <i data-lucide="grid" class="me-1" style="width: 14px; height: 14px;"></i> {{ __('Pilih Sektor Industri:') }}
               </span>
               <div class="d-flex align-items-center gap-2 overflow-x-auto pb-2 mobile-pill-scroll">
                 @foreach($sectors as $sec)
@@ -143,7 +143,7 @@
               <!-- Mobile Swipe Indicator -->
               <div class="d-md-none text-end mb-2">
                 <span class="nb-badge-sm" style="background: var(--nb-accent); color: var(--nb-ink);">
-                  <i data-lucide="arrow-left-right" class="me-1"></i> Geser Tabel
+                  <i data-lucide="arrow-left-right" class="me-1"></i> {{ __('Geser Tabel') }}
                 </span>
               </div>
 
@@ -151,10 +151,10 @@
                 <table class="table custom-table align-middle mb-0" style="min-width: 650px;">
                   <thead>
                     <tr>
-                      <th class="table-col-catalog" style="width: 17%;">Katalog</th>
-                      <th style="width: 38%;">Produk</th>
-                      <th style="width: 18%;">Prinsipal</th>
-                      <th style="width: 27%;">Aplikasi &amp; Fungsi</th>
+                      <th class="table-col-catalog" style="width: 17%;">{{ __('Katalog') }}</th>
+                      <th style="width: 38%;">{{ __('Produk') }}</th>
+                      <th style="width: 18%;">{{ __('Prinsipal') }}</th>
+                      <th style="width: 27%;">{{ __('Aplikasi & Fungsi') }}</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -208,11 +208,11 @@
                     <div class="mb-3 d-flex align-items-center justify-content-center" style="width: 56px; height: 56px; border-radius: 50%; background: var(--nb-bg-soft, #F8FAFC); border: 1px solid #E2E8F0;">
                       <i data-lucide="inbox" style="width: 28px; height: 28px; color: var(--nb-muted, #94A3B8); stroke-width: 1.5;"></i>
                     </div>
-                    <p class="mb-2 fw-semibold" style="color: var(--nb-ink); font-size: 1rem;">Belum ada produk terdaftar untuk sektor ini.</p>
-                    <p class="text-muted small mb-3" style="max-width: 440px; margin-left: auto; margin-right: auto;">Silakan hubungi tim kami untuk ketersediaan katalog indent atau jelajahi katalog utama.</p>
+                    <p class="mb-2 fw-semibold" style="color: var(--nb-ink); font-size: 1rem;">{{ __('Belum ada produk terdaftar untuk sektor ini.') }}</p>
+                    <p class="text-muted small mb-3" style="max-width: 440px; margin-left: auto; margin-right: auto;">{{ __('Silakan hubungi tim kami untuk ketersediaan katalog indent atau jelajahi katalog utama.') }}</p>
                     <div>
                       <a href="{{ url('/produk') }}" class="nb-btn nb-btn-ghost d-inline-flex align-items-center gap-1.5" style="font-size: 0.82rem;">
-                        <i data-lucide="package" style="width: 14px; height: 14px;"></i> <span>Buka Katalog Utama</span>
+                        <i data-lucide="package" style="width: 14px; height: 14px;"></i> <span>{{ __('Buka Katalog Utama') }}</span>
                       </a>
                     </div>
                   </div>
@@ -236,7 +236,7 @@
                   </span>
                 </div>
                 <a href="{{ url('/produk') }}" class="nb-btn nb-btn-ghost" style="font-size: 0.82rem; padding: 6px 14px;">
-                  Semua Produk <i data-lucide="arrow-right" class="ms-1"></i>
+                  {{ __('Semua Produk') }} <i data-lucide="arrow-right" class="ms-1"></i>
                 </a>
               </div>
 

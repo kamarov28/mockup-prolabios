@@ -8,14 +8,14 @@
 
     <div class="d-flex align-items-center justify-content-between flex-wrap gap-3 mb-4">
       <div>
-        <h1 class="h3 fw-bold mb-1" style="color: var(--nb-ink); font-family: var(--font-display);">Portal Akun Buletin</h1>
-        <p class="text-muted small mb-0">Kelola sektor minat pembaruan dan profil institusi Anda.</p>
+        <h1 class="h3 fw-bold mb-1" style="color: var(--nb-ink); font-family: var(--font-display);">{{ __('Portal Akun Buletin') }}</h1>
+        <p class="text-muted small mb-0">{{ __('Kelola sektor minat pembaruan dan profil institusi Anda.') }}</p>
       </div>
       <div>
         <form action="{{ route('newsletter.logout') }}" method="POST" class="m-0">
           @csrf
           <button type="submit" class="nb-btn nb-btn-ghost py-1.5 px-3" style="font-size: 0.8rem;">
-            <i data-lucide="log-out"></i> Keluar
+            <i data-lucide="log-out"></i> {{ __('Keluar') }}
           </button>
         </form>
       </div>
@@ -34,13 +34,13 @@
 
         <div class="mb-4 pb-3 border-bottom" style="border-color: #F1F5F9 !important;">
           <h2 class="fs-6 fw-bold text-dark text-uppercase mb-3" style="letter-spacing: 0.5px;">
-            <i data-lucide="user" class="me-1 text-primary"></i> Data Instansi &amp; Kontak
+            <i data-lucide="user" class="me-1 text-primary"></i> {{ __('Data Instansi & Kontak') }}
           </h2>
 
           <div class="mb-3">
-            <label class="form-label small fw-bold text-muted">Email Terdaftar (ID Akun)</label>
+            <label class="form-label small fw-bold text-muted">{{ __('Email Terdaftar (ID Akun)') }}</label>
             <input type="text" class="form-control" value="{{ $subscriber->email }}" readonly style="background: #F8FAFC; border-color: #CBD5E1; font-size: 0.9rem;">
-            <div class="form-text small" style="font-size: 0.78rem;">Email tidak dapat diubah untuk menjaga validitas izin komunikasi PDP.</div>
+            <div class="form-text small" style="font-size: 0.78rem;">{{ __('Email tidak dapat diubah untuk menjaga validitas izin komunikasi PDP.') }}</div>
           </div>
 
           <div class="row g-3 mb-3">
@@ -49,7 +49,7 @@
               <input type="text" class="form-control" id="first_name" name="first_name" value="{{ old('first_name', $subscriber->first_name) }}" required style="border-color: #CBD5E1;">
             </div>
             <div class="col-sm-6">
-              <label for="last_name" class="form-label small fw-bold" style="color: #334155;">Nama Belakang</label>
+              <label for="last_name" class="form-label small fw-bold" style="color: #334155;">{{ __('Nama Belakang') }}</label>
               <input type="text" class="form-control" id="last_name" name="last_name" value="{{ old('last_name', $subscriber->last_name) }}" style="border-color: #CBD5E1;">
             </div>
           </div>
@@ -60,7 +60,7 @@
               <input type="text" class="form-control" id="company" name="company" value="{{ old('company', $subscriber->company) }}" required style="border-color: #CBD5E1;">
             </div>
             <div class="col-sm-6">
-              <label for="city" class="form-label small fw-bold" style="color: #334155;">Kota / Domisili</label>
+              <label for="city" class="form-label small fw-bold" style="color: #334155;">{{ __('Kota / Domisili') }}</label>
               <input type="text" class="form-control" id="city" name="city" value="{{ old('city', $subscriber->city) }}" style="border-color: #CBD5E1;">
             </div>
           </div>
@@ -69,10 +69,10 @@
         {{-- Sektor Terpilih --}}
         <div class="mb-4 pb-3 border-bottom" style="border-color: #F1F5F9 !important;">
           <h2 class="fs-6 fw-bold text-dark text-uppercase mb-2" style="letter-spacing: 0.5px;">
-            <i data-lucide="layers" class="me-1 text-primary"></i> Sektor Minat Pembaruan Anda
+            <i data-lucide="layers" class="me-1 text-primary"></i> {{ __('Sektor Minat Pembaruan Anda') }}
           </h2>
           <p class="small text-muted mb-3" style="font-size: 0.8rem;">
-            Pilih sektor laboratorium yang ingin Anda terima notifikasi rilis produk, regulasi mutu, dan buletin teknisnya:
+            {{ __('Pilih sektor laboratorium yang ingin Anda terima notifikasi rilis produk, regulasi mutu, dan buletin teknisnya:') }}
           </p>
 
           <div class="row row-cols-1 row-cols-sm-2 g-3">
@@ -109,24 +109,24 @@
         {{-- Ubah Password (Opsional) --}}
         <div class="mb-4">
           <h2 class="fs-6 fw-bold text-dark text-uppercase mb-2" style="letter-spacing: 0.5px;">
-            <i data-lucide="key" class="me-1 text-primary"></i> Ubah Kata Sandi (Opsional)
+            <i data-lucide="key" class="me-1 text-primary"></i> {{ __('Ubah Kata Sandi (Opsional)') }}
           </h2>
-          <p class="small text-muted mb-3" style="font-size: 0.8rem;">Biarkan kosong jika tidak ingin mengubah kata sandi Anda.</p>
+          <p class="small text-muted mb-3" style="font-size: 0.8rem;">{{ __('Biarkan kosong jika tidak ingin mengubah kata sandi Anda.') }}</p>
 
           <div class="row g-3">
             <div class="col-sm-6">
-              <label for="password" class="form-label small fw-bold" style="color: #334155;">Kata Sandi Baru</label>
-              <input type="password" class="form-control" id="password" name="password" placeholder="Minimal 8 karakter" style="border-color: #CBD5E1;">
+              <label for="password" class="form-label small fw-bold" style="color: #334155;">{{ __('Kata Sandi Baru') }}</label>
+              <input type="password" class="form-control" id="password" name="password" placeholder="{{ __('Minimal 8 karakter') }}" style="border-color: #CBD5E1;">
             </div>
             <div class="col-sm-6">
-              <label for="password_confirmation" class="form-label small fw-bold" style="color: #334155;">Konfirmasi Kata Sandi Baru</label>
-              <input type="password" class="form-control" id="password_confirmation" name="password_confirmation" placeholder="Ulangi kata sandi" style="border-color: #CBD5E1;">
+              <label for="password_confirmation" class="form-label small fw-bold" style="color: #334155;">{{ __('Konfirmasi Kata Sandi Baru') }}</label>
+              <input type="password" class="form-control" id="password_confirmation" name="password_confirmation" placeholder="{{ __('Ulangi kata sandi') }}" style="border-color: #CBD5E1;">
             </div>
           </div>
         </div>
 
         <button type="submit" class="nb-btn nb-btn-primary py-2 px-4 fw-bold">
-          <i data-lucide="save"></i> Simpan Pembaruan Preferensi
+          <i data-lucide="save"></i> {{ __('Simpan Pembaruan Preferensi') }}
         </button>
       </form>
 

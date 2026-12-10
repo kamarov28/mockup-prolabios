@@ -70,11 +70,20 @@
         </div>
       </div>
 
-      <div class="admin-form-group mb-0">
-        <label for="description" class="admin-form-label">Deskripsi Profil Prinsipal</label>
+            <div class="admin-form-group mb-0">
+        <label for="description" class="admin-form-label">Deskripsi Profil Prinsipal (🇮🇩 Indonesia)</label>
         <textarea class="form-control" id="description" name="description" rows="5"
                   placeholder="Tuliskan profil lengkap prinsipal, sejarah, keahlian manufaktur, serta standar kualitas yang dimiliki...">{{ old('description', $principal->description ?? '') }}</textarea>
         <div class="form-text">Ditampilkan di sisi kanan profil prinsipal saat pengunjung membuka detail prinsipal di katalog produk.</div>
+      </div>
+
+      <div class="p-3 rounded" style="background: #F8FAFC; border: 1px dashed #CBD5E1;">
+        <label for="description_en" class="admin-form-label d-flex align-items-center gap-2 mb-2">
+          <span class="badge bg-primary-subtle text-primary border border-primary-subtle">🇬🇧 English (Opsional)</span>
+          <span>Principal Profile Description (EN)</span>
+        </label>
+        <textarea class="form-control" id="description_en" name="translations[en][description]" rows="4"
+                  placeholder="Optional English translation for principal profile description (defaults to Indonesian if left blank)...">{{ old('translations.en.description', $isEdit ? ($principal->getTranslation('description', 'en', false) ?? '') : '') }}</textarea>
       </div>
 
       <div class="pt-3" style="border-top: 1px solid var(--color-border);">

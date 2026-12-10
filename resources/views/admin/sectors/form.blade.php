@@ -56,6 +56,29 @@
         <p class="form-text mb-0 mt-2">Pisahkan paragraf dengan Enter.</p>
       </div>
 
+            @php
+        $secEn = is_array($sector['translations']['en'] ?? ($sector->translations['en'] ?? null))
+            ? ($sector['translations']['en'] ?? $sector->translations['en'])
+            : [];
+        $secEnDesc = isset($secEn['description'])
+            ? (is_array($secEn['description']) ? implode("\n", $secEn['description']) : $secEn['description'])
+            : '';
+      @endphp
+      <div class="p-3 rounded" style="background: #F8FAFC; border: 1px dashed #CBD5E1;">
+        <span class="badge bg-primary-subtle text-primary border border-primary-subtle mb-2">🇬🇧 English Version (Opsional)</span>
+        <div class="mb-2">
+          <label class="form-label small fw-semibold mb-1">Sector Name (EN)</label>
+          <input type="text" class="form-control form-control-sm" name="translations[en][name]"
+                 value="{{ old('translations.en.name', $secEn['name'] ?? '') }}"
+                 placeholder="English sector name (optional)">
+        </div>
+        <div>
+          <label class="form-label small fw-semibold mb-1">Sector Description (EN)</label>
+          <textarea class="form-control form-control-sm" name="translations[en][description]" rows="5"
+                    placeholder="Separate English paragraphs with Enter...">{{ old('translations.en.description', $secEnDesc) }}</textarea>
+        </div>
+      </div>
+
       <div class="pt-3" style="border-top: 1px solid var(--color-border);">
         <x-admin.image-upload
           label="Gambar Utama Sektor"

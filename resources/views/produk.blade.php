@@ -41,17 +41,17 @@
                      value="{{ $searchQuery }}"
                      class="form-control form-control-lg ps-5"
                      style="border-radius: 14px; font-size: 0.95rem; border-color: rgba(30,30,30,0.15);"
-                     placeholder="Sudah tahu produk yang dicari? Ketik nama produk, kode katalog (CAT.), atau aplikasi uji..."
-                     aria-label="Cari produk laboratorium">
+                     placeholder="{{ __('Sudah tahu produk yang dicari? Ketik nama produk, kode katalog (CAT.), atau aplikasi uji...') }}"
+                     aria-label="{{ __('Cari produk laboratorium') }}">
             </div>
           </div>
           <div class="col-12 col-md-auto d-flex gap-2">
             <button type="submit" class="nb-btn nb-btn-primary px-4" style="height: 48px; border-radius: 14px;">
-              <i data-lucide="search" class="me-1"></i> Cari Produk
+              <i data-lucide="search" class="me-1"></i> {{ __('Cari Produk') }}
             </button>
             @if($searchQuery !== '')
-              <a href="{{ route('produk.index') }}#catalog-section" class="nb-btn nb-btn-ghost px-3" style="height: 48px; border-radius: 14px;" title="Kembali ke Daftar Prinsipal">
-                <i data-lucide="x"></i> Reset
+              <a href="{{ route('produk.index') }}#catalog-section" class="nb-btn nb-btn-ghost px-3" style="height: 48px; border-radius: 14px;" title="{{ __('Kembali ke Daftar Prinsipal') }}">
+                <i data-lucide="x"></i> {{ __('Reset') }}
               </a>
             @endif
           </div>
@@ -60,11 +60,11 @@
 
       {{-- Breadcrumb Drill-Down Navigasi --}}
       @if($viewLevel !== 'principals')
-        <nav aria-label="Breadcrumb Katalog" class="mb-4">
+        <nav aria-label="{{ __('Breadcrumb Katalog') }}" class="mb-4">
           <ol class="breadcrumb mb-0 py-2 px-3 rounded-3 align-items-center" style="background: rgba(30,30,30,0.04); font-size: 0.86rem;">
             <li class="breadcrumb-item">
               <a href="{{ route('produk.index') }}#catalog-section" class="text-decoration-none fw-semibold" style="color: var(--nb-primary);">
-                <i data-lucide="grid" style="width: 14px; height: 14px; vertical-align: -2px;" class="me-1"></i>Semua Prinsipal
+                <i data-lucide="grid" style="width: 14px; height: 14px; vertical-align: -2px;" class="me-1"></i>{{ __('Semua Prinsipal') }}
               </a>
             </li>
             @if($viewLevel === 'search')
@@ -108,9 +108,9 @@
       @if($viewLevel === 'principals')
         <div class="mb-4 pb-3 border-bottom d-flex flex-wrap align-items-end justify-content-between gap-3" style="border-color: rgba(30,30,30,0.12) !important;">
           <div>
-            <span class="text-uppercase fw-bold small d-block mb-1" style="color: var(--nb-primary); letter-spacing: 0.06em;">Langkah 1 dari 4</span>
-            <h2 class="produk-category-title mb-1">Pilih Prinsipal / Brand Manufaktur</h2>
-            <p class="produk-category-subtitle mb-0">Klik salah satu prinsipal resmi di bawah untuk melihat profil, kategori, dan lini produknya.</p>
+            <span class="text-uppercase fw-bold small d-block mb-1" style="color: var(--nb-primary); letter-spacing: 0.06em;">{{ __('Langkah 1 dari 4') }}</span>
+            <h2 class="produk-category-title mb-1">{{ __('Pilih Prinsipal / Brand Manufaktur') }}</h2>
+            <p class="produk-category-subtitle mb-0">{{ __('Klik salah satu prinsipal resmi di bawah untuk melihat profil, kategori, dan lini produknya.') }}</p>
           </div>
           <span class="badge rounded-pill px-3 py-2" style="background: var(--nb-bg-soft); color: var(--nb-ink); border: 1px solid rgba(30,30,30,0.12); font-size: 0.82rem;">
             {{ $principals->count() }} Prinsipal Resmi
@@ -119,7 +119,7 @@
 
         @if($principals->isEmpty())
           <div class="text-center p-5 card border-0" style="border: var(--nb-border) !important; border-radius: 26px 10px 26px 10px;">
-            <p class="text-muted mb-0">Belum ada data prinsipal yang dipublikasikan.</p>
+            <p class="text-muted mb-0">{{ __('Belum ada data prinsipal yang dipublikasikan.') }}</p>
           </div>
         @else
           <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 g-3 g-md-4">
@@ -156,7 +156,7 @@
                       {{ $pr->categories_count > 0 ? $pr->categories_count . ' Kategori' : $pr->products_count . ' Produk' }}
                     </span>
                     <span class="fw-bold small d-inline-flex align-items-center gap-1 drill-cta" style="color: var(--nb-primary);">
-                      <span>Detail</span> <i data-lucide="arrow-right" class="drill-cta-arrow" style="width: 14px; height: 14px;"></i>
+                      <span>{{ __('Detail') }}</span> <i data-lucide="arrow-right" class="drill-cta-arrow" style="width: 14px; height: 14px;"></i>
                     </span>
                   </div>
                 </a>
@@ -208,7 +208,7 @@
             <div class="col-12 col-lg-8">
               <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
                 <span class="badge rounded-pill px-3 py-1" style="background: rgba(185, 28, 28, 0.1); color: var(--nb-primary); font-size: 0.76rem; font-weight: 700;">
-                  PRINSIPAL RESMI
+                  {{ __('PRINSIPAL RESMI') }}
                 </span>
                 @if(!empty($selectedPrincipal->address))
                   <span class="badge rounded-pill px-3 py-1" style="background: var(--nb-bg-soft); color: var(--nb-ink); border: 1px solid rgba(30,30,30,0.12); font-size: 0.76rem;">
@@ -235,9 +235,9 @@
         {{-- Grid Kategori Utama Prinsipal (Frame 42 Bawah) --}}
         @if($principalCategories->isNotEmpty())
           <div class="mb-4 pb-3 border-bottom" style="border-color: rgba(30,30,30,0.12) !important;">
-            <span class="text-uppercase fw-bold small d-block mb-1" style="color: var(--nb-primary); letter-spacing: 0.06em;">Langkah 2 dari 4</span>
+            <span class="text-uppercase fw-bold small d-block mb-1" style="color: var(--nb-primary); letter-spacing: 0.06em;">{{ __('Langkah 2 dari 4') }}</span>
             <h2 class="produk-category-title mb-1">Kategori Produk {{ $selectedPrincipal->name }}</h2>
-            <p class="produk-category-subtitle mb-0">Pilih kategori lini produk di bawah untuk melihat sub-kategori dan daftar item yang tersedia.</p>
+            <p class="produk-category-subtitle mb-0">{{ __('Pilih kategori lini produk di bawah untuk melihat sub-kategori dan daftar item yang tersedia.') }}</p>
           </div>
 
           <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 g-3 g-md-4">
@@ -271,7 +271,7 @@
                         {{ $cat->children->pluck('name')->take(3)->implode(' · ') }}{{ $subCount > 3 ? ' · ...' : '' }}
                       </p>
                     @else
-                      <p class="text-muted small mb-0">Lihat daftar produk pada kategori ini.</p>
+                      <p class="text-muted small mb-0">{{ __('Lihat daftar produk pada kategori ini.') }}</p>
                     @endif
                   </div>
 
@@ -280,7 +280,7 @@
                       {{ $subCount > 0 ? $subCount . ' Sub-Kategori' : 'Daftar Produk' }}
                     </span>
                     <span class="fw-bold small d-inline-flex align-items-center gap-1 drill-cta" style="color: var(--nb-primary);">
-                      <span>Jelajahi</span> <i data-lucide="arrow-right" class="drill-cta-arrow" style="width: 14px; height: 14px;"></i>
+                      <span>{{ __('Jelajahi') }}</span> <i data-lucide="arrow-right" class="drill-cta-arrow" style="width: 14px; height: 14px;"></i>
                     </span>
                   </div>
                 </a>
@@ -291,7 +291,7 @@
           {{-- Empty state jika prinsipal belum memiliki kategori --}}
           <div class="text-center p-5 card border-0" style="border: var(--nb-border) !important; border-radius: 26px 10px 26px 10px;">
             <i data-lucide="folder-tree" style="width: 44px; height: 44px; color: var(--nb-muted); display: block; margin: 0 auto 12px;"></i>
-            <h3 class="fs-5 fw-bold mb-1" style="color: var(--nb-ink);">Belum Ada Kategori Terdaftar</h3>
+            <h3 class="fs-5 fw-bold mb-1" style="color: var(--nb-ink);">{{ __('Belum Ada Kategori Terdaftar') }}</h3>
             <p class="text-muted mb-0" style="font-size: 0.92rem;">Kategori produk untuk {{ $selectedPrincipal->name }} sedang dalam pembaruan.</p>
           </div>
         @endif
@@ -304,7 +304,7 @@
           <div>
             <span class="text-uppercase fw-bold small d-block mb-1" style="color: var(--nb-primary); letter-spacing: 0.06em;">Langkah 3 dari 4 · {{ $selectedPrincipal->name }}</span>
             <h2 class="produk-category-title mb-1">{{ $selectedCategory->name }}</h2>
-            <p class="produk-category-subtitle mb-0">Pilih sub-kategori di bawah untuk melihat daftar produk spesifik.</p>
+            <p class="produk-category-subtitle mb-0">{{ __('Pilih sub-kategori di bawah untuk melihat daftar produk spesifik.') }}</p>
           </div>
           <a href="{{ route('produk.index', ['principal' => $selectedPrincipal->slug]) }}#catalog-section" class="nb-btn nb-btn-ghost btn-sm">
             <i data-lucide="arrow-left" class="me-1"></i> Kembali ke Kategori {{ $selectedPrincipal->name }}
@@ -341,9 +341,9 @@
                 </div>
 
                 <div class="pt-3 mt-3 border-top d-flex align-items-center justify-content-between" style="border-color: rgba(30,30,30,0.08) !important;">
-                  <span class="text-muted small">Lihat Item Produk</span>
+                  <span class="text-muted small">{{ __('Lihat Item Produk') }}</span>
                   <span class="fw-bold small d-inline-flex align-items-center gap-1 drill-cta" style="color: var(--nb-primary);">
-                    <span>Buka</span> <i data-lucide="arrow-right" class="drill-cta-arrow" style="width: 14px; height: 14px;"></i>
+                    <span>{{ __('Buka') }}</span> <i data-lucide="arrow-right" class="drill-cta-arrow" style="width: 14px; height: 14px;"></i>
                   </span>
                 </div>
               </a>
@@ -359,12 +359,12 @@
           <div class="d-flex align-items-start justify-content-between flex-wrap gap-3">
             <div>
               @if($viewLevel === 'search')
-                <span class="text-uppercase fw-bold small d-block mb-1" style="color: var(--nb-primary); letter-spacing: 0.06em;">Hasil Pencarian Katalog</span>
+                <span class="text-uppercase fw-bold small d-block mb-1" style="color: var(--nb-primary); letter-spacing: 0.06em;">{{ __('Hasil Pencarian Katalog') }}</span>
                 <h2 class="produk-category-title mb-1">Pencarian: "{{ $searchQuery }}"</h2>
                 <span class="produk-category-subtitle d-block">
-                  Menampilkan produk yang cocok dari seluruh prinsipal
+                  {{ __('Menampilkan produk yang cocok dari seluruh prinsipal') }}
                   <a href="{{ route('produk.index') }}#catalog-section" class="ms-2 text-decoration-none text-danger small">
-                    <i data-lucide="x" style="width: 12px; height: 12px; vertical-align: -2px;"></i> Reset Pencarian
+                    <i data-lucide="x" style="width: 12px; height: 12px; vertical-align: -2px;"></i> {{ __('Reset Pencarian') }}
                   </a>
                 </span>
               @else
@@ -381,14 +381,14 @@
             </div>
 
             <!-- View Switcher (Grid vs Tabel) -->
-            <div class="catalog-view-switcher mt-1" role="group" aria-label="Mode Tampilan Katalog">
-              <button type="button" class="catalog-view-toggle active" data-view="grid" id="btn-view-grid" title="Tampilan Kotak (Grid)" aria-label="Grid View">
+            <div class="catalog-view-switcher mt-1" role="group" aria-label="{{ __('Mode Tampilan Katalog') }}">
+              <button type="button" class="catalog-view-toggle active" data-view="grid" id="btn-view-grid" title="{{ __('Tampilan Kotak (Grid)') }}" aria-label="{{ __('Grid View') }}">
                 <i data-lucide="layout-grid"></i>
-                <span class="d-none d-sm-inline ms-1">Grid</span>
+                <span class="d-none d-sm-inline ms-1">{{ __('Grid') }}</span>
               </button>
-              <button type="button" class="catalog-view-toggle" data-view="table" id="btn-view-table" title="Tampilan Tabel (Table View)" aria-label="Table View">
+              <button type="button" class="catalog-view-toggle" data-view="table" id="btn-view-table" title="{{ __('Tampilan Tabel (Table View)') }}" aria-label="{{ __('Table View') }}">
                 <i data-lucide="table"></i>
-                <span class="d-none d-sm-inline ms-1">Tabel</span>
+                <span class="d-none d-sm-inline ms-1">{{ __('Tabel') }}</span>
               </button>
             </div>
           </div>

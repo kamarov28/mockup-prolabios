@@ -12,8 +12,8 @@
           <i data-lucide="lock" style="width: 12px; height: 12px; vertical-align: -2px;"></i> SUBSCRIBER PORTAL
         </span>
       </div>
-      <h1 class="h4 fw-bold" style="color: var(--nb-ink); font-family: var(--font-display);">Masuk ke Akun Buletin</h1>
-      <p class="text-muted small" style="font-size: 0.84rem;">Kelola preferensi sektor industri, riwayat buletin teknis, dan informasi instansi Anda.</p>
+      <h1 class="h4 fw-bold" style="color: var(--nb-ink); font-family: var(--font-display);">{{ __('Masuk ke Akun Buletin') }}</h1>
+      <p class="text-muted small" style="font-size: 0.84rem;">{{ __('Kelola preferensi sektor industri, riwayat buletin teknis, dan informasi instansi Anda.') }}</p>
     </div>
 
     <div class="card p-4 p-md-5 border-0" style="background: #FFFFFF; border: 1px solid #E2E8F0 !important; border-radius: 32px 12px 32px 12px; box-shadow: 0 4px 20px rgba(15, 23, 42, 0.05);">
@@ -44,22 +44,22 @@
 
         <div class="mb-3">
           <label for="password" class="form-label small fw-bold" style="color: #334155;">Kata Sandi <span class="text-danger">*</span></label>
-          <input type="password" class="form-control" id="password" name="password" required placeholder="Kata sandi akun buletin" style="border-color: #CBD5E1; font-size: 0.9rem;">
+          <input type="password" class="form-control" id="password" name="password" required placeholder="{{ __('Kata sandi akun buletin') }}" style="border-color: #CBD5E1; font-size: 0.9rem;">
         </div>
 
         <div class="form-check mb-4">
           <input class="form-check-input" type="checkbox" name="remember" id="remember" value="1" style="cursor: pointer;">
           <label class="form-check-label small" for="remember" style="cursor: pointer; color: #475569; font-size: 0.82rem;">
-            Ingat saya di perangkat ini
+            {{ __('Ingat saya di perangkat ini') }}
           </label>
         </div>
 
         <button type="submit" class="nb-btn nb-btn-primary w-100 justify-content-center py-2 text-uppercase fw-bold" style="letter-spacing: 0.5px;">
-          <i data-lucide="log-in"></i> Masuk ke Portal
+          <i data-lucide="log-in"></i> {{ __('Masuk ke Portal') }}
         </button>
 
         <div class="text-center mt-3 pt-3 border-top" style="border-color: #F1F5F9 !important;">
-          <span class="small text-muted">Belum terdaftar?</span>
+          <span class="small text-muted">{{ __('Belum terdaftar?') }}</span>
           <a href="{{ route('newsletter.signup') }}" class="small fw-semibold ms-1 text-decoration-underline" style="color: var(--nb-primary);">
             Daftar Buletin Sektor Baru &rarr;
           </a>

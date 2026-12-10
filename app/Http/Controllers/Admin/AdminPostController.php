@@ -124,6 +124,7 @@ class AdminPostController extends Controller
         ];
 
         $this->posts->addPost($post);
+        if ($postModel = Post::where('slug', $slug)->first()) { $this->syncEnTranslations($postModel, $request->input('translations.en', [])); }
 
         AuditLogger::log('post.create', 'Post', null, [
             'title' => $title,
@@ -188,6 +189,7 @@ class AdminPostController extends Controller
         ];
 
         $this->posts->updatePost($slug, $updatedPost);
+        if ($postModel = Post::where('slug', $newSlug)->first()) { $this->syncEnTranslations($postModel, $request->input('translations.en', [])); }
 
         AuditLogger::log('post.update', 'Post', $post['id'] ?? $slug, [
             'old_title' => $oldTitle,
@@ -230,5 +232,31 @@ class AdminPostController extends Controller
         ]);
 
         return redirect()->route('admin.posts')->with('success', "{$count} artikel berhasil dihapus!");
+    }
+
+    private function syncEnTranslations(\Illuminate\Database\Eloquent\Model $model, array $fields): void
+    {
+        $clean = [];
+        foreach ($fields as $k => $v) {
+            if (is_array($v)) {
+                $arr = array_values(array_filter(array_map('trim', $v), fn($item) => $item !== ''));
+                if (!empty($arr)) {
+                    $clean[$k] = $arr;
+                }
+            } else {
+                $val = trim((string) ($v ?? ''));
+                if ($val !== '' && $val !== '<p><br></p>') {
+                    $clean[$k] = $val;
+                }
+            }
+        }
+        $existing = is_array($model->translations) ? $model->translations : [];
+        if (empty($clean)) {
+            unset($existing['en']);
+        } else {
+            $existing['en'] = $clean;
+        }
+        $model->translations = empty($existing) ? null : $existing;
+        $model->saveQuietly();
     }
 }

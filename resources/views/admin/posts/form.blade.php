@@ -127,8 +127,28 @@
         />
       </div>
 
+            @php
+        $postEn = is_array($post['translations']['en'] ?? ($post->translations['en'] ?? null))
+            ? ($post['translations']['en'] ?? $post->translations['en'])
+            : [];
+      @endphp
+      <div class="p-3 rounded" style="background: #F8FAFC; border: 1px dashed #CBD5E1;">
+        <span class="badge bg-primary-subtle text-primary border border-primary-subtle mb-2">🇬🇧 English Version (Opsional)</span>
+        <div class="mb-2">
+          <label class="form-label small fw-semibold mb-1">Article Title (EN)</label>
+          <input type="text" class="form-control form-control-sm" name="translations[en][title]"
+                 value="{{ old('translations.en.title', $postEn['title'] ?? '') }}"
+                 placeholder="English article title (optional)">
+        </div>
+        <div>
+          <label class="form-label small fw-semibold mb-1">Article Content (EN)</label>
+          <textarea class="form-control form-control-sm" name="translations[en][content]" rows="6"
+                    placeholder="English article content (HTML or plain text)...">{{ old('translations.en.content', $postEn['content'] ?? '') }}</textarea>
+        </div>
+      </div>
+
       <div class="admin-form-group mb-0">
-        <label for="content" class="admin-form-label">Isi Artikel</label>
+        <label for="content" class="admin-form-label">Isi Artikel (🇮🇩 Indonesia)</label>
         <textarea class="form-control" id="content" name="content" rows="10" placeholder="Tulis isi artikel lengkap...">{{ old('content', $post['content'] ?? '') }}</textarea>
       </div>
 

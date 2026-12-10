@@ -2,6 +2,8 @@
 
 namespace App\Models;
 
+use App\Traits\HasTranslations;
+
 use App\Services\StorageCleaner;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
@@ -10,6 +12,9 @@ use Illuminate\Support\Str;
 
 class Principal extends Model
 {
+    use HasTranslations;
+
+    public array $translatable = ['description'];
     protected $fillable = [
         'name',
         'slug',

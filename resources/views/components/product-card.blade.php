@@ -42,7 +42,7 @@
     <div class="card-body p-3 p-sm-4 d-flex flex-column">
       <div class="product-card-meta d-flex align-items-center justify-content-between gap-2 mb-2">
         @if(!empty($p['catalog']))
-          <div class="product-cat-code text-nowrap" title="Nomor Katalog">CAT. {{ $p['catalog'] }}</div>
+          <div class="product-cat-code text-nowrap" title="{{ __('Nomor Katalog') }}">CAT. {{ $p['catalog'] }}</div>
         @else
           <div></div>
         @endif
@@ -75,14 +75,14 @@
 
       <div class="mt-auto pt-3 nb-card-foot">
         <a href="{{ $cardUrl }}" class="nb-card-btn nb-card-btn--detail nb-btn-ghost" {!! $vtTarget !!} aria-label="Detail dan spesifikasi {{ $firstLineTitle }}">
-          <span>Detail</span>
+          <span>{{ __('Detail') }}</span>
           <i data-lucide="arrow-right"></i>
         </a>
         <form action="{{ route('cart.add') }}" method="POST" class="nb-card-form">
           @csrf
           <input type="hidden" name="id" value="{{ $p['id'] ?? '' }}">
           <input type="hidden" name="title" value="{{ $firstLineTitle }}">
-          <button type="submit" class="nb-card-btn nb-card-btn--rfq nb-btn-primary" title="Tambahkan ke Pengajuan Penawaran" aria-label="Tambah {{ $firstLineTitle }} ke keranjang">
+          <button type="submit" class="nb-card-btn nb-card-btn--rfq nb-btn-primary" title="{{ __('Tambahkan ke Pengajuan Penawaran') }}" aria-label="Tambah {{ $firstLineTitle }} ke keranjang">
             <i data-lucide="plus"></i>
             <span>RFQ</span>
           </button>

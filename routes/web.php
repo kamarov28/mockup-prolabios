@@ -27,6 +27,16 @@ Route::get('/robots.txt', [SitemapController::class, 'robots'])->middleware('thr
 
 Route::get('/health', [HealthController::class, 'check'])->middleware('throttle:30,1')->name('system.health');
 
+Route::get('/locale/{locale}', function (string $locale, \Illuminate\Http\Request $request) {
+    if (! in_array($locale, ['id', 'en'], true)) {
+        $locale = 'id';
+    }
+    $request->session()->put('locale', $locale);
+
+    return redirect()->back(fallback: url('/'))
+        ->withCookie(cookie('prolabios_locale', $locale, 60 * 24 * 365));
+})->whereIn('locale', ['id', 'en'])->name('locale.switch');
+
 Route::get('/', [PageController::class, 'home'])->name('home');
 Route::get('/profil', [PageController::class, 'profil']);
 Route::get('/produk', [PageController::class, 'produk'])->middleware('throttle:90,1')->name('produk.index');

@@ -8,9 +8,9 @@
 
     <div class="max-w-4xl mx-auto" style="max-width: 960px;">
       <div class="mb-5 text-center">
-        <span class="nb-badge mb-3">FORMULIR PENAWARAN</span>
-        <h1 class="profil-section-title mb-2">Lengkapi Data Pengajuan Penawaran</h1>
-        <p class="profil-body-text" style="max-width: 600px; margin: auto; color: var(--nb-muted);">Data ini digunakan oleh Tim Sales Prolabios untuk menghubungi Anda &amp; memberikan penawaran resmi.</p>
+        <span class="nb-badge mb-3">{{ __('FORMULIR PENAWARAN') }}</span>
+        <h1 class="profil-section-title mb-2">{{ __('Lengkapi Data Pengajuan Penawaran') }}</h1>
+        <p class="profil-body-text" style="max-width: 600px; margin: auto; color: var(--nb-muted);">{{ __('Data ini digunakan oleh Tim Sales Prolabios untuk menghubungi Anda & memberikan penawaran resmi.') }}</p>
       </div>
 
       @if($errors->any())
@@ -20,7 +20,7 @@
               <li>{{ $err }}</li>
             @endforeach
           </ul>
-          <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Tutup"></button>
+          <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="{{ __('Tutup') }}"></button>
         </div>
       @endif
 
@@ -38,13 +38,13 @@
           <div class="col-lg-7">
             <div class="cart-sidebar-panel rfq-card-form h-100">
               <h3 class="cart-sidebar-title d-flex align-items-center gap-2">
-                <i data-lucide="user-check" style="color: var(--nb-primary);"></i> 1. Informasi Pemohon
+                <i data-lucide="user-check" style="color: var(--nb-primary);"></i> {{ __('1. Informasi Pemohon') }}
               </h3>
 
               <!-- Nama Lengkap -->
               <div class="mb-3">
                 <label for="name" class="kontak-form-label">Nama Lengkap <span style="color: var(--nb-primary);">*</span></label>
-                <input type="text" class="form-control rfq-input @error('name') is-invalid @enderror" id="name" name="name" value="{{ old('name') }}" required placeholder="Contoh: Budi Santoso">
+                <input type="text" class="form-control rfq-input @error('name') is-invalid @enderror" id="name" name="name" value="{{ old('name') }}" required placeholder="{{ __('Contoh: Budi Santoso') }}">
                 @error('name')
                   <div class="invalid-feedback d-block">{{ $message }}</div>
                 @enderror
@@ -57,14 +57,14 @@
                 @error('email')
                   <div class="invalid-feedback d-block">{{ $message }}</div>
                 @else
-                  <div class="form-text small" style="color: var(--color-text-muted); font-size: 0.75rem;">Konfirmasi pengajuan penawaran akan dikirimkan ke email ini.</div>
+                  <div class="form-text small" style="color: var(--color-text-muted); font-size: 0.75rem;">{{ __('Konfirmasi pengajuan penawaran akan dikirimkan ke email ini.') }}</div>
                 @enderror
               </div>
 
               <!-- Nama Perusahaan / Instansi -->
               <div class="mb-3">
                 <label for="company_name" class="kontak-form-label">Nama Instansi / Perusahaan <span style="color: var(--nb-primary);">*</span></label>
-                <input type="text" class="form-control rfq-input @error('company_name') is-invalid @enderror" id="company_name" name="company_name" value="{{ old('company_name') }}" required placeholder="Contoh: PT. Indofood Sukses Makmur Tbk / Lab Farmasi Univ. X">
+                <input type="text" class="form-control rfq-input @error('company_name') is-invalid @enderror" id="company_name" name="company_name" value="{{ old('company_name') }}" required placeholder="{{ __('Contoh: PT. Indofood Sukses Makmur Tbk / Lab Farmasi Univ. X') }}">
                 @error('company_name')
                   <div class="invalid-feedback d-block">{{ $message }}</div>
                 @enderror
@@ -73,18 +73,18 @@
               <!-- Nomor WhatsApp -->
               <div class="mb-3">
                 <label for="phone_wa" class="kontak-form-label">Nomor WhatsApp <span style="color: var(--nb-primary);">*</span></label>
-                <input type="tel" class="form-control rfq-input @error('phone_wa') is-invalid @enderror" id="phone_wa" name="phone_wa" value="{{ old('phone_wa') }}" required placeholder="Contoh: 081234567890" inputmode="numeric" pattern="^[0-9+\-\s]{8,20}$" title="Nomor WhatsApp hanya boleh berupa angka (minimal 8 digit)">
+                <input type="tel" class="form-control rfq-input @error('phone_wa') is-invalid @enderror" id="phone_wa" name="phone_wa" value="{{ old('phone_wa') }}" required placeholder="{{ __('Contoh: 081234567890') }}" inputmode="numeric" pattern="^[0-9+\-\s]{8,20}$" title="{{ __('Nomor WhatsApp hanya boleh berupa angka (minimal 8 digit)') }}">
                 @error('phone_wa')
                   <div class="invalid-feedback d-block">{{ $message }}</div>
                 @else
-                  <div class="form-text small" style="color: var(--color-text-muted); font-size: 0.75rem;">Hanya menerima angka / nomor telepon aktif WhatsApp.</div>
+                  <div class="form-text small" style="color: var(--color-text-muted); font-size: 0.75rem;">{{ __('Hanya menerima angka / nomor telepon aktif WhatsApp.') }}</div>
                 @enderror
               </div>
 
               <!-- Catatan Tambahan -->
               <div class="mb-0 mb-lg-3">
                 <label for="notes" class="kontak-form-label">Catatan Tambahan <span style="color: var(--color-text-muted); font-weight: normal;">(Opsional)</span></label>
-                <textarea class="form-control rfq-input @error('notes') is-invalid @enderror" id="notes" name="notes" rows="3" placeholder="Contoh: Butuh sertifikat COA / MSDS, pengiriman urgent, dll.">{{ old('notes') }}</textarea>
+                <textarea class="form-control rfq-input @error('notes') is-invalid @enderror" id="notes" name="notes" rows="3" placeholder="{{ __('Contoh: Butuh sertifikat COA / MSDS, pengiriman urgent, dll.') }}">{{ old('notes') }}</textarea>
                 @error('notes')
                   <div class="invalid-feedback d-block">{{ $message }}</div>
                 @enderror
@@ -97,7 +97,7 @@
             <div class="cart-sidebar-panel rfq-card-summary h-100 d-flex flex-column justify-content-between">
               <div>
                 <h3 class="cart-sidebar-title d-flex align-items-center gap-2">
-                  <i data-lucide="shopping-cart" style="color: var(--nb-primary);"></i> 2. Ringkasan Produk
+                  <i data-lucide="shopping-cart" style="color: var(--nb-primary);"></i> {{ __('2. Ringkasan Produk') }}
                 </h3>
 
                 <div class="list-group list-group-flush bg-transparent mb-3">
@@ -127,28 +127,28 @@
 
                 <div class="rfq-info-box mb-3">
                   <i data-lucide="info" class="me-1" style="color: var(--nb-primary);"></i>
-                  Harga di atas adalah estimasi katalog. Tim sales kami akan memberikan diskon khusus institusi &amp; harga final via WhatsApp/Email.
+                  {{ __('Harga di atas adalah estimasi katalog. Tim sales kami akan memberikan diskon khusus institusi & harga final via WhatsApp/Email.') }}
                 </div>
 
                 {{-- SLA Response & Institutional Trust Guarantee --}}
                 <div class="rfq-trust-box mb-4 p-3">
                   <div class="d-flex align-items-center gap-2 mb-1">
                     <i data-lucide="badge-check" class="text-success" style="font-size: 1.1rem;"></i>
-                    <strong style="font-family: var(--font-display); font-size: 0.85rem; color: var(--nb-ink);">Jaminan Penawaran Resmi (SLA 1×24 Jam)</strong>
+                    <strong style="font-family: var(--font-display); font-size: 0.85rem; color: var(--nb-ink);">{{ __('Jaminan Penawaran Resmi (SLA 1×24 Jam)') }}</strong>
                   </div>
                   <p class="mb-0 text-muted small" style="font-size: 0.76rem; line-height: 1.45;">
-                    Surat Penawaran Harga (SPH) resmi berkop PT Prolabios Mitra Analitika akan diterbitkan &amp; dikirimkan ke email dalam maksimal 1×24 jam kerja, lengkap dengan stok, estimasi lead time, dan jaminan keaslian prinsipal.
+                    {{ __('Surat Penawaran Harga (SPH) resmi berkop PT Prolabios Mitra Analitika akan diterbitkan & dikirimkan ke email dalam maksimal 1×24 jam kerja, lengkap dengan stok, estimasi lead time, dan jaminan keaslian prinsipal.') }}
                   </p>
                 </div>
               </div>
 
               <div>
                 <button type="submit" id="rfqSubmitBtn" class="rfq-primary-btn w-100 mb-2" style="border: none;">
-                  <i data-lucide="send" class="me-2"></i> Kirim Pengajuan Penawaran
+                  <i data-lucide="send" class="me-2"></i> {{ __('Kirim Pengajuan Penawaran') }}
                 </button>
 
                 <a href="{{ route('cart.index') }}" class="rfq-secondary-btn">
-                  <i data-lucide="edit" class="me-1"></i> Ubah Keranjang Belanja
+                  <i data-lucide="edit" class="me-1"></i> {{ __('Ubah Keranjang Belanja') }}
                 </a>
               </div>
             </div>

@@ -19,7 +19,7 @@
           <div class="d-inline-flex align-items-center gap-1 gap-sm-2 text-muted">
             <span class="step-num-badge step-num-inactive">2</span>
             <span class="step-label d-none d-sm-inline">Data Kontak &amp; Instansi</span>
-            <span class="step-label d-inline d-sm-none">Kontak</span>
+            <span class="step-label d-inline d-sm-none">{{ __('Kontak') }}</span>
           </div>
           <span class="fw-bold text-ink" style="font-size: 0.85rem;">&gt;</span>
           <div class="d-inline-flex align-items-center gap-1 gap-sm-2 text-muted">
@@ -34,7 +34,7 @@
             <form action="{{ route('cart.clear') }}" method="POST" id="cart-clear-form" class="m-0">
               @csrf
               <button type="submit" class="cart-clear-btn">
-                <i data-lucide="trash-2" class="me-1"></i> Kosongkan Keranjang
+                <i data-lucide="trash-2" class="me-1"></i> {{ __('Kosongkan Keranjang') }}
               </button>
             </form>
           </div>
@@ -44,8 +44,8 @@
 
     <!-- Header Title -->
     <div class="mb-4">
-      <h1 class="profil-section-title" style="font-size: 2.2rem !important; margin-bottom: 8px !important;">Daftar Item Pengajuan Penawaran</h1>
-      <p class="profil-body-text mb-0">Pastikan item, kemasan, dan jumlah unit sudah sesuai spesifikasi kebutuhan lab Anda.</p>
+      <h1 class="profil-section-title" style="font-size: 2.2rem !important; margin-bottom: 8px !important;">{{ __('Daftar Item Pengajuan Penawaran') }}</h1>
+      <p class="profil-body-text mb-0">{{ __('Pastikan item, kemasan, dan jumlah unit sudah sesuai spesifikasi kebutuhan lab Anda.') }}</p>
     </div>
 
     <!-- Recovery Banner (When server cart is empty but browser localStorage has backup) -->
@@ -59,10 +59,10 @@
         </div>
         <div class="d-flex gap-2">
           <button type="button" class="btn btn-sm btn-primary rounded-0 py-1 px-3 d-inline-flex align-items-center gap-1" id="btn-restore-cart">
-            <i data-lucide="rotate-ccw" style="width: 14px; height: 14px;"></i> Pulihkan Item
+            <i data-lucide="rotate-ccw" style="width: 14px; height: 14px;"></i> {{ __('Pulihkan Item') }}
           </button>
-          <button type="button" class="btn btn-sm btn-outline-secondary rounded-0 py-1 px-2" id="btn-dismiss-cart" aria-label="Tutup pemberitahuan pemulihan keranjang">
-            Abaikan
+          <button type="button" class="btn btn-sm btn-outline-secondary rounded-0 py-1 px-2" id="btn-dismiss-cart" aria-label="{{ __('Tutup pemberitahuan pemulihan keranjang') }}">
+            {{ __('Abaikan') }}
           </button>
         </div>
       </div>
@@ -72,14 +72,14 @@
     @if(session('success'))
       <div class="alert alert-success bg-success bg-opacity-10 text-success border-success border-opacity-20 alert-dismissible fade show rounded-4 mb-4" role="alert">
         <i data-lucide="check-circle-2" class="me-2"></i> {{ session('success') }}
-        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Tutup"></button>
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="{{ __('Tutup') }}"></button>
       </div>
     @endif
 
     @if(session('error'))
       <div class="alert alert-danger bg-danger bg-opacity-10 text-danger border-danger border-opacity-20 alert-dismissible fade show rounded-4 mb-4" role="alert">
         <i data-lucide="alert-triangle" class="me-2"></i> {{ session('error') }}
-        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Tutup"></button>
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="{{ __('Tutup') }}"></button>
       </div>
     @endif
 
@@ -129,11 +129,11 @@
                     <input type="hidden" name="id" value="{{ $item['id'] ?? '' }}">
                     <input type="hidden" name="title" value="{{ $item['title'] }}">
                     <div class="nb-stepper-wrap" style="height: 38px;">
-                      <button type="button" class="nb-stepper-btn" style="width: 34px; font-size: 0.95rem;" aria-label="Kurangi Jumlah">
+                      <button type="button" class="nb-stepper-btn" style="width: 34px; font-size: 0.95rem;" aria-label="{{ __('Kurangi Jumlah') }}">
                         <i data-lucide="minus"></i>
                       </button>
-                      <input type="text" inputmode="numeric" pattern="[0-9]*" name="quantity" value="{{ $item['quantity'] }}" aria-label="Jumlah Qty" class="nb-stepper-input cart-qty-input hide-spinner" style="width: 46px; font-size: 0.95rem;">
-                      <button type="button" class="nb-stepper-btn" style="width: 34px; font-size: 0.95rem;" aria-label="Tambah Jumlah">
+                      <input type="text" inputmode="numeric" pattern="[0-9]*" name="quantity" value="{{ $item['quantity'] }}" aria-label="{{ __('Jumlah Qty') }}" class="nb-stepper-input cart-qty-input hide-spinner" style="width: 46px; font-size: 0.95rem;">
+                      <button type="button" class="nb-stepper-btn" style="width: 34px; font-size: 0.95rem;" aria-label="{{ __('Tambah Jumlah') }}">
                         <i data-lucide="plus"></i>
                       </button>
                     </div>
@@ -153,7 +153,7 @@
                       @csrf
                       <input type="hidden" name="id" value="{{ $item['id'] ?? '' }}">
                       <input type="hidden" name="title" value="{{ $item['title'] }}">
-                      <button type="submit" class="cart-remove-btn" title="Hapus Item" aria-label="Hapus item">
+                      <button type="submit" class="cart-remove-btn" title="{{ __('Hapus Item') }}" aria-label="{{ __('Hapus item') }}">
                         <i data-lucide="trash-2" style="font-size: 0.88rem;"></i>
                       </button>
                     </form>
@@ -170,7 +170,7 @@
         <div class="col-lg-4">
           <div class="cart-sidebar-panel sticky-top" style="top: 130px; z-index: 100;">
             <h3 class="cart-sidebar-title d-flex align-items-center gap-2">
-              <i data-lucide="receipt" style="color: var(--nb-primary);"></i> Ringkasan Pengajuan
+              <i data-lucide="receipt" style="color: var(--nb-primary);"></i> {{ __('Ringkasan Pengajuan') }}
             </h3>
 
             <div class="d-flex justify-content-between mb-2 small">
@@ -207,11 +207,11 @@
             </div>
 
             <a href="{{ route('rfq.checkout') }}" class="rfq-primary-btn">
-              Kirim Permintaan Harga <i data-lucide="arrow-right" class="ms-2"></i>
+              {{ __('Kirim Permintaan Harga') }} <i data-lucide="arrow-right" class="ms-2"></i>
             </a>
 
             <a href="{{ url('/produk') }}" class="rfq-secondary-btn">
-              <i data-lucide="plus" class="me-1"></i> Tambah Produk Lain
+              <i data-lucide="plus" class="me-1"></i> {{ __('Tambah Produk Lain') }}
             </a>
           </div>
         </div>
@@ -228,17 +228,17 @@
             </strong>
           </div>
           <a href="{{ route('rfq.checkout') }}" class="nb-btn nb-btn-primary py-2 px-3 text-nowrap" style="font-size: 0.85rem;">
-            Lanjut RFQ <i data-lucide="arrow-right" class="ms-1"></i>
+            {{ __('Lanjut RFQ') }} <i data-lucide="arrow-right" class="ms-1"></i>
           </a>
         </div>
       </div>
     @else
       <div class="card cart-empty-card text-center p-5 mx-auto">
         <i data-lucide="package-search" style="width: 56px; height: 56px; color: var(--nb-muted); display: block; margin: 0 auto 20px;"></i>
-        <h2 class="profil-section-title" style="font-size: 1.6rem !important; color: var(--nb-ink);">Belum ada item dalam daftar</h2>
-        <p class="profil-body-text mb-4" style="color: var(--nb-muted);">Gunakan pencarian nama produk atau masukkan nomor katalog (CAT#) untuk menambahkan item penawaran.</p>
+        <h2 class="profil-section-title" style="font-size: 1.6rem !important; color: var(--nb-ink);">{{ __('Belum ada item dalam daftar') }}</h2>
+        <p class="profil-body-text mb-4" style="color: var(--nb-muted);">{{ __('Gunakan pencarian nama produk atau masukkan nomor katalog (CAT#) untuk menambahkan item penawaran.') }}</p>
         <div>
-          <a href="{{ url('/produk') }}" class="nb-btn nb-btn-primary">Buka Katalog Produk <i data-lucide="arrow-right" class="ms-1"></i></a>
+          <a href="{{ url('/produk') }}" class="nb-btn nb-btn-primary">{{ __('Buka Katalog Produk') }} <i data-lucide="arrow-right" class="ms-1"></i></a>
         </div>
       </div>
     @endif

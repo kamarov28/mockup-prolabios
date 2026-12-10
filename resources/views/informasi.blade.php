@@ -14,7 +14,7 @@
       <div class="container">
         <div class="d-flex align-items-center gap-2 mb-2">
           <a href="{{ url('/informasi') }}" class="nb-mono small text-muted text-decoration-none">
-            <i data-lucide="arrow-left" style="width: 14px; height: 14px; vertical-align: -2px;"></i> Berita &amp; Artikel
+            <i data-lucide="arrow-left" style="width: 14px; height: 14px; vertical-align: -2px;"></i> {{ __('Berita & Artikel') }}
           </a>
           @if(!empty($currentBlog['category']))
             <span class="text-muted small">/</span>
@@ -72,7 +72,7 @@
               {{-- Quick Back bar --}}
               <div class="d-flex align-items-center justify-content-between flex-wrap gap-3 pt-4 mt-5 border-top" style="border-color: #E5E7EB !important;">
                 <a href="{{ url('/informasi') }}" class="nb-btn nb-btn-outline d-inline-flex align-items-center gap-2 text-decoration-none" style="font-size: 0.84rem; padding: 6px 14px;">
-                  <i data-lucide="arrow-left" style="width: 14px; height: 14px;"></i> Kembali ke Semua Artikel
+                  <i data-lucide="arrow-left" style="width: 14px; height: 14px;"></i> {{ __('Kembali ke Semua Artikel') }}
                 </a>
               </div>
 
@@ -87,10 +87,10 @@
                     </p>
                     <div class="d-flex flex-wrap gap-2">
                       <a href="{{ url('/produk') }}" class="nb-btn nb-btn-primary py-1 px-3 text-decoration-none" style="font-size: 0.8rem;">
-                        <i data-lucide="package" style="width: 13px; height: 13px;"></i> Jelajahi Katalog Produk
+                        <i data-lucide="package" style="width: 13px; height: 13px;"></i> {{ __('Jelajahi Katalog Produk') }}
                       </a>
                       <a href="{{ url('/kontak') }}" class="nb-btn nb-btn-ghost py-1 px-3 text-decoration-none" style="font-size: 0.8rem;">
-                        <i data-lucide="phone" style="width: 13px; height: 13px;"></i> Kontak Dukungan Teknis
+                        <i data-lucide="phone" style="width: 13px; height: 13px;"></i> {{ __('Kontak Dukungan Teknis') }}
                       </a>
                     </div>
                   </div>
@@ -136,7 +136,7 @@
                         </p>
                         <div class="pt-2 mt-auto">
                           <a href="{{ url('/informasi/' . $post['slug']) }}" class="blog-card-readmore">
-                            <span>Baca artikel</span>
+                            <span>{{ __('Baca artikel') }}</span>
                             <i data-lucide="arrow-up-right"></i>
                           </a>
                         </div>
@@ -156,10 +156,10 @@
                 <div class="mb-3 d-flex align-items-center justify-content-center" style="width: 56px; height: 56px; border-radius: 50%; background: var(--nb-bg-soft, #F8FAFC); border: 1px solid #E2E8F0;">
                   <i data-lucide="newspaper" class="blog-empty-icon" style="width: 28px; height: 28px; color: var(--nb-muted, #94A3B8); stroke-width: 1.5;"></i>
                 </div>
-                <h3 class="fs-5 fw-bold blog-empty-title mb-2">Belum Ada Artikel</h3>
-                <p class="blog-empty-text mb-4" style="max-width: 420px; margin-left: auto; margin-right: auto;">Tidak ada artikel untuk kategori yang Anda pilih.</p>
+                <h3 class="fs-5 fw-bold blog-empty-title mb-2">{{ __('Belum Ada Artikel') }}</h3>
+                <p class="blog-empty-text mb-4" style="max-width: 420px; margin-left: auto; margin-right: auto;">{{ __('Tidak ada artikel untuk kategori yang Anda pilih.') }}</p>
                 <a href="{{ url('/informasi') }}" class="nb-btn nb-btn-primary d-inline-flex align-items-center gap-2 mx-auto">
-                  <span>Lihat Semua Artikel</span> <i data-lucide="arrow-right" style="width: 14px; height: 14px;"></i>
+                  <span>{{ __('Lihat Semua Artikel') }}</span> <i data-lucide="arrow-right" style="width: 14px; height: 14px;"></i>
                 </a>
               </div>
             @endif
@@ -183,12 +183,12 @@
                   <i data-lucide="check-circle-2" style="width: 13px; height: 13px; vertical-align: -2px;"></i> Anda masuk sebagai <strong>{{ auth('subscriber')->user()->full_name }}</strong>.
                 </div>
                 <a href="{{ route('newsletter.account') }}" class="nb-btn nb-btn-outline w-100 justify-content-center py-2" style="font-size: 0.82rem;">
-                  <i data-lucide="sliders"></i> Atur Sektor Minat
+                  <i data-lucide="sliders"></i> {{ __('Atur Sektor Minat') }}
                 </a>
               @else
                 <div class="d-flex flex-column gap-2">
                   <a href="{{ route('newsletter.signup') }}" class="nb-btn nb-btn-primary w-100 justify-content-center py-2" style="font-size: 0.82rem;">
-                    <i data-lucide="mail"></i> Daftar Buletin Sektor
+                    <i data-lucide="mail"></i> {{ __('Daftar Buletin Sektor') }}
                   </a>
                   <a href="{{ route('newsletter.login') }}" class="nb-btn nb-btn-ghost w-100 justify-content-center py-2" style="font-size: 0.8rem;">
                     Masuk ke Akun Buletin &rarr;
@@ -201,11 +201,11 @@
             <div class="card p-4 mb-4">
               <div class="d-flex justify-content-between align-items-center mb-3" style="border-bottom: 1px solid #F1F5F9; padding-bottom: 8px;">
                 <h3 class="profil-sidebar-title mb-0 border-0 p-0">
-                  <i data-lucide="tags" class="me-2 text-primary"></i>Kategori
+                  <i data-lucide="tags" class="me-2 text-primary"></i>{{ __('Kategori') }}
                 </h3>
                 @if($selectedCategory)
                   <a href="{{ url('/informasi') }}" class="nb-badge blog-reset-badge">
-                    <i data-lucide="x-circle" class="me-1"></i>Reset
+                    <i data-lucide="x-circle" class="me-1"></i>{{ __('Reset') }}
                   </a>
                 @endif
               </div>
@@ -230,7 +230,7 @@
 
             <!-- Recent Posts -->
             <div class="profil-trust-box mb-4">
-              <h3 class="profil-sidebar-title"><i data-lucide="history" class="me-2"></i>Berita Terbaru</h3>
+              <h3 class="profil-sidebar-title"><i data-lucide="history" class="me-2"></i>{{ __('Berita Terbaru') }}</h3>
               @if(count($recentPosts) > 0)
                 <div class="blog-recent-list">
                   @foreach($recentPosts as $index => $rPost)
@@ -245,7 +245,7 @@
                   @endforeach
                 </div>
               @else
-                <p class="profil-body-text mb-0">Belum ada berita terbaru.</p>
+                <p class="profil-body-text mb-0">{{ __('Belum ada berita terbaru.') }}</p>
               @endif
             </div>
 
@@ -256,11 +256,11 @@
                   <i data-lucide="headphones" style="width: 15px; height: 15px;"></i>
                 </div>
                 <h3 class="mb-0 fw-bold" style="font-size: 0.92rem; font-family: var(--font-display); color: var(--nb-ink);">
-                  Layanan Resmi Kantor
+                  {{ __('Layanan Resmi Kantor') }}
                 </h3>
               </div>
               <p class="small text-muted mb-3" style="font-size: 0.8rem; line-height: 1.5;">
-                Hubungi saluran resmi telepon kantor atau email marketing untuk permohonan katalog dan penawaran teknis.
+                {{ __('Hubungi saluran resmi telepon kantor atau email marketing untuk permohonan katalog dan penawaran teknis.') }}
               </p>
               <div class="d-flex flex-column gap-2">
                 <a href="tel:02138741447" class="d-flex align-items-center gap-3 text-decoration-none py-1.5 px-1">
@@ -268,7 +268,7 @@
                     <i data-lucide="phone" style="width: 16px; height: 16px;"></i>
                   </div>
                   <div class="overflow-hidden">
-                    <div class="text-muted text-uppercase fw-semibold" style="font-size: 0.65rem; letter-spacing: 0.04em;">Marketing &amp; Sales</div>
+                    <div class="text-muted text-uppercase fw-semibold" style="font-size: 0.65rem; letter-spacing: 0.04em;">{{ __('Marketing & Sales') }}</div>
                     <div class="fw-bold text-dark text-truncate" style="font-size: 0.88rem; font-family: var(--font-mono, monospace);">021-3874-1447</div>
                   </div>
                 </a>
@@ -278,7 +278,7 @@
                     <i data-lucide="building" style="width: 16px; height: 16px;"></i>
                   </div>
                   <div class="overflow-hidden">
-                    <div class="text-muted text-uppercase fw-semibold" style="font-size: 0.65rem; letter-spacing: 0.04em;">Kantor &amp; Operasional</div>
+                    <div class="text-muted text-uppercase fw-semibold" style="font-size: 0.65rem; letter-spacing: 0.04em;">{{ __('Kantor & Operasional') }}</div>
                     <div class="fw-bold text-dark text-truncate" style="font-size: 0.88rem; font-family: var(--font-mono, monospace);">021-8792-9433</div>
                   </div>
                 </a>
@@ -288,7 +288,7 @@
                     <i data-lucide="mail" style="width: 16px; height: 16px;"></i>
                   </div>
                   <div class="overflow-hidden">
-                    <div class="text-muted text-uppercase fw-semibold" style="font-size: 0.65rem; letter-spacing: 0.04em;">Email Resmi</div>
+                    <div class="text-muted text-uppercase fw-semibold" style="font-size: 0.65rem; letter-spacing: 0.04em;">{{ __('Email Resmi') }}</div>
                     <div class="fw-bold text-dark text-truncate" style="font-size: 0.82rem;">marketing@prolabios.com</div>
                   </div>
                 </a>

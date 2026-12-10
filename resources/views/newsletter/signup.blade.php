@@ -14,9 +14,9 @@
           <i data-lucide="mail" style="width: 13px; height: 13px; vertical-align: -2px;"></i> SECTOR-BASED NEWSLETTER
         </span>
       </div>
-      <h1 class="h3 fw-bold" style="color: var(--nb-ink); font-family: var(--font-display);">Berlangganan Buletin Teknis Laboratorium</h1>
+      <h1 class="h3 fw-bold" style="color: var(--nb-ink); font-family: var(--font-display);">{{ __('Berlangganan Buletin Teknis Laboratorium') }}</h1>
       <p class="text-muted small mx-auto" style="max-width: 540px; line-height: 1.6;">
-        Daftarkan akun institusi Anda untuk menerima pembaruan rilis reagen, instrumen analitika, serta panduan regulasi mutu (ISO &amp; BPOM) sesuai dengan sektor spesialisasi laboratorium Anda.
+        {{ __('Daftarkan akun institusi Anda untuk menerima pembaruan rilis reagen, instrumen analitika, serta panduan regulasi mutu (ISO & BPOM) sesuai dengan sektor spesialisasi laboratorium Anda.') }}
       </p>
     </div>
 
@@ -40,17 +40,17 @@
         <div class="mb-3">
           <label for="email" class="form-label small fw-bold" style="color: #334155;">Email Kantor / Institusi <span class="text-danger">*</span></label>
           <input type="email" class="form-control" id="email" name="email" value="{{ old('email') }}" required placeholder="analyst@laboratory.co.id" style="border-color: #CBD5E1; font-size: 0.9rem;">
-          <div class="form-text small text-muted" style="font-size: 0.78rem;">Gunakan email resmi instansi atau perusahaan laboratorium Anda.</div>
+          <div class="form-text small text-muted" style="font-size: 0.78rem;">{{ __('Gunakan email resmi instansi atau perusahaan laboratorium Anda.') }}</div>
         </div>
 
         <div class="row g-3 mb-3">
           <div class="col-sm-6">
             <label for="first_name" class="form-label small fw-bold" style="color: #334155;">Nama Depan (First Name) <span class="text-danger">*</span></label>
-            <input type="text" class="form-control" id="first_name" name="first_name" value="{{ old('first_name') }}" required placeholder="Contoh: Rian" style="border-color: #CBD5E1; font-size: 0.9rem;">
+            <input type="text" class="form-control" id="first_name" name="first_name" value="{{ old('first_name') }}" required placeholder="{{ __('Contoh: Rian') }}" style="border-color: #CBD5E1; font-size: 0.9rem;">
           </div>
           <div class="col-sm-6">
-            <label for="last_name" class="form-label small fw-bold" style="color: #334155;">Nama Belakang (Last Name)</label>
-            <input type="text" class="form-control" id="last_name" name="last_name" value="{{ old('last_name') }}" placeholder="Contoh: Pratama" style="border-color: #CBD5E1; font-size: 0.9rem;">
+            <label for="last_name" class="form-label small fw-bold" style="color: #334155;">{{ __('Nama Belakang (Last Name)') }}</label>
+            <input type="text" class="form-control" id="last_name" name="last_name" value="{{ old('last_name') }}" placeholder="{{ __('Contoh: Pratama') }}" style="border-color: #CBD5E1; font-size: 0.9rem;">
           </div>
         </div>
 
@@ -61,11 +61,11 @@
 
         <div class="row g-3 mb-4">
           <div class="col-sm-6">
-            <label for="city" class="form-label small fw-bold" style="color: #334155;">Kota / Domisili Laboratorium</label>
+            <label for="city" class="form-label small fw-bold" style="color: #334155;">{{ __('Kota / Domisili Laboratorium') }}</label>
             <input type="text" class="form-control" id="city" name="city" value="{{ old('city') }}" placeholder="Jakarta / Surabaya / Bandung" style="border-color: #CBD5E1; font-size: 0.9rem;">
           </div>
           <div class="col-sm-6">
-            <label for="country" class="form-label small fw-bold" style="color: #334155;">Negara</label>
+            <label for="country" class="form-label small fw-bold" style="color: #334155;">{{ __('Negara') }}</label>
             <input type="text" class="form-control" id="country" name="country" value="{{ old('country', 'Indonesia') }}" readonly style="background: #F8FAFC; border-color: #CBD5E1; font-size: 0.9rem;">
           </div>
         </div>
@@ -76,7 +76,7 @@
             Pilih Sektor Minat Pembaruan Anda <span class="text-danger">*</span>
           </label>
           <p class="small text-muted mb-3" style="font-size: 0.8rem;">
-            Pilih minimal satu sektor. Anda hanya akan menerima notifikasi email teknis yang berkaitan dengan sektor yang Anda centang:
+            {{ __('Pilih minimal satu sektor. Anda hanya akan menerima notifikasi email teknis yang berkaitan dengan sektor yang Anda centang:') }}
           </p>
 
           <div class="row row-cols-1 row-cols-sm-2 g-3">
@@ -114,11 +114,11 @@
         <div class="row g-3 mb-4">
           <div class="col-sm-6">
             <label for="password" class="form-label small fw-bold" style="color: #334155;">Kata Sandi Akun <span class="text-danger">*</span></label>
-            <input type="password" class="form-control" id="password" name="password" required placeholder="Minimal 8 karakter" style="border-color: #CBD5E1; font-size: 0.9rem;">
+            <input type="password" class="form-control" id="password" name="password" required placeholder="{{ __('Minimal 8 karakter') }}" style="border-color: #CBD5E1; font-size: 0.9rem;">
           </div>
           <div class="col-sm-6">
             <label for="password_confirmation" class="form-label small fw-bold" style="color: #334155;">Konfirmasi Kata Sandi <span class="text-danger">*</span></label>
-            <input type="password" class="form-control" id="password_confirmation" name="password_confirmation" required placeholder="Ulangi kata sandi" style="border-color: #CBD5E1; font-size: 0.9rem;">
+            <input type="password" class="form-control" id="password_confirmation" name="password_confirmation" required placeholder="{{ __('Ulangi kata sandi') }}" style="border-color: #CBD5E1; font-size: 0.9rem;">
           </div>
         </div>
 
@@ -126,7 +126,7 @@
         <div class="form-check mb-4">
           <input class="form-check-input" type="checkbox" name="privacy_consent" id="privacy_consent" value="1" required {{ old('privacy_consent', 1) ? 'checked' : '' }} style="cursor: pointer;">
           <label class="form-check-label small" for="privacy_consent" style="cursor: pointer; color: #475569; font-size: 0.82rem;">
-            Saya telah membaca dan menyetujui <a href="{{ route('privacy') }}" target="_blank" rel="noopener noreferrer" class="fw-semibold text-decoration-underline" style="color: var(--nb-primary);">Kebijakan Privasi</a> PT. Prolabios Mitra Analitika.
+            {{ __('Saya telah membaca dan menyetujui') }} <a href="{{ route('privacy') }}" target="_blank" rel="noopener noreferrer" class="fw-semibold text-decoration-underline" style="color: var(--nb-primary);">{{ __('Kebijakan Privasi') }}</a> PT. Prolabios Mitra Analitika.
           </label>
         </div>
 
@@ -135,7 +135,7 @@
         </button>
 
         <div class="text-center mt-3 pt-3 border-top" style="border-color: #F1F5F9 !important;">
-          <span class="small text-muted">Sudah memiliki akun buletin?</span>
+          <span class="small text-muted">{{ __('Sudah memiliki akun buletin?') }}</span>
           <a href="{{ route('newsletter.login') }}" class="small fw-semibold ms-1 text-decoration-underline" style="color: var(--nb-primary);">
             Masuk ke Portal Buletin &rarr;
           </a>

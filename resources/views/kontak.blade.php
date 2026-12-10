@@ -21,29 +21,29 @@
 
           <div class="kontak-info-block">
             <div class="kontak-info-icon"><i data-lucide="map-pin"></i></div>
-            <h3 class="kontak-info-title">Alamat Kantor</h3>
+            <h3 class="kontak-info-title">{{ __('Alamat Kantor') }}</h3>
             <p class="profil-body-text mb-0">{!! nl2br(e($siteSettings['contact_address'] ?? 'GRGC+V7V, Jl. KSR Dadi Kusmayadi, Tengah, Kec. Cibinong, Kabupaten Bogor, Jawa Barat 16914')) !!}</p>
           </div>
 
           <div class="kontak-info-block">
             <div class="kontak-info-icon"><i data-lucide="phone"></i></div>
-            <h3 class="kontak-info-title">Telepon Kantor</h3>
-            <p class="profil-body-text mb-1"><strong style="color: var(--nb-muted); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.5px;">Marketing & Sales:</strong></p>
+            <h3 class="kontak-info-title">{{ __('Telepon Kantor') }}</h3>
+            <p class="profil-body-text mb-1"><strong style="color: var(--nb-muted); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.5px;">{{ __('Marketing & Sales:') }}</strong></p>
             <a href="tel:{{ preg_replace('/[^0-9+]/', '', $siteSettings['contact_phone_marketing'] ?? '021-3874-1447') }}" class="kontak-info-link">{{ $siteSettings['contact_phone_marketing'] ?? '021-3874-1447' }}</a>
-            <p class="profil-body-text mt-3 mb-1"><strong style="color: var(--nb-muted); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.5px;">Keuangan & Gudang:</strong></p>
+            <p class="profil-body-text mt-3 mb-1"><strong style="color: var(--nb-muted); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.5px;">{{ __('Keuangan & Gudang:') }}</strong></p>
             <a href="tel:{{ preg_replace('/[^0-9+]/', '', $siteSettings['contact_phone_finance'] ?? '021-8792-9433') }}" class="kontak-info-link">{{ $siteSettings['contact_phone_finance'] ?? '021-8792-9433' }}</a>
           </div>
 
           <div class="kontak-info-block">
             <div class="kontak-info-icon"><i data-lucide="mail"></i></div>
-            <h3 class="kontak-info-title">Email Resmi</h3>
+            <h3 class="kontak-info-title">{{ __('Email Resmi') }}</h3>
             <a href="mailto:{{ $siteSettings['contact_email'] ?? 'marketing@prolabios.com' }}" class="kontak-info-link">{{ $siteSettings['contact_email'] ?? 'marketing@prolabios.com' }}</a>
             <a href="mailto:sandi@prolabios.com" class="kontak-info-link">sandi@prolabios.com</a>
           </div>
 
           <div class="kontak-info-block">
             <div class="kontak-info-icon"><i data-lucide="clock"></i></div>
-            <h3 class="kontak-info-title">Jam Operasional</h3>
+            <h3 class="kontak-info-title">{{ __('Jam Operasional') }}</h3>
             <p class="profil-body-text mb-0">{{ $siteSettings['operational_hours'] ?? 'Senin – Jumat: 08.00 – 17.00 WIB' }}</p>
           </div>
 
@@ -74,38 +74,38 @@
               <div class="row g-3 g-md-4">
                 <div class="col-md-6">
                   <label for="nama" class="kontak-form-label">Nama Lengkap <span class="text-danger">*</span></label>
-                  <input type="text" class="form-control kontak-form-input" id="nama" name="nama" required placeholder="Contoh: Budi Santoso">
+                  <input type="text" class="form-control kontak-form-input" id="nama" name="nama" required placeholder="{{ __('Contoh: Budi Santoso') }}">
                 </div>
                 <div class="col-md-6">
                   <label for="email" class="kontak-form-label">Email Pribadi / Kontak <span class="text-danger">*</span></label>
                   <input type="email" class="form-control kontak-form-input" id="email" name="email" required placeholder="contoh: budi@gmail.com" pattern="^[a-zA-Z0-9._%+\-]+@[a-zA-Z0-9.\-]+\.[a-zA-Z]{2,}$" title="Masukkan format email yang valid (contoh: nama@email.com)">
                 </div>
                 <div class="col-md-6">
-                  <label for="telepon" class="kontak-form-label">Nomor Telepon Pribadi / HP</label>
-                  <input type="tel" class="form-control kontak-form-input" id="telepon" name="telepon" placeholder="Contoh: 081234567890" inputmode="numeric" pattern="^[0-9+\-\s]{8,20}$" title="Hanya boleh berupa angka dan karakter nomor telepon">
+                  <label for="telepon" class="kontak-form-label">{{ __('Nomor Telepon Pribadi / HP') }}</label>
+                  <input type="tel" class="form-control kontak-form-input" id="telepon" name="telepon" placeholder="{{ __('Contoh: 081234567890') }}" inputmode="numeric" pattern="^[0-9+\-\s]{8,20}$" title="{{ __('Hanya boleh berupa angka dan karakter nomor telepon') }}">
                 </div>
                 <div class="col-md-6">
                   <label for="perusahaan" class="kontak-form-label">Asal Instansi / Perusahaan <span class="text-danger">*</span></label>
-                  <input type="text" class="form-control kontak-form-input" id="perusahaan" name="perusahaan" required placeholder="Nama institusi, universitas, atau perusahaan">
+                  <input type="text" class="form-control kontak-form-input" id="perusahaan" name="perusahaan" required placeholder="{{ __('Nama institusi, universitas, atau perusahaan') }}">
                 </div>
                 <div class="col-12">
                   <label for="subjek" class="kontak-form-label">Keperluan / Subjek <span class="text-danger">*</span></label>
                   <select class="form-select kontak-form-input" id="subjek" name="subjek" required>
-                    <option value="">-- Pilih Keperluan --</option>
-                    <option value="inquiry">Pertanyaan Umum</option>
-                    <option value="service">Permintaan Perbaikan / Kalibrasi</option>
-                    <option value="consultation">Konsultasi Metode & Teknis</option>
-                    <option value="labdesign">Desain & Pembangunan Lab</option>
-                    <option value="other">Lainnya</option>
+                    <option value="">{{ __('-- Pilih Keperluan --') }}</option>
+                    <option value="inquiry">{{ __('Pertanyaan Umum') }}</option>
+                    <option value="service">{{ __('Permintaan Perbaikan / Kalibrasi') }}</option>
+                    <option value="consultation">{{ __('Konsultasi Metode & Teknis') }}</option>
+                    <option value="labdesign">{{ __('Desain & Pembangunan Lab') }}</option>
+                    <option value="other">{{ __('Lainnya') }}</option>
                   </select>
                 </div>
                 <div class="col-12">
                   <label for="pesan" class="kontak-form-label">Detail Pesan <span class="text-danger">*</span></label>
-                  <textarea class="form-control kontak-form-input" id="pesan" name="pesan" rows="5" required placeholder="Tuliskan pertanyaan, konsultasi, atau pesan yang ingin disampaikan..."></textarea>
+                  <textarea class="form-control kontak-form-input" id="pesan" name="pesan" rows="5" required placeholder="{{ __('Tuliskan pertanyaan, konsultasi, atau pesan yang ingin disampaikan...') }}"></textarea>
                 </div>
                 <div class="col-12 mt-3">
                   <button type="submit" class="kontak-submit-btn">
-                    <i data-lucide="send" class="me-1"></i> Kirim Pesan
+                    <i data-lucide="send" class="me-1"></i> {{ __('Kirim Pesan') }}
                   </button>
                 </div>
               </div>
@@ -117,7 +117,7 @@
               </div>
               <h3 class="profil-section-title detail-empty-title mb-2">{{ $siteSettings['contact_success_title'] ?? 'Pesan Berhasil Terkirim' }}</h3>
               <p class="profil-body-text mb-4 mx-auto" style="max-width: 500px;">{{ $siteSettings['contact_success_desc'] ?? 'Terima kasih. Pesan Anda sudah diteruskan ke tim representatif kami dan akan direspons via Email/WhatsApp hari ini.' }}</p>
-              <a href="{{ url('/') }}" class="nb-btn nb-btn-primary d-inline-flex mx-auto">Kembali ke Beranda <i data-lucide="arrow-right" class="ms-1"></i></a>
+              <a href="{{ url('/') }}" class="nb-btn nb-btn-primary d-inline-flex mx-auto">{{ __('Kembali ke Beranda') }} <i data-lucide="arrow-right" class="ms-1"></i></a>
             </div>
           </div>
         </div>

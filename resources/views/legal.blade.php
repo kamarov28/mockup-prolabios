@@ -6,7 +6,7 @@
 @section('content')
   <x-subpage-hero
     badge='<i data-lucide="shield-check" class="me-1"></i> LEGAL &amp; KEPATUHAN'
-    title="Pusat Legalitas & Kepatuhan"
+    title="{{ __('Pusat Legalitas & Kepatuhan') }}"
     subtitle="Informasi resmi mengenai kebijakan privasi perlindungan data serta ketentuan operasional pengadaan B2B PT Prolabios Mitra Analitika."
   />
 
@@ -18,7 +18,7 @@
 
           <!-- Segmented Tab Switcher -->
           <div class="d-flex justify-content-center mb-4">
-            <div class="catalog-view-switcher p-1 bg-white border shadow-sm rounded-3 d-inline-flex gap-1" role="tablist" aria-label="Pilih Dokumen Legal">
+            <div class="catalog-view-switcher p-1 bg-white border shadow-sm rounded-3 d-inline-flex gap-1" role="tablist" aria-label="{{ __('Pilih Dokumen Legal') }}">
               <button type="button" 
                       class="catalog-view-toggle px-4 py-2 border-0 rounded-2 d-inline-flex align-items-center gap-2 {{ ($activeTab ?? 'privacy') === 'privacy' ? 'active' : '' }}" 
                       id="tab-privacy-btn" 
@@ -26,7 +26,7 @@
                       aria-controls="panel-privacy" 
                       aria-selected="{{ ($activeTab ?? 'privacy') === 'privacy' ? 'true' : 'false' }}">
                 <i data-lucide="shield-check" style="width: 16px; height: 16px;"></i>
-                <span>Kebijakan Privasi (UU PDP)</span>
+                <span>{{ __('Kebijakan Privasi (UU PDP)') }}</span>
               </button>
               <button type="button" 
                       class="catalog-view-toggle px-4 py-2 border-0 rounded-2 d-inline-flex align-items-center gap-2 {{ ($activeTab ?? 'privacy') === 'terms' ? 'active' : '' }}" 
@@ -35,7 +35,7 @@
                       aria-controls="panel-terms" 
                       aria-selected="{{ ($activeTab ?? 'privacy') === 'terms' ? 'true' : 'false' }}">
                 <i data-lucide="file-text" style="width: 16px; height: 16px;"></i>
-                <span>Syarat &amp; Ketentuan Pengadaan</span>
+                <span>{{ __('Syarat & Ketentuan Pengadaan') }}</span>
               </button>
             </div>
           </div>
@@ -56,49 +56,49 @@
                 </span>
               </div>
 
-              <h2 class="fs-5 fw-bold mb-3" style="color: var(--nb-ink); font-family: var(--font-display);">1. Pendahuluan</h2>
+              <h2 class="fs-5 fw-bold mb-3" style="color: var(--nb-ink); font-family: var(--font-display);">{{ __('1. Pendahuluan') }}</h2>
               <p class="mb-4 lh-lg" style="color: var(--nb-ink); font-size: 0.95rem;">
                 Selamat datang di situs web resmi <strong>PT. Prolabios Mitra Analitika</strong> ("kami", "perusahaan"). Kami sangat menghargai privasi dan menjunjung tinggi perlindungan data pribadi serta informasi bisnis Anda. Kebijakan Privasi ini menjelaskan bagaimana kami mengumpulkan, menggunakan, menyimpan, dan melindungi informasi pribadi yang Anda berikan saat menggunakan layanan atau mengajukan permohonan penawaran harga (<em>Request for Quotation / RFQ</em>) melalui situs ini.
               </p>
 
-              <h2 class="fs-5 fw-bold mb-3" style="color: var(--nb-ink); font-family: var(--font-display);">2. Data yang Kami Kumpulkan</h2>
-              <p class="mb-2 lh-lg" style="color: var(--nb-ink); font-size: 0.95rem;">Kami mengumpulkan informasi yang Anda berikan secara sukarela saat berinteraksi dengan platform kami, antara lain:</p>
+              <h2 class="fs-5 fw-bold mb-3" style="color: var(--nb-ink); font-family: var(--font-display);">{{ __('2. Data yang Kami Kumpulkan') }}</h2>
+              <p class="mb-2 lh-lg" style="color: var(--nb-ink); font-size: 0.95rem;">{{ __('Kami mengumpulkan informasi yang Anda berikan secara sukarela saat berinteraksi dengan platform kami, antara lain:') }}</p>
               <ul class="mb-4 lh-lg ps-3" style="color: var(--nb-ink); font-size: 0.95rem;">
                 <li><strong>Informasi Identitas &amp; Kontak:</strong> Nama lengkap, alamat email institusi/perusahaan, nomor telepon/WhatsApp, dan nama instansi/perusahaan/laboratorium Anda.</li>
                 <li><strong>Informasi Pengadaan &amp; Penawaran:</strong> Daftar produk yang diminati, jumlah kuantitas, catatan spesifikasi khusus, serta riwayat permintaan penawaran resmi.</li>
                 <li><strong>Data Teknis &amp; Penggunaan:</strong> Alamat Protokol Internet (IP address), jenis peramban (browser), informasi log keamanan, dan data analitik interaksi web non-identitas pribadi.</li>
               </ul>
 
-              <h2 class="fs-5 fw-bold mb-3" style="color: var(--nb-ink); font-family: var(--font-display);">3. Tujuan Penggunaan Informasi</h2>
-              <p class="mb-2 lh-lg" style="color: var(--nb-ink); font-size: 0.95rem;">Data yang kami kumpulkan dipergunakan semata-mata untuk keperluan profesional B2B, meliputi:</p>
+              <h2 class="fs-5 fw-bold mb-3" style="color: var(--nb-ink); font-family: var(--font-display);">{{ __('3. Tujuan Penggunaan Informasi') }}</h2>
+              <p class="mb-2 lh-lg" style="color: var(--nb-ink); font-size: 0.95rem;">{{ __('Data yang kami kumpulkan dipergunakan semata-mata untuk keperluan profesional B2B, meliputi:') }}</p>
               <ul class="mb-4 lh-lg ps-3" style="color: var(--nb-ink); font-size: 0.95rem;">
                 <li>Memproses dan menerbitkan surat penawaran harga resmi (<em>official quotation</em>) sesuai kebutuhan pengadaan lab Anda.</li>
-                <li>Menghubungi representasi resmi instansi Anda untuk klarifikasi teknis instrumen, reagen, ketersediaan stok, atau jadwal pengiriman.</li>
-                <li>Mengirimkan informasi teknis produk, rilis katalog baru, sertifikat analisis (CoA), atau permohonan pemeliharaan purna jual.</li>
-                <li>Mencegah aktivitas penipuan siber, bot spam, serta memastikan kepatuhan terhadap regulasi hukum di Republik Indonesia.</li>
+                <li>{{ __('Menghubungi representasi resmi instansi Anda untuk klarifikasi teknis instrumen, reagen, ketersediaan stok, atau jadwal pengiriman.') }}</li>
+                <li>{{ __('Mengirimkan informasi teknis produk, rilis katalog baru, sertifikat analisis (CoA), atau permohonan pemeliharaan purna jual.') }}</li>
+                <li>{{ __('Mencegah aktivitas penipuan siber, bot spam, serta memastikan kepatuhan terhadap regulasi hukum di Republik Indonesia.') }}</li>
               </ul>
 
-              <h2 class="fs-5 fw-bold mb-3" style="color: var(--nb-ink); font-family: var(--font-display);">4. Keamanan dan Penyimpanan Data</h2>
+              <h2 class="fs-5 fw-bold mb-3" style="color: var(--nb-ink); font-family: var(--font-display);">{{ __('4. Keamanan dan Penyimpanan Data') }}</h2>
               <p class="mb-4 lh-lg" style="color: var(--nb-ink); font-size: 0.95rem;">
-                Kami menerapkan standar keamanan teknis dan organisasional yang ketat, termasuk enkripsi protokol TLS/HTTPS, firewall aplikasi web, kontrol akses terautentikasi bertingkat, dan pencatatan audit log transaksi untuk melindungi data Anda dari akses tanpa hak, pengubahan, pengungkapan, atau pemusnahan yang tidak sah.
+                {{ __('Kami menerapkan standar keamanan teknis dan organisasional yang ketat, termasuk enkripsi protokol TLS/HTTPS, firewall aplikasi web, kontrol akses terautentikasi bertingkat, dan pencatatan audit log transaksi untuk melindungi data Anda dari akses tanpa hak, pengubahan, pengungkapan, atau pemusnahan yang tidak sah.') }}
               </p>
 
-              <h2 class="fs-5 fw-bold mb-3" style="color: var(--nb-ink); font-family: var(--font-display);">5. Kerahasiaan &amp; Pembagian Pihak Ketiga</h2>
+              <h2 class="fs-5 fw-bold mb-3" style="color: var(--nb-ink); font-family: var(--font-display);">{{ __('5. Kerahasiaan & Pembagian Pihak Ketiga') }}</h2>
               <p class="mb-4 lh-lg" style="color: var(--nb-ink); font-size: 0.95rem;">
                 PT. Prolabios Mitra Analitika <strong>tidak pernah dan tidak akan menjual, menyewakan, atau memperdagangkan</strong> data pribadi atau institusi Anda kepada pihak ketiga mana pun. Data hanya dapat dibagikan kepada prinsipal manufaktur resmi atau mitra ekspedisi logistik semata-mata untuk kelancaran pengiriman barang dan sertifikasi resmi garansi alat.
               </p>
 
-              <h2 class="fs-5 fw-bold mb-3" style="color: var(--nb-ink); font-family: var(--font-display);">6. Penggunaan Cookie &amp; Analitik</h2>
+              <h2 class="fs-5 fw-bold mb-3" style="color: var(--nb-ink); font-family: var(--font-display);">{{ __('6. Penggunaan Cookie & Analitik') }}</h2>
               <p class="mb-4 lh-lg" style="color: var(--nb-ink); font-size: 0.95rem;">
-                Situs kami menggunakan cookie esensial untuk mengelola sesi keranjang pengadaan (cart) dan cookie analitik anonim untuk memahami bagaimana pengunjung menavigasi katalog kami. Anda dapat mengatur peramban Anda untuk menolak cookie, namun beberapa fitur interaktif mungkin tidak beroperasi secara optimal.
+                {{ __('Situs kami menggunakan cookie esensial untuk mengelola sesi keranjang pengadaan (cart) dan cookie analitik anonim untuk memahami bagaimana pengunjung menavigasi katalog kami. Anda dapat mengatur peramban Anda untuk menolak cookie, namun beberapa fitur interaktif mungkin tidak beroperasi secara optimal.') }}
               </p>
 
-              <h2 class="fs-5 fw-bold mb-3" style="color: var(--nb-ink); font-family: var(--font-display);">7. Hak Subjek Data</h2>
+              <h2 class="fs-5 fw-bold mb-3" style="color: var(--nb-ink); font-family: var(--font-display);">{{ __('7. Hak Subjek Data') }}</h2>
               <p class="mb-4 lh-lg" style="color: var(--nb-ink); font-size: 0.95rem;">
-                Sesuai ketentuan UU No. 27 Tahun 2022 (UU PDP), Anda memiliki hak untuk mengakses, memperbarui, mengoreksi ketidakakuratan, atau meminta penghapusan data kontak Anda dari basis data sistem kami kapan saja dengan menghubungi Tim Data Protection kami.
+                {{ __('Sesuai ketentuan UU No. 27 Tahun 2022 (UU PDP), Anda memiliki hak untuk mengakses, memperbarui, mengoreksi ketidakakuratan, atau meminta penghapusan data kontak Anda dari basis data sistem kami kapan saja dengan menghubungi Tim Data Protection kami.') }}
               </p>
 
-              <h2 class="fs-5 fw-bold mb-3" style="color: var(--nb-ink); font-family: var(--font-display);">8. Kontak Resmi</h2>
+              <h2 class="fs-5 fw-bold mb-3" style="color: var(--nb-ink); font-family: var(--font-display);">{{ __('8. Kontak Resmi') }}</h2>
               <p class="mb-0 lh-lg" style="color: var(--nb-ink); font-size: 0.95rem;">
                 Apabila Anda memiliki pertanyaan, klarifikasi, atau permohonan terkait data privasi, silakan hubungi kami melalui:<br>
                 <strong>PT. PROLABIOS MITRA ANALITIKA</strong><br>
@@ -121,17 +121,17 @@
                 </span>
               </div>
 
-              <h2 class="fs-5 fw-bold mb-3" style="color: var(--nb-ink); font-family: var(--font-display);">1. Ketentuan Umum</h2>
+              <h2 class="fs-5 fw-bold mb-3" style="color: var(--nb-ink); font-family: var(--font-display);">{{ __('1. Ketentuan Umum') }}</h2>
               <p class="mb-4 lh-lg" style="color: var(--nb-ink); font-size: 0.95rem;">
                 Syarat dan Ketentuan ini mengatur akses dan penggunaan situs web <strong>PT. Prolabios Mitra Analitika</strong> ("kami") yang ditujukan untuk memfasilitasi informasi katalog teknis, spesifikasi instrumen laboratorium, serta permohonan pengajuan penawaran harga resmi (<em>Request for Quotation / RFQ</em>) bagi pelanggan korporat, institusi pendidikan, industri farmasi, pangan, riset, dan lembaga pemerintah.
               </p>
 
-              <h2 class="fs-5 fw-bold mb-3" style="color: var(--nb-ink); font-family: var(--font-display);">2. Katalog Produk &amp; Informasi Teknis</h2>
+              <h2 class="fs-5 fw-bold mb-3" style="color: var(--nb-ink); font-family: var(--font-display);">{{ __('2. Katalog Produk & Informasi Teknis') }}</h2>
               <p class="mb-4 lh-lg" style="color: var(--nb-ink); font-size: 0.95rem;">
-                Seluruh spesifikasi produk, foto, brosur katalog, nomor katalog, dan deskripsi aplikasi yang tercantum pada situs web ini disajikan dengan tingkat akurasi sebaik mungkin berdasarkan data prinsipal manufaktur. Kami berhak memperbarui atau merevisi spesifikasi teknis sewaktu-waktu tanpa pemberitahuan sebelumnya guna mencerminkan pembaruan produk dari pabrikan.
+                {{ __('Seluruh spesifikasi produk, foto, brosur katalog, nomor katalog, dan deskripsi aplikasi yang tercantum pada situs web ini disajikan dengan tingkat akurasi sebaik mungkin berdasarkan data prinsipal manufaktur. Kami berhak memperbarui atau merevisi spesifikasi teknis sewaktu-waktu tanpa pemberitahuan sebelumnya guna mencerminkan pembaruan produk dari pabrikan.') }}
               </p>
 
-              <h2 class="fs-5 fw-bold mb-3" style="color: var(--nb-ink); font-family: var(--font-display);">3. Pengajuan Permohonan Penawaran</h2>
+              <h2 class="fs-5 fw-bold mb-3" style="color: var(--nb-ink); font-family: var(--font-display);">{{ __('3. Pengajuan Permohonan Penawaran') }}</h2>
               <p class="mb-2 lh-lg" style="color: var(--nb-ink); font-size: 0.95rem;">
                 Pengiriman daftar produk melalui fitur keranjang (<em>Cart</em>) dan formulir pengajuan penawaran di situs ini merupakan <strong>permohonan penawaran harga non-mengikat</strong>, bukan transaksi pembayaran langsung secara daring:
               </p>
@@ -141,27 +141,27 @@
                 <li>Perjanjian jual beli yang mengikat baru terjadi setelah pihak pembeli menerbitkan <em>Purchase Order</em> (PO) resmi yang telah disetujui bersama sesuai kesepakatan tertulis.</li>
               </ul>
 
-              <h2 class="fs-5 fw-bold mb-3" style="color: var(--nb-ink); font-family: var(--font-display);">4. Garansi &amp; Layanan Purna Jual</h2>
+              <h2 class="fs-5 fw-bold mb-3" style="color: var(--nb-ink); font-family: var(--font-display);">{{ __('4. Garansi & Layanan Purna Jual') }}</h2>
               <p class="mb-4 lh-lg" style="color: var(--nb-ink); font-size: 0.95rem;">
-                Semua instrumen laboratorium yang didistribusikan oleh PT. Prolabios Mitra Analitika dilindungi oleh garansi resmi prinsipal sesuai syarat masa garansi masing-masing merek. Tim teknisi ahli kami siap memberikan dukungan instalasi, kalibrasi, kualifikasi (IQ/OQ/PQ), dan pelatihan operasional bagi pengguna instrumen.
+                {{ __('Semua instrumen laboratorium yang didistribusikan oleh PT. Prolabios Mitra Analitika dilindungi oleh garansi resmi prinsipal sesuai syarat masa garansi masing-masing merek. Tim teknisi ahli kami siap memberikan dukungan instalasi, kalibrasi, kualifikasi (IQ/OQ/PQ), dan pelatihan operasional bagi pengguna instrumen.') }}
               </p>
 
-              <h2 class="fs-5 fw-bold mb-3" style="color: var(--nb-ink); font-family: var(--font-display);">5. Hak Kekayaan Intelektual</h2>
+              <h2 class="fs-5 fw-bold mb-3" style="color: var(--nb-ink); font-family: var(--font-display);">{{ __('5. Hak Kekayaan Intelektual') }}</h2>
               <p class="mb-4 lh-lg" style="color: var(--nb-ink); font-size: 0.95rem;">
-                Seluruh merek dagang, logo prinsipal, konten gambar, teks, dan tata letak grafis pada platform ini adalah hak milik sah PT. Prolabios Mitra Analitika atau masing-masing prinsipal mitra kami. Dilarang menggandakan, menyalin, atau mendistribusikan materi ini untuk tujuan komersial tanpa izin tertulis.
+                {{ __('Seluruh merek dagang, logo prinsipal, konten gambar, teks, dan tata letak grafis pada platform ini adalah hak milik sah PT. Prolabios Mitra Analitika atau masing-masing prinsipal mitra kami. Dilarang menggandakan, menyalin, atau mendistribusikan materi ini untuk tujuan komersial tanpa izin tertulis.') }}
               </p>
 
-              <h2 class="fs-5 fw-bold mb-3" style="color: var(--nb-ink); font-family: var(--font-display);">6. Batasan Tanggung Jawab</h2>
+              <h2 class="fs-5 fw-bold mb-3" style="color: var(--nb-ink); font-family: var(--font-display);">{{ __('6. Batasan Tanggung Jawab') }}</h2>
               <p class="mb-4 lh-lg" style="color: var(--nb-ink); font-size: 0.95rem;">
-                Kami tidak bertanggung jawab atas kerugian tidak langsung atau konsekuensial yang timbul dari kesalahan penanganan reagen/instrumen di luar prosedur standar operasional (SOP) atau penggunaan tanpa tenaga ahli yang bersertifikat.
+                {{ __('Kami tidak bertanggung jawab atas kerugian tidak langsung atau konsekuensial yang timbul dari kesalahan penanganan reagen/instrumen di luar prosedur standar operasional (SOP) atau penggunaan tanpa tenaga ahli yang bersertifikat.') }}
               </p>
 
-              <h2 class="fs-5 fw-bold mb-3" style="color: var(--nb-ink); font-family: var(--font-display);">7. Hukum yang Berlaku</h2>
+              <h2 class="fs-5 fw-bold mb-3" style="color: var(--nb-ink); font-family: var(--font-display);">{{ __('7. Hukum yang Berlaku') }}</h2>
               <p class="mb-4 lh-lg" style="color: var(--nb-ink); font-size: 0.95rem;">
-                Syarat &amp; Ketentuan ini tunduk pada dan ditafsirkan berdasarkan hukum Negara Kesatuan Republik Indonesia. Setiap perselisihan yang timbul akan diselesaikan secara musyawarah untuk mencapai mufakat.
+                {{ __('Syarat & Ketentuan ini tunduk pada dan ditafsirkan berdasarkan hukum Negara Kesatuan Republik Indonesia. Setiap perselisihan yang timbul akan diselesaikan secara musyawarah untuk mencapai mufakat.') }}
               </p>
 
-              <h2 class="fs-5 fw-bold mb-3" style="color: var(--nb-ink); font-family: var(--font-display);">8. Hubungi Kami</h2>
+              <h2 class="fs-5 fw-bold mb-3" style="color: var(--nb-ink); font-family: var(--font-display);">{{ __('8. Hubungi Kami') }}</h2>
               <p class="mb-0 lh-lg" style="color: var(--nb-ink); font-size: 0.95rem;">
                 Jika Anda memerlukan informasi lebih lanjut mengenai ketentuan pengadaan, silakan hubungi tim legal &amp; operasional kami:<br>
                 <strong>PT. PROLABIOS MITRA ANALITIKA</strong><br>

@@ -164,6 +164,7 @@ class AdminProductController extends Controller
             $product = $this->buildProductPayload($request, $title, $image, $datasheetUrl, $msdsUrl, $galleryImages);
 
             $createdProduct = $this->products->addProduct($product);
+            if ($createdProduct) { $this->syncEnTranslations($createdProduct, $request->input('translations.en', [])); }
 
             AuditLogger::log('product.create', 'Product', $createdProduct?->id, [
                 'title' => $title,
@@ -232,6 +233,7 @@ class AdminProductController extends Controller
         $updatedProduct = $this->buildProductPayload($request, $newTitle, $image, $datasheetUrl, $msdsUrl, $galleryImages);
 
         $this->products->updateProductById($id, $updatedProduct);
+        if ($model = Product::find($id)) { $this->syncEnTranslations($model, $request->input('translations.en', [])); }
 
         AuditLogger::log('product.update', 'Product', $id, [
             'title' => $newTitle,
@@ -514,5 +516,31 @@ class AdminProductController extends Controller
             'stock' => (int) $request->input('stock', 0),
             'is_featured' => (bool) $request->input('is_featured', false),
         ];
+    }
+
+    private function syncEnTranslations(\Illuminate\Database\Eloquent\Model $model, array $fields): void
+    {
+        $clean = [];
+        foreach ($fields as $k => $v) {
+            if (is_array($v)) {
+                $arr = array_values(array_filter(array_map('trim', $v), fn($item) => $item !== ''));
+                if (!empty($arr)) {
+                    $clean[$k] = $arr;
+                }
+            } else {
+                $val = trim((string) ($v ?? ''));
+                if ($val !== '' && $val !== '<p><br></p>') {
+                    $clean[$k] = $val;
+                }
+            }
+        }
+        $existing = is_array($model->translations) ? $model->translations : [];
+        if (empty($clean)) {
+            unset($existing['en']);
+        } else {
+            $existing['en'] = $clean;
+        }
+        $model->translations = empty($existing) ? null : $existing;
+        $model->saveQuietly();
     }
 }

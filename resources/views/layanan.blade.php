@@ -21,25 +21,25 @@
           @php $activeService = request()->get('s') ?? 'maintenance'; @endphp
 
           <div class="card p-4 mb-4">
-            <h3 class="profil-sidebar-title"><i data-lucide="list-tree" class="me-2"></i>Pilih Layanan</h3>
+            <h3 class="profil-sidebar-title"><i data-lucide="list-tree" class="me-2"></i>{{ __('Pilih Layanan') }}</h3>
             <nav class="layanan-sidebar-nav d-flex flex-column gap-2">
               <a href="{{ url('/layanan') }}?s=maintenance#service-nav" class="layanan-sidebar-link d-flex align-items-center {{ $activeService == 'maintenance' ? 'is-active' : '' }}">
-                <span><i data-lucide="wrench" class="text-danger me-2"></i>Perawatan &amp; Perbaikan</span>
+                <span><i data-lucide="wrench" class="text-danger me-2"></i>{{ __('Perawatan & Perbaikan') }}</span>
               </a>
               <a href="{{ url('/layanan') }}?s=labdesign#service-nav" class="layanan-sidebar-link d-flex align-items-center {{ $activeService == 'labdesign' ? 'is-active' : '' }}">
-                <span><i data-lucide="building" class="text-primary me-2"></i>Desain &amp; Pembangunan Lab</span>
+                <span><i data-lucide="building" class="text-primary me-2"></i>{{ __('Desain & Pembangunan Lab') }}</span>
               </a>
               <a href="{{ url('/layanan') }}?s=consultation#service-nav" class="layanan-sidebar-link d-flex align-items-center {{ $activeService == 'consultation' ? 'is-active' : '' }}">
-                <span><i data-lucide="graduation-cap" class="text-success me-2"></i>Konsultasi &amp; Pelatihan</span>
+                <span><i data-lucide="graduation-cap" class="text-success me-2"></i>{{ __('Konsultasi & Pelatihan') }}</span>
               </a>
             </nav>
           </div>
 
           <div class="profil-trust-box d-none d-md-block">
-            <h3 class="profil-sidebar-title"><i data-lucide="headphones" class="me-2"></i>Hubungi Tim Teknis</h3>
-            <p style="font-size: 0.88rem; color: #374151; margin-bottom: 20px; line-height: 1.6;">Ajukan permintaan servis rutin, instalasi baru, atau konsultasi instrumen bersama konsultan kami.</p>
+            <h3 class="profil-sidebar-title"><i data-lucide="headphones" class="me-2"></i>{{ __('Hubungi Tim Teknis') }}</h3>
+            <p style="font-size: 0.88rem; color: #374151; margin-bottom: 20px; line-height: 1.6;">{{ __('Ajukan permintaan servis rutin, instalasi baru, atau konsultasi instrumen bersama konsultan kami.') }}</p>
             <a href="{{ url('/kontak') }}" class="nb-btn nb-btn-primary d-flex justify-content-center mb-3">
-              Formulir Kontak <i data-lucide="arrow-right" class="ms-2"></i>
+              {{ __('Formulir Kontak') }} <i data-lucide="arrow-right" class="ms-2"></i>
             </a>
             <a href="tel:{{ preg_replace('/[^0-9+]/', '', $siteSettings['contact_phone_marketing'] ?? '02138741447') }}" class="profil-social-link justify-content-center"><i data-lucide="phone" class="me-2"></i> {{ $siteSettings['contact_phone_marketing'] ?? '021-3874-1447' }}</a>
           </div>
@@ -51,17 +51,17 @@
           <!-- Mobile Horizontal Service Pill Bar (d-lg-none) -->
           <div class="d-lg-none mb-4 pb-1" id="service-mobile-nav">
             <span class="text-muted small d-block mb-2 fw-semibold" style="font-size: 0.76rem; letter-spacing: 0.5px; text-transform: uppercase;">
-              <i data-lucide="list-tree" class="me-1" style="width: 14px; height: 14px;"></i> Pilih Layanan Teknis:
+              <i data-lucide="list-tree" class="me-1" style="width: 14px; height: 14px;"></i> {{ __('Pilih Layanan Teknis:') }}
             </span>
             <div class="d-flex align-items-center gap-2 overflow-x-auto pb-2 pe-3 mobile-pill-scroll">
               <a href="{{ url('/layanan') }}?s=maintenance#service-nav" class="nb-btn {{ $activeService == 'maintenance' ? 'nb-btn-primary text-white' : 'bg-white text-dark' }} text-nowrap py-2 px-3" style="font-size: 0.82rem; border-radius: 20px; flex-shrink: 0; border: 1px solid {{ $activeService == 'maintenance' ? 'var(--nb-primary)' : '#CBD5E1' }} !important; box-shadow: 0 1px 2px rgba(0,0,0,0.04);">
-                <i data-lucide="wrench" class="me-1" style="width: 14px; height: 14px;"></i> Perawatan &amp; Servis
+                <i data-lucide="wrench" class="me-1" style="width: 14px; height: 14px;"></i> {{ __('Perawatan & Servis') }}
               </a>
               <a href="{{ url('/layanan') }}?s=labdesign#service-nav" class="nb-btn {{ $activeService == 'labdesign' ? 'nb-btn-primary text-white' : 'bg-white text-dark' }} text-nowrap py-2 px-3" style="font-size: 0.82rem; border-radius: 20px; flex-shrink: 0; border: 1px solid {{ $activeService == 'labdesign' ? 'var(--nb-primary)' : '#CBD5E1' }} !important; box-shadow: 0 1px 2px rgba(0,0,0,0.04);">
-                <i data-lucide="building" class="me-1" style="width: 14px; height: 14px;"></i> Desain Lab
+                <i data-lucide="building" class="me-1" style="width: 14px; height: 14px;"></i> {{ __('Desain Lab') }}
               </a>
               <a href="{{ url('/layanan') }}?s=consultation#service-nav" class="nb-btn {{ $activeService == 'consultation' ? 'nb-btn-primary text-white' : 'bg-white text-dark' }} text-nowrap py-2 px-3" style="font-size: 0.82rem; border-radius: 20px; flex-shrink: 0; border: 1px solid {{ $activeService == 'consultation' ? 'var(--nb-primary)' : '#CBD5E1' }} !important; box-shadow: 0 1px 2px rgba(0,0,0,0.04);">
-                <i data-lucide="graduation-cap" class="me-1" style="width: 14px; height: 14px;"></i> Konsultasi &amp; Pelatihan
+                <i data-lucide="graduation-cap" class="me-1" style="width: 14px; height: 14px;"></i> {{ __('Konsultasi & Pelatihan') }}
               </a>
             </div>
           </div>
@@ -71,7 +71,7 @@
             <div class="profil-hero-img mb-4">
               @php $s1Img = $siteSettings['services_s1_image'] ?? 'https://images.unsplash.com/photo-1581093588401-fbb62a02f120?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80'; @endphp<img src="{{ str_starts_with($s1Img, 'http') ? $s1Img : asset(ltrim($s1Img, '/')) }}" alt="Layanan Perawatan" class="w-100" loading="lazy" decoding="async">
             </div>
-            <span class="profil-section-label"><i data-lucide="wrench" class="me-1"></i> Layanan 01</span>
+            <span class="profil-section-label"><i data-lucide="wrench" class="me-1"></i> {{ __('Layanan 01') }}</span>
             <h2 class="profil-section-title">{{ $siteSettings['services_s1_title'] ?? 'Perawatan & Perbaikan Instrumen' }}</h2>
             <p class="profil-body-text">{!! $siteSettings['services_s1_desc'] ?? 'Layanan purna jual teknis untuk menjaga presisi alat analitika dan memperpanjang masa pakai instrumen lab Anda. Didukung teknisi bersertifikat pabrikan dengan suku cadang orisinal.' !!}</p>
 
@@ -103,7 +103,7 @@
               <h3 class="layanan-cta-title">{{ $siteSettings['services_s1_cta_title'] ?? 'Jadwalkan Kunjungan Teknisi' }}</h3>
               <p class="profil-body-text mb-4">{{ $siteSettings['services_s1_cta_desc'] ?? 'Mengalami kendala pada instrumen analitika atau alat ukur Anda? Tim servis kami siap melakukan inspeksi langsung ke fasilitas Anda.' }}</p>
               <a href="{{ url('/kontak') }}?subjek=service" class="nb-btn nb-btn-primary">
-                Formulir Permintaan Servis <i data-lucide="arrow-right" class="ms-1"></i>
+                {{ __('Formulir Permintaan Servis') }} <i data-lucide="arrow-right" class="ms-1"></i>
               </a>
             </div>
           </div>
@@ -113,7 +113,7 @@
             <div class="profil-hero-img mb-4">
               @php $s2Img = $siteSettings['services_s2_image'] ?? 'https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80'; @endphp<img src="{{ str_starts_with($s2Img, 'http') ? $s2Img : asset(ltrim($s2Img, '/')) }}" alt="Lab Design & Build" class="w-100" loading="lazy" decoding="async">
             </div>
-            <span class="profil-section-label"><i data-lucide="layout" class="me-1"></i> Layanan 02</span>
+            <span class="profil-section-label"><i data-lucide="layout" class="me-1"></i> {{ __('Layanan 02') }}</span>
             <h2 class="profil-section-title">{{ $siteSettings['services_s2_title'] ?? 'Desain & Pembangunan Laboratorium' }}</h2>
             <p class="profil-body-text">{!! $siteSettings['services_s2_desc'] ?? 'Kami merancang dan merealisasikan laboratorium modern yang memenuhi standar K3, alur kerja efisien, serta regulasi nasional dan internasional (ISO 17025 / GLP). Tim ahli kami mendampingi dari tahap blueprint hingga commissioning.' !!}</p>
 
@@ -145,7 +145,7 @@
               <h3 class="layanan-cta-title">{{ $siteSettings['services_s2_cta_title'] ?? 'Mulai Rencana Pengembangan Lab Anda' }}</h3>
               <p class="profil-body-text mb-4">{{ $siteSettings['services_s2_cta_desc'] ?? 'Konsultasikan kebutuhan ekspansi atau renovasi laboratorium Anda bersama konsultan arsitektur lab kami.' }}</p>
               <a href="{{ url('/kontak') }}?subjek=labdesign" class="nb-btn nb-btn-primary">
-                Konsultasi Desain Lab <i data-lucide="arrow-right" class="ms-1"></i>
+                {{ __('Konsultasi Desain Lab') }} <i data-lucide="arrow-right" class="ms-1"></i>
               </a>
             </div>
           </div>
@@ -155,7 +155,7 @@
             <div class="profil-hero-img mb-4">
               @php $s3Img = $siteSettings['services_s3_image'] ?? 'https://images.unsplash.com/photo-1524178232363-1fb2b075b655?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80'; @endphp<img src="{{ str_starts_with($s3Img, 'http') ? $s3Img : asset(ltrim($s3Img, '/')) }}" alt="Konsultasi &amp; Pelatihan" class="w-100" loading="lazy" decoding="async">
             </div>
-            <span class="profil-section-label"><i data-lucide="graduation-cap" class="me-1"></i> Layanan 03</span>
+            <span class="profil-section-label"><i data-lucide="graduation-cap" class="me-1"></i> {{ __('Layanan 03') }}</span>
             <h2 class="profil-section-title">{{ $siteSettings['services_s3_title'] ?? 'Konsultasi Metode & Pelatihan Analis' }}</h2>
             <p class="profil-body-text">{!! $siteSettings['services_s3_desc'] ?? 'Tingkatkan kompetensi analis laboratorium Anda melalui pelatihan pengoperasian instrumen, interpretasi data spektrum/kromatografi, serta optimasi pemilihan metode uji analitika.' !!}</p>
 
@@ -187,17 +187,17 @@
               <h3 class="layanan-cta-title">{{ $siteSettings['services_s3_cta_title'] ?? 'Butuh Sesi Pelatihan In-House?' }}</h3>
               <p class="profil-body-text mb-4">{{ $siteSettings['services_s3_cta_desc'] ?? 'Ajukan workshop spesifik sesuai jenis instrumen dan modul yang ingin didalami oleh tim laboratorium Anda.' }}</p>
               <a href="{{ url('/kontak') }}?subjek=consultation" class="nb-btn nb-btn-primary">
-                Hubungi Tim Pelatihan <i data-lucide="arrow-right" class="ms-1"></i>
+                {{ __('Hubungi Tim Pelatihan') }} <i data-lucide="arrow-right" class="ms-1"></i>
               </a>
             </div>
           </div>
 
           <!-- Mobile-only CTA Box -->
           <div class="profil-trust-box d-md-none mt-5">
-            <h3 class="profil-sidebar-title"><i data-lucide="headphones" class="me-2"></i>Hubungi Kami</h3>
-            <p style="font-size: 0.88rem; color: #374151; margin-bottom: 20px; line-height: 1.6;">Ajukan permintaan perbaikan atau konsultasi instrumen melalui saluran kontak resmi kami.</p>
+            <h3 class="profil-sidebar-title"><i data-lucide="headphones" class="me-2"></i>{{ __('Hubungi Kami') }}</h3>
+            <p style="font-size: 0.88rem; color: #374151; margin-bottom: 20px; line-height: 1.6;">{{ __('Ajukan permintaan perbaikan atau konsultasi instrumen melalui saluran kontak resmi kami.') }}</p>
             <a href="{{ url('/kontak') }}" class="nb-btn nb-btn-primary w-100 justify-content-center mb-3">
-              Formulir Kontak <i data-lucide="arrow-right" class="ms-2"></i>
+              {{ __('Formulir Kontak') }} <i data-lucide="arrow-right" class="ms-2"></i>
             </a>
             <a href="tel:{{ preg_replace('/[^0-9+]/', '', $siteSettings['contact_phone_marketing'] ?? '02138741447') }}" class="profil-social-link justify-content-center"><i data-lucide="phone" class="me-2"></i> {{ $siteSettings['contact_phone_marketing'] ?? '021-3874-1447' }}</a>
           </div>
