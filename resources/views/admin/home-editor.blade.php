@@ -368,9 +368,10 @@
           const form = document.querySelector('form[action="{{ route('admin.home.update') }}"]');
           if (form) {
             if (form.reportValidity()) {
-              form.dispatchEvent(new Event('submit', { cancelable: true }));
+              window.onbeforeunload = null; window.addEventListener('beforeunload', e => e.stopImmediatePropagation(), true); form.dispatchEvent(new Event('submit', { cancelable: true }));
               saveBtn.disabled = true;
               saveBtn.innerHTML = '<span class="spinner-border spinner-border-sm me-1" role="status" aria-hidden="true"></span> Menyimpan...';
+              if (typeof window.__resetAdminFormDirty === 'function') { window.__resetAdminFormDirty(); }
               form.submit();
             }
           }

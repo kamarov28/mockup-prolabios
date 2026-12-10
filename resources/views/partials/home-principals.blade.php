@@ -1,7 +1,7 @@
 <!-- 2. Authorized Principals — boxed ticker -->
 <section class="nb-principals">
   <div class="nb-principals-header text-center">
-    <span class="nb-principals-text">Authorized Principal &amp; Brand Partners</span>
+    <span class="nb-principals-text">{{ __('Prinsipal Resmi & Mitra Merek') }}</span>
   </div>
 
       @php

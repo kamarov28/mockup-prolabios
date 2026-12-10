@@ -80,6 +80,10 @@
 </style>
 
 <div class="card border-0 shadow-sm rounded-3 mb-4">
+<form action="{{ route('admin.home.update') }}" method="POST">
+  @csrf
+  <input type="hidden" name="section" value="translations">
+
   <div class="card-body p-4">
     <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 pb-3 mb-4 border-bottom">
       <div>
@@ -95,7 +99,7 @@
       @foreach($items as $item)
         @php
           $enKey = $item['en_key'];
-          $idDisplay = is_string($item['id_val']) ? strip_tags($item['id_val']) : (string) $item['id_val'];
+          $idDisplay = trim(html_entity_decode(html_entity_decode(strip_tags((string)($item['id_val'] ?? '')), ENT_QUOTES | ENT_HTML5, 'UTF-8'), ENT_QUOTES | ENT_HTML5, 'UTF-8'));
           $enVal = old($enKey);
           if ($enVal === null) {
               if (str_starts_with($enKey, 'bento_card_')) {
@@ -136,6 +140,7 @@
       @endforeach
     </div>
   </div>
+</form>
 </div>
 
 <script @nonce>

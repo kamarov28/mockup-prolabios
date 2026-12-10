@@ -441,6 +441,7 @@
         }
       }
     });
+    window.__resetAdminFormDirty = function() { isFormDirty = false; };
     window.addEventListener('beforeunload', function(e) {
       if (isFormDirty) { e.preventDefault(); e.returnValue = ''; }
     });

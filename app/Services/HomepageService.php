@@ -23,9 +23,53 @@ class HomepageService
      */
     public function getHomepageData(): array
     {
-        return Cache::remember('homepage_data_v1', 3600, function () {
+        $data = Cache::remember('homepage_data_v1', 3600, function () {
             return $this->loadHomepageDataFromDatabase();
         });
+
+        return $this->applyLocaleOverlay($data);
+    }
+
+    private function applyLocaleOverlay(array $data): array
+    {
+        if (app()->getLocale() !== 'en') {
+            return $data;
+        }
+
+        foreach ($data as $key => $val) {
+            if (is_string($key) && str_ends_with($key, '_en')) {
+                $baseKey = substr($key, 0, -3);
+                if (is_string($val) && trim($val) !== '' && array_key_exists($baseKey, $data)) {
+                    $data[$baseKey] = $val;
+                }
+            }
+        }
+
+        if (! empty($data['bento_cards']) && is_array($data['bento_cards'])) {
+            foreach ($data['bento_cards'] as $idx => $card) {
+                if (! is_array($card)) continue;
+                foreach (['title', 'desc', 'foot_text', 'foot_link_text'] as $field) {
+                    $enField = $field . '_en';
+                    if (! empty($card[$enField]) && is_string($card[$enField]) && trim($card[$enField]) !== '') {
+                        $data['bento_cards'][$idx][$field] = $card[$enField];
+                    }
+                }
+            }
+        }
+
+        if (! empty($data['sector_panels']) && is_array($data['sector_panels'])) {
+            foreach ($data['sector_panels'] as $sKey => $panel) {
+                if (! is_array($panel)) continue;
+                foreach (['tag', 'title', 'desc'] as $field) {
+                    $enField = $field . '_en';
+                    if (! empty($panel[$enField]) && is_string($panel[$enField]) && trim($panel[$enField]) !== '') {
+                        $data['sector_panels'][$sKey][$field] = $panel[$enField];
+                    }
+                }
+            }
+        }
+
+        return $data;
     }
 
     /**
