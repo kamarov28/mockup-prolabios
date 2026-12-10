@@ -79,6 +79,11 @@
               {{ $parent->name }}
             </span>
             <span class="cat-key-badge" title="Key Sistem">{{ $parent->key }}</span>
+            @if($parent->principal)
+              <span class="admin-badge admin-badge-accent" style="font-size: 0.72rem;">{{ $parent->principal->name }}</span>
+            @else
+              <span class="admin-badge admin-badge-muted" style="font-size: 0.72rem;">Umum / Belum Ditautkan</span>
+            @endif
           </div>
 
           {{-- Metadata Chips --}}

@@ -31,60 +31,144 @@ class PageController extends Controller
 
     public function produk(Request $request, ProductService $products)
     {
-        $categoriesStructure = $products->getCategoriesStructure();
+        $searchQuery = trim((string) ($request->query('search') ?? $request->query('s') ?? $request->query('q') ?? ''));
+        $rawPrincipal = trim((string) ($request->query('principal') ?? $request->query('prinsipal') ?? ''));
+        $rawCategory = trim((string) ($request->query('category') ?? ''));
+        $rawSubCategory = trim((string) ($request->query('subcategory') ?? $request->query('sub') ?? ''));
 
-        $rawCategory = Str::slug((string) $request->query('category', 'all'));
-        $activeCategory = isset($categoriesStructure[$rawCategory]) ? $rawCategory : 'all';
+        $principals = Principal::online()
+            ->withCount(['categories', 'products'])
+            ->orderBy('name')
+            ->get();
 
-        $activeSubCategory = null;
-        $rawSubCategory = $request->query('subcategory');
-        if ($rawSubCategory) {
-            $normalizedSub = Str::slug((string) $rawSubCategory);
-            $allowedSubs = [];
-            if ($activeCategory !== 'all' && isset($categoriesStructure[$activeCategory]) && is_array($categoriesStructure[$activeCategory]['subs'] ?? null)) {
-                $allowedSubs = array_keys($categoriesStructure[$activeCategory]['subs']);
+        // Mode 0: Pencarian Langsung Global (Search Bar)
+        if ($searchQuery !== '') {
+            $filters = ['search' => $searchQuery];
+            if ($rawPrincipal !== '' && strtolower($rawPrincipal) !== 'all') {
+                $filters['principal'] = $rawPrincipal;
             }
-            if ($normalizedSub === 'all' || in_array($normalizedSub, $allowedSubs)) {
-                $activeSubCategory = $normalizedSub;
-            }
+
+            $filteredProducts = $products->getPaginatedProducts($filters, 12);
+            $matchedIds = collect($filteredProducts->items())->pluck('id')->filter()->all();
+            $products->recordSearchHits($matchedIds);
+
+            return view('produk', [
+                'viewLevel' => 'search',
+                'searchQuery' => $searchQuery,
+                'principals' => $principals,
+                'selectedPrincipal' => null,
+                'principalCategories' => collect(),
+                'selectedCategory' => null,
+                'subCategories' => collect(),
+                'selectedSubCategory' => null,
+                'products' => $filteredProducts,
+            ]);
         }
 
-        $searchQuery = $request->query('search') ?? $request->query('s') ?? $request->query('q');
-        $rawPrincipal = $request->query('principal') ?? $request->query('prinsipal');
-        $activePrincipal = ($rawPrincipal && strtolower(trim((string) $rawPrincipal)) !== 'all') ? trim((string) $rawPrincipal) : null;
+        // Cari Prinsipal aktif berdasarkan slug atau nama (backward-compatible)
+        $selectedPrincipal = null;
+        if ($rawPrincipal !== '' && strtolower($rawPrincipal) !== 'all') {
+            $selectedPrincipal = Principal::online()
+                ->with(['categories.children'])
+                ->where(function ($q) use ($rawPrincipal) {
+                    $q->where('slug', $rawPrincipal)
+                      ->orWhere('name', $rawPrincipal);
+                })
+                ->first();
+        }
 
-        $filters = [];
-        if ($activeCategory !== 'all') {
-            $filters['category'] = $categoriesStructure[$activeCategory]['name'] ?? $activeCategory;
-            if ($activeSubCategory && $activeSubCategory !== 'all') {
-                $filters['sub_category'] = $categoriesStructure[$activeCategory]['subs'][$activeSubCategory] ?? $activeSubCategory;
-            }
+        // Level 1: Daftar Prinsipal (Frame 41)
+        if (! $selectedPrincipal) {
+            return view('produk', [
+                'viewLevel' => 'principals',
+                'searchQuery' => '',
+                'principals' => $principals,
+                'selectedPrincipal' => null,
+                'principalCategories' => collect(),
+                'selectedCategory' => null,
+                'subCategories' => collect(),
+                'selectedSubCategory' => null,
+                'products' => collect(),
+            ]);
         }
-        if ($searchQuery) {
-            $filters['search'] = $searchQuery;
+
+        $principalCategories = $selectedPrincipal->categories;
+
+        // Cari Kategori Utama milik Prinsipal ini
+        $selectedCategory = null;
+        if ($rawCategory !== '' && strtolower($rawCategory) !== 'all') {
+            $selectedCategory = $principalCategories->first(function ($cat) use ($rawCategory) {
+                return $cat->key === $rawCategory || Str::slug($cat->name) === Str::slug($rawCategory);
+            });
         }
-        if ($activePrincipal) {
-            $filters['principal'] = $activePrincipal;
+
+        // Level 2: Profil Prinsipal + Kategori Utama Prinsipal (Frame 42)
+        if (! $selectedCategory) {
+            $fallbackProducts = collect();
+
+            return view('produk', [
+                'viewLevel' => 'principal_detail',
+                'searchQuery' => '',
+                'principals' => $principals,
+                'selectedPrincipal' => $selectedPrincipal,
+                'principalCategories' => $principalCategories,
+                'selectedCategory' => null,
+                'subCategories' => collect(),
+                'selectedSubCategory' => null,
+                'products' => $fallbackProducts,
+            ]);
+        }
+
+        $subCategories = $selectedCategory->children;
+
+        // Cari Sub-Kategori milik Kategori ini
+        $selectedSubCategory = null;
+        if ($rawSubCategory !== '' && strtolower($rawSubCategory) !== 'all') {
+            $selectedSubCategory = $subCategories->first(function ($sub) use ($rawSubCategory) {
+                return $sub->key === $rawSubCategory || Str::slug($sub->name) === Str::slug($rawSubCategory);
+            });
+        }
+
+        // Level 3: Daftar Sub-Kategori (Frame 43) — hanya jika kategori memiliki sub-kategori & belum dipilih
+        if ($subCategories->isNotEmpty() && ! $selectedSubCategory) {
+            return view('produk', [
+                'viewLevel' => 'subcategories',
+                'searchQuery' => '',
+                'principals' => $principals,
+                'selectedPrincipal' => $selectedPrincipal,
+                'principalCategories' => $principalCategories,
+                'selectedCategory' => $selectedCategory,
+                'subCategories' => $subCategories,
+                'selectedSubCategory' => null,
+                'products' => collect(),
+            ]);
+        }
+
+        // Level 4: Daftar Produk (Frame 44)
+        $filters = [
+            'principal' => $selectedPrincipal->name,
+            'category' => $selectedCategory->key,
+        ];
+        if ($selectedSubCategory) {
+            $filters['sub_category'] = $selectedSubCategory->key;
         }
 
         $filteredProducts = $products->getPaginatedProducts($filters, 12);
 
-        if ($searchQuery && trim((string) $searchQuery) !== '') {
-            $matchedIds = collect($filteredProducts->items())->pluck('id')->filter()->all();
-            $products->recordSearchHits($matchedIds);
-        }
-
-        $principals = Principal::online()->orderBy('name')->get();
-
         return view('produk', [
-            'products' => $filteredProducts,
-            'categoriesStructure' => $categoriesStructure,
-            'activeCategory' => $activeCategory,
-            'activeSubCategory' => $activeSubCategory,
+            'viewLevel' => 'products',
+            'searchQuery' => '',
             'principals' => $principals,
-            'activePrincipal' => $activePrincipal,
+            'selectedPrincipal' => $selectedPrincipal,
+            'principalCategories' => $principalCategories,
+            'selectedCategory' => $selectedCategory,
+            'subCategories' => $subCategories,
+            'selectedSubCategory' => $selectedSubCategory,
+            'products' => $filteredProducts,
         ]);
     }
+
+
 
     /**
      * Canonical product detail: /produk/{slug}

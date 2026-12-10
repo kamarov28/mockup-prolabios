@@ -184,7 +184,7 @@
                                   || $selectedCat === strtolower(trim((string) $cat->name))
                                   || $selectedCat === (string) $cat->id;
                   @endphp
-                  <option value="{{ $cat->key }}"
+                  <option value="{{ $cat->key }}" data-principal="{{ $cat->principal_id ?? '' }}"
                           data-id="{{ $cat->id }}"
                           {{ $isCatSelected ? 'selected' : '' }}>
                     {{ $cat->name }}
@@ -192,8 +192,8 @@
                 @endforeach
               </select>
               <p class="form-text mb-0 mt-2">
-                <a href="{{ route('admin.categories.index') }}" target="_blank" style="color: var(--color-text-muted); font-size: 0.78rem;">
-                  <i data-lucide="folder-tree" class="me-1"></i>Kelola kategori
+                <a href="{{ route('admin.principals') }}" target="_blank" style="color: var(--color-text-muted); font-size: 0.78rem;">
+                  <i data-lucide="folder-tree" class="me-1"></i>Kelola kategori di menu Prinsipal
                 </a>
               </p>
             </div>
@@ -400,10 +400,40 @@
       }
     }
 
+    var principalSelect = document.getElementById('principal_id');
     var categorySelect    = document.getElementById('admin-category-select');
     var subcategorySelect = document.getElementById('admin-subcategory-select');
     var block             = document.getElementById('sub-category-block');
     var apiUrl            = categorySelect ? categorySelect.getAttribute('data-api-url') : '';
+
+    function filterCategoriesByPrincipal(resetSelection) {
+      if (!principalSelect || !categorySelect) return;
+      var pid = principalSelect.value;
+      var hasVisibleMatch = false;
+
+      Array.from(categorySelect.options).forEach(function(opt) {
+        if (!opt.value) return;
+        var optPid = opt.getAttribute('data-principal') || '';
+        var show = pid ? (optPid === pid) : (optPid === '');
+        opt.hidden = !show;
+        opt.disabled = !show;
+        if (show) hasVisibleMatch = true;
+      });
+
+      var currentOpt = categorySelect.options[categorySelect.selectedIndex];
+      if (resetSelection || (currentOpt && currentOpt.hidden)) {
+        categorySelect.value = '';
+        if (subcategorySelect) subcategorySelect.removeAttribute('data-saved');
+        updateSubCategories(null);
+      }
+    }
+
+    if (principalSelect && categorySelect) {
+      principalSelect.addEventListener('change', function() {
+        filterCategoriesByPrincipal(true);
+      });
+      filterCategoriesByPrincipal(false);
+    }
 
     function updateSubCategories(selectedOption) {
       if (!subcategorySelect || !block) return;

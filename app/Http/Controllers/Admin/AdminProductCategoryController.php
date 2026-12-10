@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\StoreProductCategoryRequest;
 use App\Http\Requests\UpdateProductCategoryRequest;
+use App\Models\Principal;
 use App\Models\Product;
 use App\Models\ProductCategory;
 use App\Services\AuditLogger;
@@ -15,38 +16,60 @@ use Illuminate\Support\Str;
 
 class AdminProductCategoryController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
-        // Lean columns + eager children — avoid N+1 and excess payload
+        $principalFilter = $request->query('principal_id');
+
         $parents = ProductCategory::query()
             ->whereNull('parent_id')
-            ->select(['id', 'key', 'name', 'parent_id', 'sort_order'])
-            ->withCount('children')
+            ->when($principalFilter !== null && $principalFilter !== '', function ($q) use ($principalFilter) {
+                if ($principalFilter === 'unassigned') {
+                    $q->whereNull('principal_id');
+                } else {
+                    $q->where('principal_id', (int) $principalFilter);
+                }
+            })
+            ->select(['id', 'principal_id', 'key', 'name', 'parent_id', 'sort_order'])
             ->with([
+                'principal:id,name',
                 'children' => fn ($q) => $q
-                    ->select(['id', 'key', 'name', 'parent_id', 'sort_order'])
+                    ->select(['id', 'principal_id', 'key', 'name', 'parent_id', 'sort_order'])
                     ->orderBy('sort_order')
                     ->orderBy('name'),
             ])
+            ->withCount('children')
             ->orderBy('sort_order')
             ->orderBy('name')
             ->get();
 
-        return view('admin.categories.index', compact('parents'));
+        $principals = Principal::orderBy('name')->get(['id', 'name']);
+
+        return view('admin.categories.index', compact('parents', 'principals', 'principalFilter'));
     }
 
     public function create(Request $request)
     {
-        $parents = ProductCategory::whereNull('parent_id')
+        $principals = Principal::orderBy('name')->get(['id', 'name']);
+        $parents = ProductCategory::with('principal:id,name')
+            ->whereNull('parent_id')
             ->orderBy('sort_order')
             ->orderBy('name')
-            ->get(['id', 'key', 'name']);
+            ->get(['id', 'principal_id', 'key', 'name']);
+
         $selectedParentId = $request->query('parent_id');
+        $selectedPrincipalId = $request->query('principal_id');
+
+        if ($selectedParentId && ! $selectedPrincipalId) {
+            $parentObj = ProductCategory::find($selectedParentId);
+            $selectedPrincipalId = $parentObj?->principal_id;
+        }
 
         return view('admin.categories.form', [
             'category' => null,
+            'principals' => $principals,
             'parents' => $parents,
             'selectedParentId' => $selectedParentId,
+            'selectedPrincipalId' => $selectedPrincipalId,
         ]);
     }
 
@@ -60,14 +83,26 @@ class AdminProductCategoryController extends Controller
             $key = $key.'-'.Str::random(4);
         }
 
+        $parentId = $request->input('parent_id') ?: null;
+        $principalId = $request->input('principal_id') ?: null;
+
+        if ($parentId) {
+            $parent = ProductCategory::find($parentId);
+            if ($parent && $parent->principal_id) {
+                $principalId = $parent->principal_id;
+            }
+        }
+
         $cat = ProductCategory::create([
+            'principal_id' => $principalId,
             'key' => $key,
             'name' => trim($request->input('name')),
-            'parent_id' => $request->input('parent_id') ?: null,
+            'parent_id' => $parentId,
             'sort_order' => (int) $request->input('sort_order', 0),
         ]);
 
         AuditLogger::log('product_category.create', 'ProductCategory', $cat->id, [
+            'principal_id' => $cat->principal_id,
             'key' => $cat->key,
             'name' => $cat->name,
             'parent_id' => $cat->parent_id,
@@ -84,15 +119,19 @@ class AdminProductCategoryController extends Controller
     public function edit(int $id)
     {
         $category = ProductCategory::findOrFail($id);
-        $parents = ProductCategory::whereNull('parent_id')
+        $principals = Principal::orderBy('name')->get(['id', 'name']);
+        $parents = ProductCategory::with('principal:id,name')
+            ->whereNull('parent_id')
             ->where('id', '!=', $id)
             ->orderBy('sort_order')->orderBy('name')
-            ->get(['id', 'key', 'name']);
+            ->get(['id', 'principal_id', 'key', 'name']);
 
         return view('admin.categories.form', [
             'category' => $category,
+            'principals' => $principals,
             'parents' => $parents,
             'selectedParentId' => $category->parent_id,
+            'selectedPrincipalId' => $category->principal_id,
         ]);
     }
 
@@ -101,9 +140,17 @@ class AdminProductCategoryController extends Controller
         $category = ProductCategory::findOrFail($id);
 
         $newParentId = $request->input('parent_id') ?: null;
+        $principalId = $request->input('principal_id') ?: null;
 
         if ($newParentId && $category->children()->exists()) {
             return back()->withInput()->withErrors(['parent_id' => 'Kategori yang memiliki subkategori tidak dapat dijadikan subkategori. Pindahkan subkategorinya terlebih dahulu.']);
+        }
+
+        if ($newParentId) {
+            $parent = ProductCategory::find($newParentId);
+            if ($parent && $parent->principal_id) {
+                $principalId = $parent->principal_id;
+            }
         }
 
         $key = $request->input('key')
@@ -113,13 +160,19 @@ class AdminProductCategoryController extends Controller
         $old = $category->toArray();
         $oldKey = $old['key'];
 
-        DB::transaction(function () use ($category, $key, $oldKey, $request, $newParentId) {
+        DB::transaction(function () use ($category, $key, $oldKey, $request, $newParentId, $principalId) {
             $category->update([
+                'principal_id' => $principalId,
                 'key' => $key,
                 'name' => trim($request->input('name')),
                 'parent_id' => $newParentId,
                 'sort_order' => (int) $request->input('sort_order', 0),
             ]);
+
+            // Sinkronkan principal_id ke seluruh sub-kategori jika ini adalah kategori induk
+            if (is_null($newParentId)) {
+                $category->children()->update(['principal_id' => $principalId]);
+            }
 
             if ($oldKey !== $key) {
                 Product::where('category', $oldKey)->update(['category' => $key]);
@@ -132,6 +185,7 @@ class AdminProductCategoryController extends Controller
             'new_name' => $category->name,
             'old_key' => $old['key'],
             'new_key' => $category->key,
+            'principal_id' => $principalId,
         ]);
 
         Cache::forget('categories_structure');
@@ -172,13 +226,29 @@ class AdminProductCategoryController extends Controller
     }
 
     /**
-     * API endpoint: return subcategories as JSON for the product form dropdown.
-     * GET /admin/api/subcategories?parent_id=X
+     * API endpoint:
+     * - GET /admin/api/subcategories?parent_id=X  -> sub-kategori milik kategori X
+     * - GET /admin/api/subcategories?principal_id=Y -> kategori utama milik prinsipal Y
      */
     public function apiSubcategories(Request $request)
     {
-        $parentId = $request->query('parent_id');
+        if ($request->has('principal_id')) {
+            $principalId = $request->query('principal_id');
+            $query = ProductCategory::whereNull('parent_id')
+                ->orderBy('sort_order')
+                ->orderBy('name');
 
+            if ($principalId !== null && $principalId !== '') {
+                $query->where(function ($q) use ($principalId) {
+                    $q->where('principal_id', (int) $principalId)
+                      ->orWhereNull('principal_id');
+                });
+            }
+
+            return response()->json($query->get(['id', 'principal_id', 'key', 'name']));
+        }
+
+        $parentId = $request->query('parent_id');
         if (! $parentId) {
             return response()->json([]);
         }
@@ -186,7 +256,7 @@ class AdminProductCategoryController extends Controller
         $subs = ProductCategory::where('parent_id', $parentId)
             ->orderBy('sort_order')
             ->orderBy('name')
-            ->get(['id', 'key', 'name']);
+            ->get(['id', 'principal_id', 'key', 'name']);
 
         return response()->json($subs);
     }

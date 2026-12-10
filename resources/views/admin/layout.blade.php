@@ -87,11 +87,7 @@
         @endcan
 
         @can('manage-catalog')
-        <div class="sidebar-item {{ request()->is('admin/categories*') ? 'active' : '' }}">
-          <a href="{{ route('admin.categories.index') }}" class="sidebar-link">
-            <i data-lucide="folder-tree"></i> Kategori Produk
-          </a>
-        </div>
+        
 
         <div class="sidebar-item {{ request()->is('admin/principals*') ? 'active' : '' }}">
           <a href="{{ route('admin.principals') }}" class="sidebar-link">

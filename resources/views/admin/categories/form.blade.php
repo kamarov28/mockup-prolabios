@@ -13,30 +13,62 @@
 
 @section('admin_content')
 
-{{-- Page Header --}}
-<x-admin.page-header 
+<x-admin.page-header
   label="Konten"
   :title="$titleText"
   :backUrl="route('admin.categories.index')"
   :editing="$isEdit ? $category->name : null"
-  description="Buat kategori utama atau sub-kategori baru untuk katalog produk." />
+  description="Buat kategori utama atau sub-kategori khusus untuk masing-masing prinsipal." />
 
-<x-admin.form-card 
-  title="Data Kategori" 
-  :action="$actionUrl" 
-  :is-edit="$isEdit" 
-  max-width="640px">
+<x-admin.form-card
+  title="Data Kategori"
+  :action="$actionUrl"
+  :is-edit="$isEdit"
+  max-width="680px">
 
     <div class="d-flex flex-column gap-4">
 
+      {{-- Prinsipal Pemilik Kategori --}}
+      <div class="admin-form-group mb-0">
+        <label for="principal_id" class="admin-form-label">Prinsipal / Brand Pemilik <span style="color: var(--color-accent);">*</span></label>
+        <select class="form-select" id="principal_id" name="principal_id" required>
+          <option value="">-- Pilih Prinsipal --</option>
+          @foreach($principals as $pr)
+            <option value="{{ $pr->id }}"
+              {{ (string)(old('principal_id', $selectedPrincipalId ?? '')) === (string)$pr->id ? 'selected' : '' }}>
+              {{ $pr->name }}
+            </option>
+          @endforeach
+        </select>
+        <p class="form-text mb-0 mt-2">Setiap prinsipal memiliki daftar kategori dan sub-kategori tersendiri di halaman katalog produk.</p>
+      </div>
+
+      {{-- Parent / Induk --}}
+      <div class="admin-form-group mb-0">
+        <label for="parent_id" class="admin-form-label">Tingkat Hierarki</label>
+        <select class="form-select" id="parent_id" name="parent_id">
+          <option value="">Kategori Utama (Level 2 — Tampil di Halaman Detail Prinsipal)</option>
+          @foreach($parents as $parent)
+            <option value="{{ $parent->id }}"
+              data-principal="{{ $parent->principal_id }}"
+              {{ (string)(old('parent_id', $selectedParentId ?? '')) === (string)$parent->id ? 'selected' : '' }}>
+              Sub-kategori (Level 3) dari: {{ $parent->name }} @if($parent->principal) [{{ $parent->principal->name }}] @endif
+            </option>
+          @endforeach
+        </select>
+        <p class="form-text mb-0 mt-2">
+          Pilih <strong>Kategori Utama</strong> untuk kelompok pertama di bawah prinsipal (contoh: Clinical, Pharmaceutical),
+          atau pilih kategori induk jika ingin membuat <strong>Sub-kategori</strong> (contoh: Gel Clot).
+        </p>
+      </div>
+
       {{-- Nama --}}
       <div class="admin-form-group mb-0">
-        <label for="name" class="admin-form-label">Nama Kategori <span style="color: var(--color-accent);">*</span></label>
+        <label for="name" class="admin-form-label">Nama Kategori / Sub-kategori <span style="color: var(--color-accent);">*</span></label>
         <input type="text" class="form-control" id="name" name="name"
                value="{{ old('name', $category->name ?? '') }}"
-               placeholder="Contoh: Microbiology atau Food Safety"
+               placeholder="Contoh: Clinical, Pharmaceutical, atau Gel Clot"
                required autofocus>
-        <p class="form-text mb-0 mt-2">Ditampilkan di sidebar produk dan dropdown form produk.</p>
       </div>
 
       {{-- Key / Slug --}}
@@ -48,8 +80,7 @@
                pattern="[a-z0-9\-]+"
                title="Hanya huruf kecil, angka, dan tanda hubung">
         <p class="form-text mb-0 mt-2">
-          Identifier unik. Hanya huruf kecil, angka, dan <code>-</code>.
-          Contoh: <code>food-safety</code>. Kosongkan untuk generate otomatis.
+          Identifier unik URL. Hanya huruf kecil, angka, dan <code>-</code>. Kosongkan untuk generate otomatis.
         </p>
         @if($isEdit)
           <p class="form-text mb-0 mt-2" style="color: #f59e0b;">
@@ -57,24 +88,6 @@
             Mengubah key akan ikut meng-update produk yang memakai key lama.
           </p>
         @endif
-      </div>
-
-      {{-- Parent / Induk --}}
-      <div class="admin-form-group mb-0">
-        <label for="parent_id" class="admin-form-label">Tipe</label>
-        <select class="form-select" id="parent_id" name="parent_id">
-          <option value="">Kategori Utama (tanpa induk)</option>
-          @foreach($parents as $parent)
-            <option value="{{ $parent->id }}"
-              {{ (string)(old('parent_id', $selectedParentId ?? '')) === (string)$parent->id ? 'selected' : '' }}>
-              Sub-kategori dari: {{ $parent->name }}
-            </option>
-          @endforeach
-        </select>
-        <p class="form-text mb-0 mt-2">
-          Pilih "Kategori Utama" untuk tingkat pertama (Microbiology, Device, dst.),
-          atau pilih induk jika ini sub-kategori.
-        </p>
       </div>
 
       {{-- Sort Order --}}
@@ -105,6 +118,33 @@
 <script @nonce>
   const nameInput = document.getElementById('name');
   const keyInput  = document.getElementById('key');
+  const principalSelect = document.getElementById('principal_id');
+  const parentSelect = document.getElementById('parent_id');
+
+  function filterParentOptionsByPrincipal() {
+    if (!principalSelect || !parentSelect) return;
+    const pid = principalSelect.value;
+    Array.from(parentSelect.options).forEach(function (opt) {
+      if (!opt.value) return;
+      const optPrincipal = opt.getAttribute('data-principal') || '';
+      const visible = !pid || optPrincipal === pid || optPrincipal === '';
+      opt.hidden = !visible;
+      if (!visible && opt.selected) {
+        parentSelect.value = '';
+      }
+    });
+  }
+
+  principalSelect?.addEventListener('change', filterParentOptionsByPrincipal);
+  parentSelect?.addEventListener('change', function () {
+    const sel = this.options[this.selectedIndex];
+    const p = sel ? sel.getAttribute('data-principal') : '';
+    if (p && principalSelect) {
+      principalSelect.value = p;
+      filterParentOptionsByPrincipal();
+    }
+  });
+  filterParentOptionsByPrincipal();
 
   nameInput.addEventListener('input', function () {
     if (keyInput.dataset.edited) return;
@@ -121,7 +161,6 @@
     this.dataset.edited = this.value ? '1' : '';
   });
 
-  // On edit: mark key as already set so auto-slug doesn't overwrite
   @if($isEdit)
     keyInput.dataset.edited = '1';
   @endif

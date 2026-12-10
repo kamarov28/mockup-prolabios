@@ -16,6 +16,7 @@ class StoreProductCategoryRequest extends FormRequest
     public function rules(): array
     {
         return [
+            'principal_id' => 'nullable|exists:principals,id',
             'name' => 'required|string|max:150',
             'key' => ['nullable', 'string', 'max:100', 'regex:/^[a-z0-9\-]+$/', 'unique:product_categories,key'],
             'parent_id' => [

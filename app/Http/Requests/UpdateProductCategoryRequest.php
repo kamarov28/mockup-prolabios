@@ -18,6 +18,7 @@ class UpdateProductCategoryRequest extends FormRequest
         $id = (int) $this->route('id');
 
         return [
+            'principal_id' => 'nullable|exists:principals,id',
             'name' => 'required|string|max:150',
             'key' => ['nullable', 'string', 'max:100', 'regex:/^[a-z0-9\-]+$/', "unique:product_categories,key,{$id}"],
             'parent_id' => [
