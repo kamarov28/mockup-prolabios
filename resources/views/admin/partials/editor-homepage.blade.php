@@ -75,7 +75,18 @@
           </div>
         </div>
 
-        <!-- Collapsible Hero Carousel Images (Progressive Disclosure) -->
+                <!-- Dynamic Hero Carousel Slides (Images & Muted Videos) -->
+        @php
+          $heroSlidesList = array_values($homeData['hero_images'] ?? []);
+          if (count($heroSlidesList) === 0) {
+              $heroSlidesList = ['', '', '', ''];
+          }
+          $isVideoMedia = function (?string $url): bool {
+              if (! $url) return false;
+              $path = strtolower((string) parse_url($url, PHP_URL_PATH));
+              return (bool) preg_match('/\.(mp4|mov|webm|ogg|ogv|m4v)$/i', $path);
+          };
+        @endphp
         <div class="p-3 mb-3 rounded" style="background: var(--color-surface-2); border: 1px solid var(--color-border);">
           <div class="d-flex align-items-center justify-content-between flex-wrap gap-2">
             <div class="d-flex align-items-center gap-2">
@@ -84,46 +95,240 @@
               </div>
               <div>
                 <strong class="d-block" style="font-size: 0.9rem; color: var(--color-text-main);">Background Carousel Hero</strong>
-                <span class="text-muted small">Kelola 4 gambar background slideshow beranda</span>
+                <span class="text-muted small" id="hero-slides-summary">Kelola <span id="hero-slides-count-label">{{ count($heroSlidesList) }}</span> slide background (gambar &amp; video MP4/MOV/WebM tanpa suara)</span>
               </div>
             </div>
-            <button class="admin-btn admin-btn-outline admin-btn-sm" type="button" data-bs-toggle="collapse" data-bs-target="#heroImagesCollapse" aria-expanded="false" aria-controls="heroImagesCollapse">
-              <i data-lucide="sliders-horizontal" class="me-1"></i> Buka / Atur Gambar
-            </button>
+            <div class="d-flex align-items-center gap-2 flex-wrap">
+              <button type="button" id="btn-add-hero-slide" class="admin-btn admin-btn-primary admin-btn-sm">
+                <i data-lucide="plus" class="me-1"></i> Tambah Slide
+              </button>
+              <button class="admin-btn admin-btn-outline admin-btn-sm" type="button" data-bs-toggle="collapse" data-bs-target="#heroImagesCollapse" aria-expanded="true" aria-controls="heroImagesCollapse">
+                <i data-lucide="sliders-horizontal" class="me-1"></i> Atur Slide
+              </button>
+            </div>
           </div>
 
-          <div class="collapse mt-3 pt-3" id="heroImagesCollapse" style="border-top: 1px solid var(--color-border);">
-            <div class="row g-3">
-              @for($i = 0; $i < 4; $i++)
-                @php $imgUrl = $homeData['hero_images'][$i] ?? ''; @endphp
-                <div class="col-md-6 col-lg-3">
+          <input type="hidden" name="hero_slides_count" id="hero_slides_count" value="{{ count($heroSlidesList) }}">
+
+          <div class="collapse show mt-3 pt-3" id="heroImagesCollapse" style="border-top: 1px solid var(--color-border);">
+            <div class="row g-3" id="hero-slides-container">
+              @foreach($heroSlidesList as $i => $slideUrl)
+                @php $hasVid = $isVideoMedia($slideUrl); @endphp
+                <div class="col-md-6 col-lg-3 hero-slide-item" data-slide-index="{{ $i }}">
                   <div class="p-3 h-100 d-flex flex-column justify-content-between" style="background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 8px;">
                     <div>
-                      <div class="d-flex align-items-center justify-content-between mb-2">
-                        <span class="admin-badge admin-badge-accent">Slide #{{ $i + 1 }}</span>
-                        @if($imgUrl)
-                          <span class="admin-badge admin-badge-success">Terisi</span>
+                      <div class="d-flex align-items-center justify-content-between mb-2 gap-1">
+                        <span class="admin-badge admin-badge-accent hero-slide-badge">Slide #{{ $i + 1 }}</span>
+                        <div class="d-flex align-items-center gap-1">
+                          @if($slideUrl)
+                            <span class="admin-badge admin-badge-success">{{ $hasVid ? 'Video' : 'Terisi' }}</span>
+                          @else
+                            <span class="admin-badge admin-badge-muted">Kosong</span>
+                          @endif
+                          <button type="button" class="admin-action-link delete btn-remove-hero-slide" title="Hapus Slide" style="width: 28px; height: 28px; display: inline-flex; align-items: center; justify-content: center; border-radius: 6px;">
+                            <i data-lucide="trash-2" style="width: 14px; height: 14px;"></i>
+                          </button>
+                        </div>
+                      </div>
+                      <input type="hidden" class="hero-slide-removed-input" name="hero_slide_removed_{{ $i }}" value="0">
+                      <div class="overflow-hidden mb-3 hero-slide-preview-box" style="aspect-ratio: 16/9; background: #111827; border: 1px solid var(--color-border); border-radius: 6px; position: relative;">
+                        @if($hasVid)
+                          <video id="hero_media_preview_{{ $i }}" src="{{ $slideUrl }}" class="w-100 h-100" style="object-fit: cover;" autoplay muted loop playsinline></video>
                         @else
-                          <span class="admin-badge admin-badge-muted">Kosong</span>
+                          <img id="hero_media_preview_{{ $i }}" src="{{ $slideUrl ?: asset('images/placeholder.svg') }}" alt="Slide {{ $i + 1 }}" class="w-100 h-100" style="object-fit: cover;">
                         @endif
                       </div>
-                      <div class="overflow-hidden mb-3" style="aspect-ratio: 16/9; background: #FFFFFF; border: 1px solid var(--color-border); border-radius: 6px;">
-                        <img id="hero_image_preview_{{ $i }}" src="{{ $imgUrl ?: asset('images/placeholder.svg') }}" alt="Slide {{ $i + 1 }}" class="w-100 h-100" style="object-fit: cover;">
-                      </div>
                       <div class="mb-2">
-                        <label for="hero_image_file_{{ $i }}" class="form-label small fw-bold mb-1" style="color: var(--color-text-main);">Upload File Gambar</label>
-                        <input type="file" id="hero_image_file_{{ $i }}" class="form-control form-control-sm" name="hero_image_file_{{ $i }}" accept="image/*">
+                        <label for="hero_image_file_{{ $i }}" class="form-label small fw-bold mb-1" style="color: var(--color-text-main);">Upload Gambar / Video</label>
+                        <input type="file" id="hero_image_file_{{ $i }}" class="form-control form-control-sm hero-slide-file" name="hero_image_file_{{ $i }}" accept="image/*,video/mp4,video/quicktime,video/webm,video/ogg,.mp4,.mov,.webm,.m4v">
                       </div>
                       <div>
-                        <label for="hero_image_url_{{ $i }}" class="form-label small fw-bold mb-1" style="color: var(--color-text-main);">Atau URL Gambar</label>
-                        <input type="text" id="hero_image_url_{{ $i }}" class="form-control form-control-sm" name="hero_image_url_{{ $i }}" value="{{ $imgUrl }}" placeholder="https://...">
+                        <label for="hero_image_url_{{ $i }}" class="form-label small fw-bold mb-1" style="color: var(--color-text-main);">Atau URL Gambar / Video</label>
+                        <input type="text" id="hero_image_url_{{ $i }}" class="form-control form-control-sm hero-slide-url" name="hero_image_url_{{ $i }}" value="{{ $slideUrl }}" placeholder="https://... (.jpg, .png, .mp4, .mov)">
                       </div>
                     </div>
                   </div>
                 </div>
-              @endfor
+              @endforeach
             </div>
           </div>
+        
+
+        
+            <script @nonce>
+      (function() {
+        const container = document.getElementById('hero-slides-container');
+        const addBtn = document.getElementById('btn-add-hero-slide');
+        const countInput = document.getElementById('hero_slides_count');
+        const countLabel = document.getElementById('hero-slides-count-label');
+        const placeholderImg = "{{ asset('images/placeholder.svg') }}";
+
+        function isVideoSrc(src) {
+          return /\.(mp4|mov|webm|ogg|ogv|m4v)(\?|#|$)/i.test(String(src || '').trim());
+        }
+
+        function renderPreviewElement(box, src, idAttr) {
+          if (!box) return;
+          box.innerHTML = '';
+          if (isVideoSrc(src)) {
+            const vid = document.createElement('video');
+            vid.id = idAttr;
+            vid.src = src;
+            vid.className = 'w-100 h-100';
+            vid.style.objectFit = 'cover';
+            vid.autoplay = true;
+            vid.muted = true;
+            vid.loop = true;
+            vid.playsInline = true;
+            box.appendChild(vid);
+          } else {
+            const img = document.createElement('img');
+            img.id = idAttr;
+            img.src = src && src.trim() ? src.trim() : placeholderImg;
+            img.alt = 'Preview Slide';
+            img.className = 'w-100 h-100';
+            img.style.objectFit = 'cover';
+            box.appendChild(img);
+          }
+        }
+
+        function syncSlideIndices() {
+          if (!container) return;
+          const items = Array.from(container.querySelectorAll('.hero-slide-item'));
+          items.forEach((item, idx) => {
+            item.setAttribute('data-slide-index', String(idx));
+            const badge = item.querySelector('.hero-slide-badge');
+            if (badge) badge.textContent = 'Slide #' + (idx + 1);
+            const remInput = item.querySelector('.hero-slide-removed-input');
+            if (remInput) remInput.name = 'hero_slide_removed_' + idx;
+            const fileInput = item.querySelector('.hero-slide-file');
+            if (fileInput) {
+              fileInput.id = 'hero_image_file_' + idx;
+              fileInput.name = 'hero_image_file_' + idx;
+            }
+            const urlInput = item.querySelector('.hero-slide-url');
+            if (urlInput) {
+              urlInput.id = 'hero_image_url_' + idx;
+              urlInput.name = 'hero_image_url_' + idx;
+            }
+          });
+          if (countLabel) countLabel.textContent = String(items.length);
+          if (countInput) countInput.value = String(items.length);
+          if (window.lucide && typeof window.lucide.createIcons === 'function') {
+            window.lucide.createIcons();
+          }
+        }
+
+        if (addBtn && container) {
+          addBtn.addEventListener('click', function() {
+            const idx = container.querySelectorAll('.hero-slide-item').length;
+            const col = document.createElement('div');
+            col.className = 'col-md-6 col-lg-3 hero-slide-item';
+            col.setAttribute('data-slide-index', String(idx));
+            col.innerHTML = `
+              <div class="p-3 h-100 d-flex flex-column justify-content-between" style="background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 8px;">
+                <div>
+                  <div class="d-flex align-items-center justify-content-between mb-2 gap-1">
+                    <span class="admin-badge admin-badge-accent hero-slide-badge">Slide #${idx + 1}</span>
+                    <div class="d-flex align-items-center gap-1">
+                      <span class="admin-badge admin-badge-muted">Baru</span>
+                      <button type="button" class="admin-action-link delete btn-remove-hero-slide" title="Hapus Slide" style="width: 28px; height: 28px; display: inline-flex; align-items: center; justify-content: center; border-radius: 6px;">
+                        <i data-lucide="trash-2" style="width: 14px; height: 14px;"></i>
+                      </button>
+                    </div>
+                  </div>
+                  <input type="hidden" class="hero-slide-removed-input" name="hero_slide_removed_${idx}" value="0">
+                  <div class="overflow-hidden mb-3 hero-slide-preview-box" style="aspect-ratio: 16/9; background: #111827; border: 1px solid var(--color-border); border-radius: 6px; position: relative;">
+                    <img id="hero_media_preview_${idx}" src="${placeholderImg}" alt="Slide Baru" class="w-100 h-100" style="object-fit: cover;">
+                  </div>
+                  <div class="mb-2">
+                    <label for="hero_image_file_${idx}" class="form-label small fw-bold mb-1" style="color: var(--color-text-main);">Upload Gambar / Video</label>
+                    <input type="file" id="hero_image_file_${idx}" class="form-control form-control-sm hero-slide-file" name="hero_image_file_${idx}" accept="image/*,video/mp4,video/quicktime,video/webm,video/ogg,.mp4,.mov,.webm,.m4v">
+                  </div>
+                  <div>
+                    <label for="hero_image_url_${idx}" class="form-label small fw-bold mb-1" style="color: var(--color-text-main);">Atau URL Gambar / Video</label>
+                    <input type="text" id="hero_image_url_${idx}" class="form-control form-control-sm hero-slide-url" name="hero_image_url_${idx}" value="" placeholder="https://... (.jpg, .png, .mp4, .mov)">
+                  </div>
+                </div>
+              </div>
+            `;
+            container.appendChild(col);
+            syncSlideIndices();
+          });
+
+          container.addEventListener('click', function(e) {
+            const target = e.target instanceof Element ? e.target : null;
+            const remBtn = target ? target.closest('.btn-remove-hero-slide') : null;
+            if (!remBtn) return;
+            e.preventDefault();
+            e.stopPropagation();
+
+            const item = remBtn.closest('.hero-slide-item');
+            if (!item) return;
+
+            const allItems = container.querySelectorAll('.hero-slide-item');
+            if (allItems.length <= 1) {
+              const urlInput = item.querySelector('.hero-slide-url');
+              const fileInput = item.querySelector('.hero-slide-file');
+              const remInput = item.querySelector('.hero-slide-removed-input');
+              if (urlInput) urlInput.value = '';
+              if (fileInput) fileInput.value = '';
+              if (remInput) remInput.value = '1';
+              renderPreviewElement(item.querySelector('.hero-slide-preview-box'), '', 'hero_media_preview_0');
+              syncSlideIndices();
+              return;
+            }
+
+            item.remove();
+            syncSlideIndices();
+          });
+
+          container.addEventListener('change', function(e) {
+            const target = e.target instanceof Element ? e.target : null;
+            if (!target || !target.classList.contains('hero-slide-file')) return;
+            const item = target.closest('.hero-slide-item');
+            const box = item ? item.querySelector('.hero-slide-preview-box') : null;
+            const idx = item ? (item.getAttribute('data-slide-index') || '0') : '0';
+            if (target.files && target.files[0]) {
+              const file = target.files[0];
+              const blobUrl = URL.createObjectURL(file);
+              const isVid = file.type.startsWith('video/') || isVideoSrc(file.name);
+              if (!box) return;
+              box.innerHTML = '';
+              if (isVid) {
+                const vid = document.createElement('video');
+                vid.id = 'hero_media_preview_' + idx;
+                vid.src = blobUrl;
+                vid.className = 'w-100 h-100';
+                vid.style.objectFit = 'cover';
+                vid.autoplay = true;
+                vid.muted = true;
+                vid.loop = true;
+                vid.playsInline = true;
+                box.appendChild(vid);
+              } else {
+                const img = document.createElement('img');
+                img.id = 'hero_media_preview_' + idx;
+                img.src = blobUrl;
+                img.alt = 'Preview';
+                img.className = 'w-100 h-100';
+                img.style.objectFit = 'cover';
+                box.appendChild(img);
+              }
+            }
+          });
+
+          container.addEventListener('input', function(e) {
+            const target = e.target instanceof Element ? e.target : null;
+            if (!target || !target.classList.contains('hero-slide-url')) return;
+            const item = target.closest('.hero-slide-item');
+            const box = item ? item.querySelector('.hero-slide-preview-box') : null;
+            const idx = item ? (item.getAttribute('data-slide-index') || '0') : '0';
+            renderPreviewElement(box, target.value, 'hero_media_preview_' + idx);
+          });
+        }
+      })();
+    </script>
         </div>
       </div>
 

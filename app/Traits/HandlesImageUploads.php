@@ -564,4 +564,61 @@ trait HandlesImageUploads
             return null;
         }
     }
+
+    /**
+     * Handle image or video file upload / URL for media sliders (e.g. hero carousel).
+     * Video files are stored directly on the public disk without GD re-encoding.
+     */
+    protected function handleMediaUpload(
+        Request $request,
+        string $fileKey,
+        string $urlKey,
+        ?string $fallback = null,
+        string $folder = 'uploads',
+        int $maxVideoSizeBytes = 52428800,
+        int $maxImageSizeBytes = 5242880
+    ): ?string {
+        $folder = trim($folder, '/');
+        $rawFile = $request->file($fileKey);
+
+        if ($rawFile !== null) {
+            if (! $rawFile->isValid()) {
+                throw ValidationException::withMessages([
+                    $fileKey => ['File media gagal diunggah: ' . $rawFile->getErrorMessage()],
+                ]);
+            }
+
+            $ext = strtolower($rawFile->getClientOriginalExtension());
+            $videoExts = ['mp4', 'mov', 'webm', 'ogg', 'ogv', 'm4v'];
+            $videoMimes = ['video/mp4', 'video/quicktime', 'video/webm', 'video/ogg', 'video/x-m4v'];
+
+            if (in_array($ext, $videoExts, true)) {
+                if ($rawFile->getSize() > $maxVideoSizeBytes) {
+                    throw ValidationException::withMessages([
+                        $fileKey => ['Ukuran file video terlalu besar (maksimal ' . round($maxVideoSizeBytes / 1024 / 1024) . 'MB).'],
+                    ]);
+                }
+
+                $mime = strtolower((string) $rawFile->getMimeType());
+                if ($mime !== '' && ! in_array($mime, $videoMimes, true) && ! str_starts_with($mime, 'video/')) {
+                    throw ValidationException::withMessages([
+                        $fileKey => ['Tipe file yang diunggah bukan format video yang valid.'],
+                    ]);
+                }
+
+                $filename = time() . '_' . Str::random(16) . '.' . $ext;
+                $relativePath = $folder . '/' . $filename;
+                $stored = Storage::disk('public')->putFileAs($folder, $rawFile, $filename);
+                if (! $stored || ! Storage::disk('public')->exists($relativePath)) {
+                    throw ValidationException::withMessages([
+                        $fileKey => ['Gagal menyimpan file video ke storage server.'],
+                    ]);
+                }
+
+                return '/storage/' . $relativePath;
+            }
+        }
+
+        return $this->handleImageUpload($request, $fileKey, $urlKey, $fallback, $folder, $maxImageSizeBytes, false);
+    }
 }

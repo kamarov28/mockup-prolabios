@@ -10,26 +10,45 @@
             'https://images.unsplash.com/photo-1581093588401-fbb62a02f120?ixlib=rb-4.0.3&auto=format&fit=crop&w=1400&q=80'
         ];
     }
+
+    $detectVideo = function (string $url): bool {
+        $path = (string) parse_url($url, PHP_URL_PATH);
+        return (bool) preg_match('/\.(mp4|mov|webm|ogg|ogv|m4v)$/i', $path);
+    };
   @endphp
 
   <!-- Fullscreen Immersive Background Slideshow -->
   <div class="nb-hero-backdrop">
-    @foreach($heroImages as $index => $imgUrl)
-      @php
-        $slideUrl = $imgUrl;
-        if (str_contains($imgUrl, 'images.unsplash.com')) {
-          $slideUrl = preg_replace('/&(auto=format|w=\d+|q=\d+|fm=\w+)/', '', $imgUrl) . '&fm=webp&q=75&fit=crop&w=1200';
-        }
-      @endphp
-      <img
-        class="nb-hero-slide @if($index === 0) is-active @endif"
-        src="{{ $slideUrl }}"
-        alt="Laboratorium Prolabios"
-        width="1920"
-        height="1080"
-        decoding="async"
-        @if($index === 0) fetchpriority="high" @else loading="lazy" @endif
-      >
+    @foreach($heroImages as $index => $mediaUrl)
+      @if($detectVideo((string) $mediaUrl))
+        <video
+          class="nb-hero-slide @if($index === 0) is-active @endif"
+          src="{{ $mediaUrl }}"
+          autoplay
+          muted
+          loop
+          playsinline
+          disablePictureInPicture
+          preload="metadata"
+          aria-hidden="true"
+        ></video>
+      @else
+        @php
+          $slideUrl = $mediaUrl;
+          if (str_contains((string) $mediaUrl, 'images.unsplash.com')) {
+            $slideUrl = preg_replace('/&(auto=format|w=\d+|q=\d+|fm=\w+)/', '', (string) $mediaUrl) . '&fm=webp&q=75&fit=crop&w=1200';
+          }
+        @endphp
+        <img
+          class="nb-hero-slide @if($index === 0) is-active @endif"
+          src="{{ $slideUrl }}"
+          alt="Laboratorium Prolabios"
+          width="1920"
+          height="1080"
+          decoding="async"
+          @if($index === 0) fetchpriority="high" @else loading="lazy" @endif
+        >
+      @endif
     @endforeach
     <div class="nb-hero-backdrop-overlay"></div>
   </div>

@@ -232,14 +232,33 @@ class HomepageSettingsUpdater
         $patch['hero_cta_text'] = $request->input('hero_cta_text', $homeData['hero_cta_text'] ?? '');
         $patch['hero_cta_link'] = $request->input('hero_cta_link', $homeData['hero_cta_link'] ?? '');
 
-        $heroImages = $homeData['hero_images'] ?? [];
-        for ($i = 0; $i < 4; $i++) {
-            $existing = $heroImages[$i] ?? '';
-            $heroImages[$i] = $this->handleImageUpload(
-                $request, "hero_image_file_$i", "hero_image_url_$i", $existing
-            );
+                    $existingHeroSlides = array_values($homeData['hero_images'] ?? []);
+    $submittedCount = max(0, min(50, (int) $request->input('hero_slides_count', count($existingHeroSlides))));
+    $updatedHeroSlides = [];
+
+    for ($i = 0; $i < $submittedCount; $i++) {
+        $removed = (string) $request->input("hero_slide_removed_$i", '0') === '1';
+        $hasNewFile = $request->hasFile("hero_image_file_$i");
+        $rawUrlInput = trim((string) $request->input("hero_image_url_$i", ''));
+
+        if ($removed && ! $hasNewFile && $rawUrlInput === '') {
+            continue;
         }
-        $patch['hero_images'] = $heroImages;
+
+        $fallbackUrl = $removed ? null : ($existingHeroSlides[$i] ?? null);
+        $resolved = $this->handleMediaUpload(
+            $request,
+            "hero_image_file_$i",
+            "hero_image_url_$i",
+            $fallbackUrl
+        );
+
+        if (is_string($resolved) && trim($resolved) !== '') {
+            $updatedHeroSlides[] = trim($resolved);
+        }
+    }
+
+    $patch['hero_images'] = array_values($updatedHeroSlides);
 
         $patch['bento_title'] = $this->decodeText((string) $request->input('bento_title', $homeData['bento_title'] ?? ''));
         $patch['bento_subtitle'] = $request->input('bento_subtitle', $homeData['bento_subtitle'] ?? '');
