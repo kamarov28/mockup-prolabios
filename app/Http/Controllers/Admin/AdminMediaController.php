@@ -22,6 +22,8 @@ class AdminMediaController extends Controller
             'image.max' => 'Ukuran gambar maksimal 5MB.',
         ]);
 
+        $applyWatermark = ! $request->boolean('without_watermark');
+
         $path = $this->handleImageUpload(
             $request,
             'image',
@@ -29,7 +31,7 @@ class AdminMediaController extends Controller
             null,
             'uploads/editor',
             5242880,
-            true
+            $applyWatermark
         );
 
         if (! $path) {

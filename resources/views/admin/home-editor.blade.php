@@ -333,17 +333,30 @@
             tabsize: 2,
             height: 220,
             toolbar: [
+              ['style', ['style']],
               ['font', ['bold', 'italic', 'underline', 'clear']],
-              ['para', ['ul', 'ol', 'paragraph']]
-            ]
+              ['para', ['ul', 'ol', 'paragraph']],
+              ['table', ['table']],
+              ['insert', ['link', 'picture']],
+              ['view', ['codeview']]
+            ],
+            callbacks: {
+              onImageUpload: function(files) {
+                for (let i = 0; i < files.length; i++) {
+                  window.uploadSummernoteImage(files[i], this, { withoutWatermark: true });
+                }
+              }
+            }
           });
 
           const syncSummernoteFields = function() {
             $('.js-summernote-compact, .js-summernote-body').each(function() {
               if ($(this).data('summernote')) {
                 let html = $(this).summernote('code') || '';
-                const textOnly = $('<div>').html(html).text().trim();
-                if (!textOnly) {
+                const $tmp = $('<div>').html(html);
+                const textOnly = $tmp.text().trim();
+                const hasMedia = $tmp.find('img, table, iframe').length > 0;
+                if (!textOnly && !hasMedia) {
                   html = '';
                 } else if ($(this).hasClass('js-summernote-compact')) {
                   // Hapus pembungkus <p> tunggal agar rapi di dalam tag <p class="profil-main-subtitle">

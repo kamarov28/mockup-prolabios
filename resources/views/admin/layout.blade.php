@@ -167,11 +167,14 @@
   </button>
 
   <script @nonce>
-    // ── Global Summernote Image Uploader (Defined immediately on window) ──
-    window.uploadSummernoteImage = function(file, editorElement) {
+    // â”€â”€ Global Summernote Image Uploader (Defined immediately on window) â”€â”€
+    window.uploadSummernoteImage = function(file, editorElement, options = {}) {
       const token = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content');
       const formData = new FormData();
       formData.append('image', file);
+      if (options && options.withoutWatermark) {
+        formData.append('without_watermark', '1');
+      }
       if (token) {
         formData.append('_token', token);
       }
@@ -266,7 +269,7 @@
       });
     });
 
-    // ── Global Bulk Actions Handler ──
+    // â”€â”€ Global Bulk Actions Handler â”€â”€
     const selectAllCb = document.querySelector('.select-all-checkbox');
     const rowCbs = document.querySelectorAll('.row-checkbox');
     const bulkBar = document.getElementById('bulkActionBar');
