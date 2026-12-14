@@ -172,7 +172,7 @@ class RfqFlowTest extends TestCase
 
     public function test_catalog_page_grid_cards_have_quick_rfq_button(): void
     {
-        $response = $this->get(route('produk.index'));
+        $response = $this->get(route('produk.index', ['q' => 'Nutrient']));
 
         $response->assertStatus(200);
         $response->assertSee('RFQ');
