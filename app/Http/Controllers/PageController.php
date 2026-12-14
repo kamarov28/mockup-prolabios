@@ -15,11 +15,19 @@ use Illuminate\Support\Str;
 
 class PageController extends Controller
 {
-    public function home(HomepageService $homepage, PostService $posts, ProductService $products)
+    public function __construct(
+        protected HomepageService $homepage,
+        protected PostService $posts,
+        protected ProductService $products,
+        protected CatalogBrowseService $catalog,
+        protected SectorService $sectors,
+    ) {}
+
+    public function home()
     {
-        $homeData = $homepage->getHomepageData();
-        $recentPosts = $posts->getPosts([], 3);
-        $featuredProducts = $products->getFeaturedProducts(4);
+        $homeData = $this->homepage->getHomepageData();
+        $recentPosts = $this->posts->getPosts([], 3);
+        $featuredProducts = $this->products->getFeaturedProducts(4);
 
         return view('welcome', compact('homeData', 'recentPosts', 'featuredProducts'));
     }
@@ -29,20 +37,20 @@ class PageController extends Controller
         return view('profil');
     }
 
-    public function produk(Request $request, CatalogBrowseService $catalog)
+    public function produk(Request $request)
     {
-        return view('produk', $catalog->resolveCatalogViewData($request));
+        return view('produk', $this->catalog->resolveCatalogViewData($request));
     }
 
     /**
      * Canonical product detail: /produk/{slug}
      */
-    public function detailProduk(string $slug, ProductService $products)
+    public function detailProduk(string $slug)
     {
-        $product = $products->getProductBySlug($slug);
+        $product = $this->products->getProductBySlug($slug);
 
         if (! $product && is_numeric($slug)) {
-            $product = $products->getProductById((int) $slug);
+            $product = $this->products->getProductById((int) $slug);
             if ($product && ! empty($product->slug)) {
                 return redirect()->route('produk.detail', ['slug' => $product->slug], 301);
             }
@@ -52,7 +60,7 @@ class PageController extends Controller
             abort(404);
         }
 
-        $products->recordViewHit($product);
+        $this->products->recordViewHit($product);
 
         return view('detail-produk', compact('product'));
     }
@@ -60,9 +68,9 @@ class PageController extends Controller
     /**
      * Canonical buy / RFQ add redirect: /produk/{slug}/beli → /produk/{slug}
      */
-    public function beliProduk(string $slug, ProductService $products)
+    public function beliProduk(string $slug)
     {
-        $product = $products->getProductBySlug($slug);
+        $product = $this->products->getProductBySlug($slug);
 
         if (! $product) {
             abort(404);
@@ -76,9 +84,9 @@ class PageController extends Controller
     /**
      * Legacy /produk/detail?id=123 → permanent redirect to /produk/{slug}
      */
-    public function detailProdukLegacy(Request $request, ProductService $products)
+    public function detailProdukLegacy(Request $request)
     {
-        $product = $this->resolveLegacyProduct($request, $products);
+        $product = $this->resolveLegacyProduct($request);
 
         if ($product && ! empty($product->slug)) {
             return redirect()->route('produk.detail', ['slug' => $product->slug], 301);
@@ -94,9 +102,9 @@ class PageController extends Controller
     /**
      * Legacy /produk/beli?id=123 → permanent redirect to /produk/{slug}
      */
-    public function beliProdukLegacy(Request $request, ProductService $products)
+    public function beliProdukLegacy(Request $request)
     {
-        $product = $this->resolveLegacyProduct($request, $products);
+        $product = $this->resolveLegacyProduct($request);
 
         if ($product && ! empty($product->slug)) {
             return redirect()->route('produk.detail', ['slug' => $product->slug], 301);
@@ -108,7 +116,7 @@ class PageController extends Controller
     /**
      * Resolve legacy product identifier from query param (id / slug / title).
      */
-    private function resolveLegacyProduct(Request $request, ProductService $products)
+    private function resolveLegacyProduct(Request $request)
     {
         $identifier = $request->query('id');
         if ($identifier === null || $identifier === '') {
@@ -116,16 +124,16 @@ class PageController extends Controller
         }
 
         if (is_numeric($identifier)) {
-            return $products->getProductById((int) $identifier);
+            return $this->products->getProductById((int) $identifier);
         }
 
-        return $products->getProductBySlug(Str::slug((string) $identifier))
-            ?? $products->getProductByTitle((string) $identifier);
+        return $this->products->getProductBySlug(Str::slug((string) $identifier))
+            ?? $this->products->getProductByTitle((string) $identifier);
     }
 
-    public function sektor(Request $request, SectorService $sectors, ProductService $products)
+    public function sektor(Request $request)
     {
-        $sectorList = $sectors->getSectors();
+        $sectorList = $this->sectors->getSectors();
 
         $validIds = array_column($sectorList, 'id');
         $requested = $request->get('s') ?? $request->get('kategori');
@@ -136,7 +144,7 @@ class PageController extends Controller
             $activeSector = count($sectorList) > 0 ? $sectorList[0]['id'] : 'biomolecular';
         }
 
-        $productsPaginated = $products->getPaginatedProducts(['sector' => $activeSector], 24);
+        $productsPaginated = $this->products->getPaginatedProducts(['sector' => $activeSector], 24);
         $relatedProducts = collect($productsPaginated->items())->take(3);
 
         return view('sektor', [
@@ -152,9 +160,9 @@ class PageController extends Controller
         return view('layanan');
     }
 
-    public function informasi(Request $request, PostService $posts, ?string $slug = null)
+    public function informasi(Request $request, ?string $slug = null)
     {
-        $recentPosts = $posts->getPosts([], 3);
+        $recentPosts = $this->posts->getPosts([], 3);
 
         $categoryCounts = Cache::remember('blog_category_counts', 3600, function () {
             $rows = Post::query()
@@ -178,9 +186,9 @@ class PageController extends Controller
         $detail = $slug ?? $request->query('detail');
         $currentBlog = null;
         if ($detail) {
-            $currentBlog = $posts->getPostBySlug((string) $detail);
+            $currentBlog = $this->posts->getPostBySlug((string) $detail);
             if (! $currentBlog) {
-                $currentBlog = $posts->getPostBySlug(Str::slug((string) $detail));
+                $currentBlog = $this->posts->getPostBySlug(Str::slug((string) $detail));
             }
             if (! $currentBlog) {
                 abort(404);
@@ -206,7 +214,7 @@ class PageController extends Controller
             $filters['category'] = $selectedCategory;
         }
 
-        $paginatedPosts = $posts->getPaginatedPosts($filters, 4);
+        $paginatedPosts = $this->posts->getPaginatedPosts($filters, 4);
 
         return view('informasi', [
             'posts' => $paginatedPosts,

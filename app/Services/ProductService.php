@@ -120,7 +120,7 @@ class ProductService
                     ->get();
 
                 if ($categories->isEmpty()) {
-                    return $this->getDefaultCategoriesStructure();
+                    return config('catalog.default_categories', []);
                 }
 
                 $structure = [];
@@ -139,92 +139,9 @@ class ProductService
 
                 return $structure;
             } catch (\Throwable $e) {
-                return $this->getDefaultCategoriesStructure();
+                return config('catalog.default_categories', []);
             }
         });
-    }
-
-    /**
-     * @return array<string, array{name: string, subs: array<string, string>}>
-     */
-    private function getDefaultCategoriesStructure(): array
-    {
-        return [
-            'microbiology' => [
-                'name' => 'Microbiology',
-                'subs' => [
-                    'food-safety' => 'Food Safety',
-                    'antimicrobial' => 'Antimicrobial Susceptibility Testing',
-                    'identification' => 'Microbiological Identification',
-                    'preservation' => 'Microorganisms Preservation System (BactoBank)',
-                    'staining' => 'Microbial Staining & Fixatives',
-                    'consumables' => 'Consumables',
-                    'mic-test' => 'MIC Test Strip',
-                    'qc-organisms' => 'QC Organisms',
-                    'dip-slide' => 'Dip slide',
-                    'chemical-indicator' => 'Chemical Indicator',
-                    'latex-agglutination' => 'Latex Agglutination Kits',
-                    'ready-to-use-culture-media' => 'Ready To Use Culture Media',
-                    'biological-indicators' => 'Biological Indicators',
-                    'dehydrated-culture-media' => 'Dehydrated Culture Media',
-                    'immunology' => 'Immunology',
-                    'endotoxin' => 'Endotoxin',
-                ],
-            ],
-            'reference-standards' => [
-                'name' => 'Reference Standards',
-                'subs' => [
-                    'pharmaceutical' => 'Pharmaceutical Reference Standards',
-                    'green-standards' => 'Green Standards',
-                    'environmental' => 'Environmental Standards',
-                    'food-beverages' => 'Food and Beverages Standards',
-                    'agro-chemical' => 'Agro Chemical Standards',
-                ],
-            ],
-            'device' => [
-                'name' => 'Device',
-                'subs' => [
-                    'bsc-lfc' => 'Bio Safety Cabinet (BSC) and Laminar Flow Cabinet (LFC)',
-                    'microbiological-instruments' => 'Microbiological Instruments',
-                    'liquid-handling' => 'Liquid Handling',
-                    'thermometer' => 'Thermometer',
-                ],
-            ],
-            'instruments' => [
-                'name' => 'Instruments',
-                'subs' => [
-                    'liofilchem-giotto-2' => 'Liofilchem® Giotto 2',
-                    'agar-filler' => 'Agar Filler',
-                    'agar-preparator' => 'Agar Preparator',
-                    'kinetic-incubating-reader' => 'Kinetic Incubating Microplate Reader',
-                    'mica-diamidex' => 'MICA® Diamidex - Counting Microorganisms Faster',
-                ],
-            ],
-            'food-beverage' => [
-                'name' => 'Food & Beverage',
-                'subs' => [
-                    'food-safety' => 'Food Safety',
-                ],
-            ],
-            'veterinary' => [
-                'name' => 'Veterinary',
-                'subs' => [
-                    'veterinary-diagnostics' => 'Veterinary Diagnostics',
-                ],
-            ],
-            'chemistry' => [
-                'name' => 'Chemistry',
-                'subs' => [
-                    'chemical-indicator' => 'Chemical Indicator',
-                ],
-            ],
-            'consumable' => [
-                'name' => 'Consumable',
-                'subs' => [
-                    'consumables' => 'Consumables',
-                ],
-            ],
-        ];
     }
 
     protected function applyProductFilters($query, ?array $filters = []): void
