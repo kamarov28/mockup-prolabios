@@ -1,0 +1,7 @@
+---
+deployment:
+  tasks:
+    - export DEPLOYPATH=/home/prolabios/dev.prolabios.com
+    - /bin/rm -f $DEPLOYPATH/bootstrap/cache/config.php
+    - /bin/rm -f $DEPLOYPATH/bootstrap/cache/routes-v7.php
+    - /bin/rm -rf $DEPLOYPATH/storage/framework/cache/data/*
