@@ -54,6 +54,39 @@ trait HasTranslations
         return $this;
     }
 
+    /**
+     * Sanitize and persist all translation fields for a given locale quietly.
+     *
+     * @param  array<string, mixed>  $fields
+     */
+    public function syncTranslations(array $fields, string $locale = 'en'): void
+    {
+        $clean = [];
+        foreach ($fields as $k => $v) {
+            if (is_array($v)) {
+                $arr = array_values(array_filter(array_map('trim', $v), fn ($item) => $item !== ''));
+                if (! empty($arr)) {
+                    $clean[$k] = $arr;
+                }
+            } else {
+                $val = trim((string) ($v ?? ''));
+                if ($val !== '' && $val !== '<p><br></p>') {
+                    $clean[$k] = $val;
+                }
+            }
+        }
+
+        $existing = is_array($this->translations) ? $this->translations : [];
+        if (empty($clean)) {
+            unset($existing[$locale]);
+        } else {
+            $existing[$locale] = $clean;
+        }
+
+        $this->translations = empty($existing) ? null : $existing;
+        $this->saveQuietly();
+    }
+
     public function getAttribute($key)
     {
         $value = parent::getAttribute($key);
