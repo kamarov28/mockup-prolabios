@@ -11,15 +11,6 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 class Rfq extends Model
 {
     use HasFactory, SoftDeletes;
-
-    public const STATUS_NEW = 'new';
-
-    public const STATUS_CONTACTED = 'contacted';
-
-    public const STATUS_QUOTED = 'quoted';
-
-    public const STATUS_CLOSED = 'closed';
-
     protected $table = 'rfqs';
 
     protected $fillable = [
@@ -73,9 +64,9 @@ class Rfq extends Model
 
         // Pakai admin-badge-* (dark-theme aware) supaya teks selalu terbaca
         return match ($this->status) {
-            self::STATUS_CONTACTED => 'admin-badge-info',
-            self::STATUS_QUOTED => 'admin-badge-accent',
-            self::STATUS_CLOSED => 'admin-badge-muted',
+            RfqStatus::Contacted->value => 'admin-badge-info',
+            RfqStatus::Quoted->value => 'admin-badge-accent',
+            RfqStatus::Closed->value => 'admin-badge-muted',
             default => 'admin-badge-warning', // Baru — teks kuning + bg soft
         };
     }

@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Helpers\TextSanitizer;
 use App\Traits\HasTranslations;
 
 use App\Services\StorageCleaner;
@@ -89,12 +90,12 @@ class Product extends Model
 
     public function getTitleAttribute($value): string
     {
-        return $this->cleanMojibake($value) ?? '';
+        return TextSanitizer::cleanMojibake($value) ?? '';
     }
 
     public function getDescriptionAttribute($value): ?string
     {
-        return $this->cleanMojibake($value);
+        return TextSanitizer::cleanMojibake($value);
     }
 
     public static function stockBadgeClass(?int $stock): string
@@ -107,27 +108,6 @@ class Product extends Model
         return self::stockBadgeClass($this->stock);
     }
 
-    private function cleanMojibake(?string $value): ?string
-    {
-        if ($value === null || $value === '') {
-            return $value;
-        }
-
-        $replacements = [
-            'â€"' => '–',
-            'â€“' => '–',
-            'â€”' => '—',
-            'â„¢' => '™',
-            'â€œ' => '"',
-            'â€ ' => '"',
-            'â€™' => "'",
-            'â€˜' => "'",
-            'Â®' => '®',
-            'â€¢' => '•',
-        ];
-
-        return strtr($value, $replacements);
-    }
 
     // ----------------------------------------------------
     // Relationships

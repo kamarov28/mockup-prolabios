@@ -15,22 +15,78 @@ class CartController extends Controller
 
     public function __construct(protected ProductService $products) {}
 
-    private function findCartKey(array $cart, string $id = '', string $title = ''): ?string
+    /**
+     * Read session cart and normalize any legacy title-keyed entries to string product IDs.
+     *
+     * @return array<string, array<string, mixed>>
+     */
+    private function getNormalizedCart(): array
     {
-        if (! empty($id) && isset($cart[(string) $id])) {
-            return (string) $id;
+        $rawCart = session()->get('cart', []);
+        if (! is_array($rawCart) || $rawCart === []) {
+            return [];
         }
 
-        if (! empty($title) && isset($cart[$title])) {
-            return $title;
+        $normalized = [];
+        $dirty = false;
+
+        foreach ($rawCart as $key => $item) {
+            if (! is_array($item)) {
+                $dirty = true;
+                continue;
+            }
+
+            $qty = max(1, min(self::MAX_ITEM_QUANTITY, (int) ($item['quantity'] ?? 1)));
+            $product = $this->resolveProduct(
+                isset($item['id']) ? (string) $item['id'] : (is_numeric((string) $key) ? (string) $key : null),
+                isset($item['title']) ? (string) $item['title'] : (! is_numeric((string) $key) ? (string) $key : null)
+            );
+
+            if ($product) {
+                $idKey = (string) $product->id;
+                if ((string) $key !== $idKey) {
+                    $dirty = true;
+                }
+                if (isset($normalized[$idKey])) {
+                    $qty = min(self::MAX_ITEM_QUANTITY, $normalized[$idKey]['quantity'] + $qty);
+                    $dirty = true;
+                }
+                $normalized[$idKey] = $this->productToCartRow($product, $qty);
+            } else {
+                $fallbackKey = (string) ($item['id'] ?? $key);
+                if ((string) $key !== $fallbackKey) {
+                    $dirty = true;
+                }
+                $normalized[$fallbackKey] = [
+                    'id' => $item['id'] ?? $fallbackKey,
+                    'slug' => $item['slug'] ?? '',
+                    'title' => $item['title'] ?? (string) $key,
+                    'catalog' => $item['catalog'] ?? '',
+                    'image' => $item['image'] ?? '',
+                    'price' => (float) ($item['price'] ?? 0),
+                    'stock' => (int) ($item['stock'] ?? 0),
+                    'quantity' => $qty,
+                ];
+            }
         }
 
-        foreach ($cart as $k => $item) {
-            $idMatch = ! empty($id) && isset($item['id']) && (int) $item['id'] === (int) $id;
-            $titleMatch = ! empty($title) && isset($item['title']) && $item['title'] === $title;
+        if ($dirty) {
+            session()->put('cart', $normalized);
+        }
 
-            if ($idMatch || $titleMatch) {
-                return $k;
+        return $normalized;
+    }
+
+    private function resolveCartKeyByIdOrLegacyTitle(array $cart, string $id = '', string $title = ''): ?string
+    {
+        if ($id !== '' && isset($cart[$id])) {
+            return $id;
+        }
+
+        if ($id !== '' || $title !== '') {
+            $product = $this->resolveProduct($id !== '' ? $id : null, $title !== '' ? $title : null);
+            if ($product && isset($cart[(string) $product->id])) {
+                return (string) $product->id;
             }
         }
 
@@ -61,38 +117,10 @@ class CartController extends Controller
 
     public function index()
     {
-        $cart = session()->get('cart', []);
-        $total = 0;
-        $migratedCart = [];
+        $cart = $this->getNormalizedCart();
+        $total = $this->cartTotal($cart);
 
-        foreach ($cart as $key => $item) {
-            $product = $this->resolveProduct($item['id'] ?? null, $item['title'] ?? null);
-
-            if ($product) {
-                $cartKey = (string) $product->id;
-                $row = $this->productToCartRow($product, (int) ($item['quantity'] ?? 1));
-                $migratedCart[$cartKey] = $row;
-                $total += $row['price'] * $row['quantity'];
-            } else {
-                $cartKey = (string) ($item['id'] ?? $key);
-                $row = [
-                    'id' => $item['id'] ?? $key,
-                    'slug' => $item['slug'] ?? '',
-                    'title' => $item['title'] ?? $key,
-                    'catalog' => $item['catalog'] ?? '',
-                    'image' => $item['image'] ?? '',
-                    'price' => (float) ($item['price'] ?? 0),
-                    'stock' => (int) ($item['stock'] ?? 0),
-                    'quantity' => (int) ($item['quantity'] ?? 1),
-                ];
-                $migratedCart[$cartKey] = $row;
-                $total += $row['price'] * $row['quantity'];
-            }
-        }
-
-        session()->put('cart', $migratedCart);
-
-        return view('cart', ['cart' => $migratedCart, 'total' => $total]);
+        return view('cart', ['cart' => $cart, 'total' => $total]);
     }
 
     public function add(Request $request)
@@ -101,7 +129,7 @@ class CartController extends Controller
         $title = $request->input('title');
         $qty = max(1, min(self::MAX_ITEM_QUANTITY, (int) $request->input('quantity', 1)));
 
-        $product = $this->resolveProduct($id, $title);
+        $product = $this->resolveProduct($id !== null ? (string) $id : null, $title !== null ? (string) $title : null);
 
         if (! $product) {
             if ($request->wantsJson()) {
@@ -111,13 +139,8 @@ class CartController extends Controller
             return redirect()->back()->with('error', 'Produk tidak ditemukan.');
         }
 
-        $cart = session()->get('cart', []);
+        $cart = $this->getNormalizedCart();
         $cartKey = (string) $product->id;
-
-        if (! isset($cart[$cartKey]) && isset($cart[$product->title])) {
-            $cart[$cartKey] = $cart[$product->title];
-            unset($cart[$product->title]);
-        }
 
         $currentQty = (int) ($cart[$cartKey]['quantity'] ?? 0);
         $newQty = min(self::MAX_ITEM_QUANTITY, $currentQty + $qty);
@@ -149,24 +172,19 @@ class CartController extends Controller
 
     public function update(Request $request)
     {
-        $id = (string) $request->input('id', '');
-        $title = (string) $request->input('title', '');
+        $id = trim((string) $request->input('id', ''));
+        $title = trim((string) $request->input('title', ''));
         $qty = max(1, min(self::MAX_ITEM_QUANTITY, (int) $request->input('quantity', 1)));
-        $cart = session()->get('cart', []);
-        $cartKey = $this->findCartKey($cart, $id, $title);
+        $cart = $this->getNormalizedCart();
+        $cartKey = $this->resolveCartKeyByIdOrLegacyTitle($cart, $id, $title);
 
         if ($cartKey !== null && isset($cart[$cartKey])) {
-            $product = $this->resolveProduct(
-                (string) ($cart[$cartKey]['id'] ?? ''),
-                (string) ($cart[$cartKey]['title'] ?? '')
-            );
+            $product = $this->resolveProduct($cartKey, null);
 
-            $cart[$cartKey]['stock'] = $product
-                ? (int) ($product->stock ?? 0)
-                : (int) ($cart[$cartKey]['stock'] ?? 0);
-            $cart[$cartKey]['quantity'] = $qty;
-            if ($product && ! empty($product->slug)) {
-                $cart[$cartKey]['slug'] = $product->slug;
+            if ($product) {
+                $cart[$cartKey] = $this->productToCartRow($product, $qty);
+            } else {
+                $cart[$cartKey]['quantity'] = $qty;
             }
             session()->put('cart', $cart);
         }
@@ -192,10 +210,10 @@ class CartController extends Controller
 
     public function remove(Request $request)
     {
-        $id = (string) $request->input('id', '');
-        $title = (string) $request->input('title', '');
-        $cart = session()->get('cart', []);
-        $targetKey = $this->findCartKey($cart, $id, $title);
+        $id = trim((string) $request->input('id', ''));
+        $title = trim((string) $request->input('title', ''));
+        $cart = $this->getNormalizedCart();
+        $targetKey = $this->resolveCartKeyByIdOrLegacyTitle($cart, $id, $title);
 
         if ($targetKey !== null && isset($cart[$targetKey])) {
             unset($cart[$targetKey]);
@@ -245,7 +263,7 @@ class CartController extends Controller
 
         $items = array_slice($items, 0, 50);
 
-        $cart = session()->get('cart', []);
+        $cart = $this->getNormalizedCart();
         $restoredCount = 0;
 
         foreach ($items as $item) {
@@ -253,8 +271,8 @@ class CartController extends Controller
                 continue;
             }
 
-            $id = $item['id'] ?? null;
-            $title = $item['title'] ?? null;
+            $id = isset($item['id']) ? (string) $item['id'] : null;
+            $title = isset($item['title']) ? (string) $item['title'] : null;
             $qty = max(1, min(self::MAX_ITEM_QUANTITY, (int) ($item['quantity'] ?? 1)));
 
             $product = $this->resolveProduct($id, $title);

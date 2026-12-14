@@ -3,7 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Post;
-use App\Models\Principal;
+use App\Services\CatalogBrowseService;
 use App\Services\HomepageService;
 use App\Services\PostService;
 use App\Services\ProductService;
@@ -29,146 +29,10 @@ class PageController extends Controller
         return view('profil');
     }
 
-    public function produk(Request $request, ProductService $products)
+    public function produk(Request $request, CatalogBrowseService $catalog)
     {
-        $searchQuery = trim((string) ($request->query('search') ?? $request->query('s') ?? $request->query('q') ?? ''));
-        $rawPrincipal = trim((string) ($request->query('principal') ?? $request->query('prinsipal') ?? ''));
-        $rawCategory = trim((string) ($request->query('category') ?? ''));
-        $rawSubCategory = trim((string) ($request->query('subcategory') ?? $request->query('sub') ?? ''));
-
-        $principals = Principal::online()
-            ->withCount(['categories', 'products'])
-            ->orderBy('name')
-            ->get();
-
-        // Mode 0: Pencarian Langsung Global (Search Bar)
-        if ($searchQuery !== '') {
-            $filters = ['search' => $searchQuery];
-            if ($rawPrincipal !== '' && strtolower($rawPrincipal) !== 'all') {
-                $filters['principal'] = $rawPrincipal;
-            }
-
-            $filteredProducts = $products->getPaginatedProducts($filters, 12);
-            $matchedIds = collect($filteredProducts->items())->pluck('id')->filter()->all();
-            $products->recordSearchHits($matchedIds);
-
-            return view('produk', [
-                'viewLevel' => 'search',
-                'searchQuery' => $searchQuery,
-                'principals' => $principals,
-                'selectedPrincipal' => null,
-                'principalCategories' => collect(),
-                'selectedCategory' => null,
-                'subCategories' => collect(),
-                'selectedSubCategory' => null,
-                'products' => $filteredProducts,
-            ]);
-        }
-
-        // Cari Prinsipal aktif berdasarkan slug atau nama (backward-compatible)
-        $selectedPrincipal = null;
-        if ($rawPrincipal !== '' && strtolower($rawPrincipal) !== 'all') {
-            $selectedPrincipal = Principal::online()
-                ->with(['categories.children'])
-                ->where(function ($q) use ($rawPrincipal) {
-                    $q->where('slug', $rawPrincipal)
-                      ->orWhere('name', $rawPrincipal);
-                })
-                ->first();
-        }
-
-        // Level 1: Daftar Prinsipal (Frame 41)
-        if (! $selectedPrincipal) {
-            return view('produk', [
-                'viewLevel' => 'principals',
-                'searchQuery' => '',
-                'principals' => $principals,
-                'selectedPrincipal' => null,
-                'principalCategories' => collect(),
-                'selectedCategory' => null,
-                'subCategories' => collect(),
-                'selectedSubCategory' => null,
-                'products' => collect(),
-            ]);
-        }
-
-        $principalCategories = $selectedPrincipal->categories;
-
-        // Cari Kategori Utama milik Prinsipal ini
-        $selectedCategory = null;
-        if ($rawCategory !== '' && strtolower($rawCategory) !== 'all') {
-            $selectedCategory = $principalCategories->first(function ($cat) use ($rawCategory) {
-                return $cat->key === $rawCategory || Str::slug($cat->name) === Str::slug($rawCategory);
-            });
-        }
-
-        // Level 2: Profil Prinsipal + Kategori Utama Prinsipal (Frame 42)
-        if (! $selectedCategory) {
-            $fallbackProducts = collect();
-
-            return view('produk', [
-                'viewLevel' => 'principal_detail',
-                'searchQuery' => '',
-                'principals' => $principals,
-                'selectedPrincipal' => $selectedPrincipal,
-                'principalCategories' => $principalCategories,
-                'selectedCategory' => null,
-                'subCategories' => collect(),
-                'selectedSubCategory' => null,
-                'products' => $fallbackProducts,
-            ]);
-        }
-
-        $subCategories = $selectedCategory->children;
-
-        // Cari Sub-Kategori milik Kategori ini
-        $selectedSubCategory = null;
-        if ($rawSubCategory !== '' && strtolower($rawSubCategory) !== 'all') {
-            $selectedSubCategory = $subCategories->first(function ($sub) use ($rawSubCategory) {
-                return $sub->key === $rawSubCategory || Str::slug($sub->name) === Str::slug($rawSubCategory);
-            });
-        }
-
-        // Level 3: Daftar Sub-Kategori (Frame 43) — hanya jika kategori memiliki sub-kategori & belum dipilih
-        if ($subCategories->isNotEmpty() && ! $selectedSubCategory) {
-            return view('produk', [
-                'viewLevel' => 'subcategories',
-                'searchQuery' => '',
-                'principals' => $principals,
-                'selectedPrincipal' => $selectedPrincipal,
-                'principalCategories' => $principalCategories,
-                'selectedCategory' => $selectedCategory,
-                'subCategories' => $subCategories,
-                'selectedSubCategory' => null,
-                'products' => collect(),
-            ]);
-        }
-
-        // Level 4: Daftar Produk (Frame 44)
-        $filters = [
-            'principal' => $selectedPrincipal->name,
-            'category' => $selectedCategory->key,
-        ];
-        if ($selectedSubCategory) {
-            $filters['sub_category'] = $selectedSubCategory->key;
-        }
-
-        $filteredProducts = $products->getPaginatedProducts($filters, 12);
-
-        return view('produk', [
-            'viewLevel' => 'products',
-            'searchQuery' => '',
-            'principals' => $principals,
-            'selectedPrincipal' => $selectedPrincipal,
-            'principalCategories' => $principalCategories,
-            'selectedCategory' => $selectedCategory,
-            'subCategories' => $subCategories,
-            'selectedSubCategory' => $selectedSubCategory,
-            'products' => $filteredProducts,
-        ]);
+        return view('produk', $catalog->resolveCatalogViewData($request));
     }
-
-
 
     /**
      * Canonical product detail: /produk/{slug}
