@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Services;
+namespace App\Services\Catalog;
 
 use App\Helpers\HtmlSanitizer;
 use App\Models\Principal;

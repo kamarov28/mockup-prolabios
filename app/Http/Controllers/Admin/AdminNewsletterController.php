@@ -8,7 +8,7 @@ use App\Jobs\SendNewsletterBroadcastJob;
 use App\Models\NewsletterBroadcast;
 use App\Models\NewsletterSubscriber;
 use App\Models\Sector;
-use App\Services\NewsletterImportService;
+use App\Services\ExportImport\NewsletterImportService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use PhpOffice\PhpSpreadsheet\Writer\Xlsx;

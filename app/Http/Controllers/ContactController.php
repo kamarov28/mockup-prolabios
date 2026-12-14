@@ -4,8 +4,8 @@ namespace App\Http\Controllers;
 
 use App\Jobs\SendContactEmailJob;
 use App\Models\ContactInquiry;
-use App\Services\AuditLogger;
-use App\Services\CaptchaService;
+use App\Services\System\AuditLogger;
+use App\Services\System\CaptchaService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Str;

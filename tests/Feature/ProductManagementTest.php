@@ -7,7 +7,7 @@ use App\Models\Product;
 use App\Models\ProductCategory;
 use App\Models\Sector;
 use App\Models\User;
-use App\Services\ProductService;
+use App\Services\Catalog\ProductService;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\DB;

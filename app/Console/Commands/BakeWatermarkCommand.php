@@ -3,7 +3,7 @@
 namespace App\Console\Commands;
 
 use App\Models\Product;
-use App\Services\ImageWatermarkService;
+use App\Services\System\ImageWatermarkService;
 use Illuminate\Console\Command;
 
 class BakeWatermarkCommand extends Command

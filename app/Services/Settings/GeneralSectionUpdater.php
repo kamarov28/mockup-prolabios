@@ -2,7 +2,7 @@
 
 namespace App\Services\Settings;
 
-use App\Services\GoogleAnalyticsService;
+use App\Services\Analytics\GoogleAnalyticsService;
 use Illuminate\Http\Request;
 
 class GeneralSectionUpdater extends AbstractSettingsSection

@@ -3,7 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Product;
-use App\Services\ProductService;
+use App\Services\Catalog\ProductService;
 use App\Traits\ResolvesProducts;
 use Illuminate\Http\Request;
 

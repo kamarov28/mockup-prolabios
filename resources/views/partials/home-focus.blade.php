@@ -15,7 +15,7 @@
 
     @php
       $sp = $homeData['sector_panels'] ?? [];
-      $masterSectors = collect(app(\App\Services\SectorService::class)->getSectors())->keyBy('id');
+      $masterSectors = collect(app(\App\Services\Catalog\SectorService::class)->getSectors())->keyBy('id');
       $defaultSectorMap = [
         'pharma' => 'pharmaceutical',
         'fnb' => 'food',

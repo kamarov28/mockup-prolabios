@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Services;
+namespace App\Services\ExportImport;
 
 use App\Models\NewsletterSubscriber;
 use App\Models\Sector;

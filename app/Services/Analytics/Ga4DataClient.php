@@ -2,7 +2,7 @@
 
 namespace App\Services\Analytics;
 
-use App\Services\HomepageService;
+use App\Services\Content\HomepageService;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Log;

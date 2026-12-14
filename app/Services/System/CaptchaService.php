@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Services;
+namespace App\Services\System;
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Http;
@@ -8,17 +8,17 @@ use Illuminate\Support\Facades\Log;
 
 class CaptchaService
 {
-    /** Minimum reCAPTCHA v3 score to be considered human (0.0–1.0; higher = more confident) */
+    /** Minimum reCAPTCHA v3 score to be considered human (0.0â€“1.0; higher = more confident) */
     private const MIN_HUMAN_SCORE = 0.5;
 
     /**
      * Verify CAPTCHA token (reCAPTCHA v3 or Cloudflare Turnstile) if enabled in config.
      *
      * Behaviour:
-     * - No secret keys configured → pass (local/dev; honeypot + rate limit still apply)
-     * - Secret configured + missing/invalid token → fail
-     * - API network error in production → fail closed
-     * - API network error in local/testing → fail open (so dev is not blocked)
+     * - No secret keys configured â†’ pass (local/dev; honeypot + rate limit still apply)
+     * - Secret configured + missing/invalid token â†’ fail
+     * - API network error in production â†’ fail closed
+     * - API network error in local/testing â†’ fail open (so dev is not blocked)
      */
     public static function verify(Request $request): bool
     {
@@ -102,7 +102,7 @@ class CaptchaService
     private static function onProviderError(): bool
     {
         if (app()->environment('production')) {
-            Log::warning('Captcha provider unreachable — failing closed in production.');
+            Log::warning('Captcha provider unreachable â€” failing closed in production.');
 
             return false;
         }

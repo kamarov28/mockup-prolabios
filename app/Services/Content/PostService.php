@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Services;
+namespace App\Services\Content;
 
 use App\Enums\PostStatus;
 use App\Helpers\HtmlSanitizer;

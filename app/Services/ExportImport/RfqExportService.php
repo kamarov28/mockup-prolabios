@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Services;
+namespace App\Services\ExportImport;
 
 use App\Enums\RfqStatus;
 use App\Models\Rfq;
@@ -29,7 +29,7 @@ class RfqExportService
         $sheet->freezePane('A4');
 
         // Document Meta Title
-        $sheet->setCellValue('A1', 'PT. PROLABIOS MITRA ANALITIKA — REKAPITULASI PENGAJUAN RFQ');
+        $sheet->setCellValue('A1', 'PT. PROLABIOS MITRA ANALITIKA â€” REKAPITULASI PENGAJUAN RFQ');
         $sheet->mergeCells('A1:N1');
         $sheet->getStyle('A1')->getFont()->setBold(true)->setSize(12)->setColor(new Color('0F172A'));
 

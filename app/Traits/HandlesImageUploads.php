@@ -2,7 +2,7 @@
 
 namespace App\Traits;
 
-use App\Services\ImageWatermarkService;
+use App\Services\System\ImageWatermarkService;
 use Illuminate\Http\Request;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Log;
@@ -165,7 +165,7 @@ trait HandlesImageUploads
 
         $url = trim((string) $request->input($urlKey, ''));
         if ($url !== '') {
-            // Local relative paths — legacy /uploads and new /storage/uploads
+            // Local relative paths â€” legacy /uploads and new /storage/uploads
             if (
                 str_starts_with($url, '/uploads/')
                 || str_starts_with($url, 'uploads/')
@@ -433,7 +433,7 @@ trait HandlesImageUploads
      * Resize and re-encode an image resource to WebP format, storing it on the public disk.
      *
      * Strips EXIF/metadata, downsizes images wider than 1920 px while preserving aspect ratio,
-     * and encodes at quality 82.  Returns the public-facing path (/storage/…) on success,
+     * and encodes at quality 82.  Returns the public-facing path (/storage/â€¦) on success,
      * or null if GD is unavailable or encoding fails (caller should fall back to storing the
      * original file).
      *

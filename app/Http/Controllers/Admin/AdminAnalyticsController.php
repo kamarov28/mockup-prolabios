@@ -3,9 +3,9 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
-use App\Services\AuditLogger;
-use App\Services\GoogleAnalyticsService;
-use App\Services\HomepageService;
+use App\Services\System\AuditLogger;
+use App\Services\Analytics\GoogleAnalyticsService;
+use App\Services\Content\HomepageService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;

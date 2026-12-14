@@ -4,7 +4,7 @@ namespace App\Models;
 
 use App\Traits\HasTranslations;
 
-use App\Services\StorageCleaner;
+use App\Services\System\StorageCleaner;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Support\Facades\Cache;

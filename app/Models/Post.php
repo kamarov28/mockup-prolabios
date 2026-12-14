@@ -5,7 +5,7 @@ namespace App\Models;
 use App\Traits\HasTranslations;
 
 use App\Enums\PostStatus;
-use App\Services\StorageCleaner;
+use App\Services\System\StorageCleaner;
 use Carbon\Carbon;
 use Carbon\CarbonInterface;
 use Illuminate\Database\Eloquent\Builder;

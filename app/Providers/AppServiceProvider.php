@@ -4,7 +4,7 @@ namespace App\Providers;
 
 use App\Models\Product;
 use App\Models\User;
-use App\Services\HomepageService;
+use App\Services\Content\HomepageService;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Blade;

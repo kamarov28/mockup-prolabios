@@ -15,7 +15,7 @@
       <div class="row g-4">
         <!-- Nomor Telepon Resmi Kantor (Sesuai Kebijakan Komunikasi Korporat) -->
         <div class="col-md-6">
-          <label for="contact_phone_marketing" class="admin-form-label mb-2">Telepon Kantor — Head Office &amp; Marketing</label>
+          <label for="contact_phone_marketing" class="admin-form-label mb-2">Telepon Kantor â€” Head Office &amp; Marketing</label>
           <div class="input-group">
             <span class="input-group-text"><i data-lucide="phone"></i></span>
             <input type="text" class="form-control @error('contact_phone_marketing') is-invalid @enderror" id="contact_phone_marketing" name="contact_phone_marketing" value="{{ old('contact_phone_marketing', $homeData['contact_phone_marketing'] ?? '021-3874-1447') }}" required>
@@ -25,7 +25,7 @@
         </div>
 
         <div class="col-md-6">
-          <label for="contact_phone_finance" class="admin-form-label mb-2">Telepon Kantor — Finance &amp; Gudang Operasional</label>
+          <label for="contact_phone_finance" class="admin-form-label mb-2">Telepon Kantor â€” Finance &amp; Gudang Operasional</label>
           <div class="input-group">
             <span class="input-group-text"><i data-lucide="building"></i></span>
             <input type="text" class="form-control @error('contact_phone_finance') is-invalid @enderror" id="contact_phone_finance" name="contact_phone_finance" value="{{ old('contact_phone_finance', $homeData['contact_phone_finance'] ?? '021-8792-9433') }}" required>
@@ -188,7 +188,7 @@
           <input type="file" class="form-control @error('service_account_json_file') is-invalid @enderror" id="service_account_json_file" name="service_account_json_file" accept=".json,application/json">
           @error('service_account_json_file') <div class="invalid-feedback">{{ $message }}</div> @enderror
           <div class="form-text text-secondary mt-1 small">
-            @php $saEmail = app(\App\Services\GoogleAnalyticsService::class)->getServiceAccountEmail(); @endphp
+            @php $saEmail = app(\App\Services\Analytics\GoogleAnalyticsService::class)->getServiceAccountEmail(); @endphp
             @if($saEmail)
               <span class="text-success fw-medium"><i data-lucide="check-circle" style="width: 13px; height: 13px; vertical-align: -2px;"></i> Kunci aktif: <code>{{ $saEmail }}</code></span>
             @else

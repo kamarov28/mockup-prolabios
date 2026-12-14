@@ -4,7 +4,7 @@ namespace Tests\Feature;
 
 use App\Helpers\HtmlSanitizer;
 use App\Models\Product;
-use App\Services\ImageWatermarkService;
+use App\Services\System\ImageWatermarkService;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 

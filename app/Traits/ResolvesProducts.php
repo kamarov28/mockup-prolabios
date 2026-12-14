@@ -3,7 +3,7 @@
 namespace App\Traits;
 
 use App\Models\Product;
-use App\Services\ProductService;
+use App\Services\Catalog\ProductService;
 use Illuminate\Support\Str;
 
 /**

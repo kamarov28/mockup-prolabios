@@ -3,11 +3,11 @@
 namespace App\Http\Controllers;
 
 use App\Models\Post;
-use App\Services\CatalogBrowseService;
-use App\Services\HomepageService;
-use App\Services\PostService;
-use App\Services\ProductService;
-use App\Services\SectorService;
+use App\Services\Catalog\CatalogBrowseService;
+use App\Services\Content\HomepageService;
+use App\Services\Content\PostService;
+use App\Services\Catalog\ProductService;
+use App\Services\Catalog\SectorService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
@@ -66,7 +66,7 @@ class PageController extends Controller
     }
 
     /**
-     * Canonical buy / RFQ add redirect: /produk/{slug}/beli → /produk/{slug}
+     * Canonical buy / RFQ add redirect: /produk/{slug}/beli â†’ /produk/{slug}
      */
     public function beliProduk(string $slug)
     {
@@ -82,7 +82,7 @@ class PageController extends Controller
     }
 
     /**
-     * Legacy /produk/detail?id=123 → permanent redirect to /produk/{slug}
+     * Legacy /produk/detail?id=123 â†’ permanent redirect to /produk/{slug}
      */
     public function detailProdukLegacy(Request $request)
     {
@@ -100,7 +100,7 @@ class PageController extends Controller
     }
 
     /**
-     * Legacy /produk/beli?id=123 → permanent redirect to /produk/{slug}
+     * Legacy /produk/beli?id=123 â†’ permanent redirect to /produk/{slug}
      */
     public function beliProdukLegacy(Request $request)
     {

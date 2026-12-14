@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Services;
+namespace App\Services\Analytics;
 
 use App\Services\Analytics\Ga4DataClient;
 use Illuminate\Http\UploadedFile;

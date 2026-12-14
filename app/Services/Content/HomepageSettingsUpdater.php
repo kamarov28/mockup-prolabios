@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Services;
+namespace App\Services\Content;
 
 use App\Services\Settings\AbstractSettingsSection;
 use App\Services\Settings\ContactsSectionUpdater;

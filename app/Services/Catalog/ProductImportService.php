@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Services;
+namespace App\Services\Catalog;
 
 use App\Helpers\HtmlSanitizer;
 use App\Models\Principal;
@@ -328,7 +328,7 @@ class ProductImportService
                 elseif (isset($principalNameLookup[$normPrincipal])) {
                     $principalId = $principalNameLookup[$normPrincipal];
                 }
-                // 3. Slug match (menghindari conflict perbedaan aksen / simbol seperti bioMÃ©rieux vs biomerieux)
+                // 3. Slug match (menghindari conflict perbedaan aksen / simbol seperti bioMÃƒÂ©rieux vs biomerieux)
                 elseif ($slugPrincipal !== '' && isset($principalSlugLookup[$slugPrincipal])) {
                     $principalId = $principalSlugLookup[$slugPrincipal];
                 }

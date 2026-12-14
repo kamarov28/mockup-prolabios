@@ -8,7 +8,7 @@ use App\Http\Requests\UpdateProductCategoryRequest;
 use App\Models\Principal;
 use App\Models\Product;
 use App\Models\ProductCategory;
-use App\Services\AuditLogger;
+use App\Services\System\AuditLogger;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
