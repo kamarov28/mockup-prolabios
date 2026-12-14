@@ -274,6 +274,12 @@
                        class="admin-action-link view" title="Lihat di Web">
                       <i data-lucide="external-link"></i>
                     </a>
+                    @if(($post['status'] ?? 'online') === 'online')
+                      <a href="{{ route('admin.newsletter.create', ['post' => $post['slug']]) }}"
+                         class="admin-action-link edit" title="Siarkan ke Buletin Sektor">
+                        <i data-lucide="send"></i>
+                      </a>
+                    @endif
                     <a href="{{ route('admin.posts.edit', ['slug' => $post['slug']]) }}"
                        class="admin-action-link edit" title="Edit Artikel">
                       <i data-lucide="file-edit"></i>

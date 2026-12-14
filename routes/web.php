@@ -73,6 +73,8 @@ Route::prefix('newsletter')->name('newsletter.')->group(function () {
     Route::post('/logout', [NewsletterAuthController::class, 'logout'])->name('logout');
     Route::get('/account', [NewsletterAuthController::class, 'account'])->name('account');
     Route::post('/account', [NewsletterAuthController::class, 'updatePreferences'])->name('account.update');
+    Route::post('/account/reactivate', [NewsletterAuthController::class, 'reactivate'])->name('account.reactivate');
+
     Route::get('/unsubscribe/{token}', [NewsletterAuthController::class, 'unsubscribe'])->name('unsubscribe');
 });
 
@@ -186,6 +188,10 @@ Route::middleware([AdminAuthenticate::class])->prefix('admin')->group(function (
         Route::post('/newsletter/broadcast', [AdminNewsletterController::class, 'sendBroadcast'])->name('admin.newsletter.send');
         Route::get('/newsletter/import/template', [AdminNewsletterController::class, 'downloadTemplate'])->name('admin.newsletter.import.template');
         Route::post('/newsletter/import', [AdminNewsletterController::class, 'import'])->name('admin.newsletter.import');
+        Route::patch('/newsletter/subscribers/{id}/toggle', [AdminNewsletterController::class, 'toggleSubscriber'])->name('admin.newsletter.subscribers.toggle');
+        Route::delete('/newsletter/subscribers/{id}', [AdminNewsletterController::class, 'destroySubscriber'])->name('admin.newsletter.subscribers.destroy');
+        Route::delete('/newsletter/broadcasts/{id}', [AdminNewsletterController::class, 'destroyBroadcast'])->name('admin.newsletter.broadcasts.destroy');
+
     });
 
     // 6. Media Asset Uploads (Super Admin, Content Writer & Product Specialist)

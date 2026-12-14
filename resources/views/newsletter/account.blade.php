@@ -27,6 +27,36 @@
       </div>
     @endif
 
+    @if(session('info'))
+      <div class="alert alert-warning mb-4" role="alert" style="font-size: 0.85rem; border-radius: 14px;">
+        {{ session('info') }}
+      </div>
+    @endif
+
+    @if(! $subscriber->is_active)
+      <div class="alert alert-warning d-flex align-items-center justify-content-between flex-wrap gap-3 mb-4" role="alert" style="font-size: 0.85rem; border-radius: 14px;">
+        <div>
+          <strong>Status Langganan Nonaktif:</strong> Anda sebelumnya berhenti berlangganan sehingga belum menerima email buletin sektor.
+        </div>
+        <form action="{{ route('newsletter.account.reactivate') }}" method="POST" class="m-0">
+          @csrf
+          <button type="submit" class="nb-btn nb-btn-primary py-1.5 px-3" style="font-size: 0.8rem;">
+            Aktifkan Kembali Langganan
+          </button>
+        </form>
+      </div>
+    @endif
+
+    @if($errors->any())
+      <div class="alert alert-danger mb-4" role="alert" style="font-size: 0.85rem; border-radius: 14px;">
+        <ul class="mb-0 ps-3">
+          @foreach($errors->all() as $err)
+            <li>{{ $err }}</li>
+          @endforeach
+        </ul>
+      </div>
+    @endif
+
     <div class="card p-4 p-md-5 border-0" style="background: #FFFFFF; border: 1px solid #E2E8F0 !important; border-radius: 32px 12px 32px 12px; box-shadow: 0 4px 20px rgba(15, 23, 42, 0.05);">
 
       <form action="{{ route('newsletter.account.update') }}" method="POST">
@@ -77,21 +107,19 @@
 
           <div class="row row-cols-1 row-cols-sm-2 g-3">
             @foreach($sectors as $sec)
-              @php 
-                $checked = in_array($sec->id, old('sectors', $selectedSectorIds)); 
+              @php
+                $checked = in_array($sec->id, old('sectors', $selectedSectorIds));
                 $secImage = !empty($sec->image) ? $sec->image : (file_exists(public_path('images/sectors/' . $sec->id . '.jpg')) ? 'images/sectors/' . $sec->id . '.jpg' : 'images/sectors/general-purpose.jpg');
               @endphp
               <div class="col">
-                <label class="sector-choice-card d-flex flex-column justify-content-between rounded-3 h-100 position-relative overflow-hidden" 
+                <label class="sector-choice-card d-flex flex-column justify-content-between rounded-3 h-100 position-relative overflow-hidden"
                        style="cursor: pointer; background-image: url('{{ asset($secImage) }}');">
                   <div class="sector-choice-overlay"></div>
-                  
-                  {{-- Checkbox pinned cleanly at Top-Right --}}
+
                   <div class="position-relative z-1 d-flex justify-content-end w-100">
                     <input type="checkbox" name="sectors[]" value="{{ $sec->id }}" class="form-check-input sector-choice-input" {{ $checked ? 'checked' : '' }} style="cursor: pointer;">
                   </div>
 
-                  {{-- Text pinned at Bottom-Left across full width --}}
                   <div class="position-relative z-1 w-100 pt-3">
                     <strong class="d-block text-white fw-bold mb-1" style="font-size: 0.98rem; text-shadow: 0 1px 4px rgba(0,0,0,0.85); line-height: 1.25;">
                       {{ $sec->name }}
@@ -111,12 +139,12 @@
           <h2 class="fs-6 fw-bold text-dark text-uppercase mb-2" style="letter-spacing: 0.5px;">
             <i data-lucide="key" class="me-1 text-primary"></i> {{ __('Ubah Kata Sandi (Opsional)') }}
           </h2>
-          <p class="small text-muted mb-3" style="font-size: 0.8rem;">{{ __('Biarkan kosong jika tidak ingin mengubah kata sandi Anda.') }}</p>
+          <p class="small text-muted mb-3" style="font-size: 0.8rem;">{{ __('Biarkan kosong jika tidak ingin mengubah kata sandi Anda (minimal 8 karakter, kombinasi huruf & angka).') }}</p>
 
           <div class="row g-3">
             <div class="col-sm-6">
               <label for="password" class="form-label small fw-bold" style="color: #334155;">{{ __('Kata Sandi Baru') }}</label>
-              <input type="password" class="form-control" id="password" name="password" placeholder="{{ __('Minimal 8 karakter') }}" style="border-color: #CBD5E1;">
+              <input type="password" class="form-control" id="password" name="password" placeholder="{{ __('Minimal 8 karakter (huruf & angka)') }}" style="border-color: #CBD5E1;">
             </div>
             <div class="col-sm-6">
               <label for="password_confirmation" class="form-label small fw-bold" style="color: #334155;">{{ __('Konfirmasi Kata Sandi Baru') }}</label>
@@ -131,6 +159,41 @@
       </form>
 
     </div>
+
+    @if(isset($recentBroadcasts) && $recentBroadcasts->isNotEmpty())
+      <div class="card p-4 p-md-5 border-0 mt-4" style="background: #FFFFFF; border: 1px solid #E2E8F0 !important; border-radius: 24px 12px 24px 12px; box-shadow: 0 4px 20px rgba(15, 23, 42, 0.04);">
+        <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-3">
+          <div>
+            <h2 class="fs-6 fw-bold text-dark text-uppercase mb-1" style="letter-spacing: 0.5px;">
+              <i data-lucide="archive" class="me-1 text-primary"></i> {{ __('Arsip Buletin Sektor Anda') }}
+            </h2>
+            <p class="small text-muted mb-0" style="font-size: 0.8rem;">{{ __('Edisi buletin teknis dan pengumuman yang relevan dengan pilihan sektor laboratorium Anda.') }}</p>
+          </div>
+        </div>
+
+        <div class="accordion accordion-flush" id="subscriberArchiveAccordion">
+          @foreach($recentBroadcasts as $idx => $bc)
+            <div class="accordion-item border rounded-3 mb-2 overflow-hidden" style="border-color: #E2E8F0 !important;">
+              <h3 class="accordion-header" id="bcHeading{{ $bc->id }}">
+                <button class="accordion-button collapsed py-3 px-3 bg-white" type="button" data-bs-toggle="collapse" data-bs-target="#bcCollapse{{ $bc->id }}" aria-expanded="false" aria-controls="bcCollapse{{ $bc->id }}" style="font-size: 0.9rem;">
+                  <div class="d-flex flex-column flex-sm-row sm-align-items-center justify-content-between w-100 pe-2 gap-1">
+                    <span class="fw-bold text-dark">{{ $bc->subject }}</span>
+                    <span class="small text-muted text-nowrap" style="font-size: 0.76rem;">
+                      {{ $bc->targetSector ? $bc->targetSector->name : 'Umum' }} &bull; {{ $bc->sent_at?->format('d M Y') }}
+                    </span>
+                  </div>
+                </button>
+              </h3>
+              <div id="bcCollapse{{ $bc->id }}" class="accordion-collapse collapse" aria-labelledby="bcHeading{{ $bc->id }}" data-bs-parent="#subscriberArchiveAccordion">
+                <div class="accordion-body bg-light" style="font-size: 0.88rem; line-height: 1.65; color: #334155;">
+                  {!! $bc->content !!}
+                </div>
+              </div>
+            </div>
+          @endforeach
+        </div>
+      </div>
+    @endif
 
   </div>
 </div>

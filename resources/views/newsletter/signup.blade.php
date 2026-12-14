@@ -114,7 +114,7 @@
         <div class="row g-3 mb-4">
           <div class="col-sm-6">
             <label for="password" class="form-label small fw-bold" style="color: #334155;">Kata Sandi Akun <span class="text-danger">*</span></label>
-            <input type="password" class="form-control" id="password" name="password" required placeholder="{{ __('Minimal 8 karakter') }}" style="border-color: #CBD5E1; font-size: 0.9rem;">
+            <input type="password" class="form-control" id="password" name="password" required placeholder="{{ __('Minimal 8 karakter (huruf & angka)') }}" style="border-color: #CBD5E1; font-size: 0.9rem;">
           </div>
           <div class="col-sm-6">
             <label for="password_confirmation" class="form-label small fw-bold" style="color: #334155;">Konfirmasi Kata Sandi <span class="text-danger">*</span></label>

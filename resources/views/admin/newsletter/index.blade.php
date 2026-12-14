@@ -45,7 +45,7 @@
         <span class="admin-card-header-label">DATABASE SUBSCRIBER</span>
         <h2 class="admin-card-header-title">Daftar Pelanggan Terdaftar</h2>
       </div>
-      
+
       <!-- Sector Filter Form -->
       <form action="{{ route('admin.newsletter.index') }}" method="GET" class="d-flex align-items-center gap-2 m-0">
         <select name="sector" class="form-select form-select-sm" data-auto-submit style="font-size: 0.82rem; width: 190px;">
@@ -70,6 +70,7 @@
             <th>SEKTOR MINAT</th>
             <th>STATUS</th>
             <th>TERDAFTAR</th>
+            <th class="text-end">AKSI</th>
           </tr>
         </thead>
         <tbody>
@@ -98,10 +99,28 @@
                 @endif
               </td>
               <td class="text-muted small">{{ $sub->created_at->format('d/m/Y') }}</td>
+              <td class="text-end">
+                <div class="d-inline-flex align-items-center gap-1">
+                  <form action="{{ route('admin.newsletter.subscribers.toggle', $sub->id) }}" method="POST" class="m-0">
+                    @csrf
+                    @method('PATCH')
+                    <button type="submit" class="admin-btn admin-btn-ghost admin-btn-sm" title="{{ $sub->is_active ? 'Nonaktifkan pelanggan' : 'Aktifkan pelanggan' }}">
+                      {{ $sub->is_active ? 'Nonaktifkan' : 'Aktifkan' }}
+                    </button>
+                  </form>
+                  <form action="{{ route('admin.newsletter.subscribers.destroy', $sub->id) }}" method="POST" class="m-0">
+                    @csrf
+                    @method('DELETE')
+                    <button type="submit" class="admin-btn admin-btn-danger admin-btn-sm" title="Hapus pelanggan">
+                      Hapus
+                    </button>
+                  </form>
+                </div>
+              </td>
             </tr>
           @empty
             <tr>
-              <td colspan="6" class="text-center py-4 text-muted">Belum ada pelanggan terdaftar di sektor ini.</td>
+              <td colspan="7" class="text-center py-4 text-muted">Belum ada pelanggan terdaftar di sektor ini.</td>
             </tr>
           @endforelse
         </tbody>
@@ -131,9 +150,11 @@
             <th>SUBJEK PESAN</th>
             <th>TARGET SEKTOR</th>
             <th>TIPE</th>
+            <th>STATUS</th>
             <th>PENERIMA</th>
             <th>PENGIRIM</th>
             <th>WAKTU KIRIM</th>
+            <th class="text-end">AKSI</th>
           </tr>
         </thead>
         <tbody>
@@ -152,13 +173,29 @@
               <td>
                 <span class="admin-badge admin-badge-neutral" style="font-size: 0.72rem;">{{ strtoupper(str_replace('_', ' ', $bc->type)) }}</span>
               </td>
+              <td>
+                @if($bc->sent_at)
+                  <span class="admin-badge admin-badge-success" style="font-size: 0.72rem;">Terkirim</span>
+                @else
+                  <span class="admin-badge admin-badge-warning" style="font-size: 0.72rem;">Dalam Antrean</span>
+                @endif
+              </td>
               <td><span class="fw-semibold">{{ $bc->recipients_count }}</span> kontak</td>
               <td>{{ $bc->sender?->name ?? 'Sistem' }}</td>
-              <td class="text-muted small">{{ $bc->created_at->format('d/m/Y H:i') }}</td>
+              <td class="text-muted small">{{ $bc->sent_at ? $bc->sent_at->format('d/m/Y H:i') : $bc->created_at->format('d/m/Y H:i') }}</td>
+              <td class="text-end">
+                <form action="{{ route('admin.newsletter.broadcasts.destroy', $bc->id) }}" method="POST" class="m-0 d-inline">
+                  @csrf
+                  @method('DELETE')
+                  <button type="submit" class="admin-btn admin-btn-danger admin-btn-sm" title="Hapus riwayat siaran">
+                    Hapus
+                  </button>
+                </form>
+              </td>
             </tr>
           @empty
             <tr>
-              <td colspan="6" class="text-center py-4 text-muted">Belum ada siaran email yang dikirim.</td>
+              <td colspan="8" class="text-center py-4 text-muted">Belum ada siaran email yang dikirim.</td>
             </tr>
           @endforelse
         </tbody>

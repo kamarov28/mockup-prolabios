@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\NewsletterBroadcast;
 use App\Models\NewsletterSubscriber;
 use App\Models\Sector;
 use Illuminate\Http\Request;
@@ -77,14 +78,21 @@ class NewsletterAuthController extends Controller
             'password' => ['required', 'string'],
         ]);
 
-        if (Auth::guard('subscriber')->attempt(['email' => strtolower(trim($credentials['email'])), 'password' => $credentials['password'], 'is_active' => true], $request->boolean('remember'))) {
+        if (Auth::guard('subscriber')->attempt(['email' => strtolower(trim($credentials['email'])), 'password' => $credentials['password']], $request->boolean('remember'))) {
             $request->session()->regenerate();
+
+            /** @var NewsletterSubscriber|null $sub */
+            $sub = Auth::guard('subscriber')->user();
+            if ($sub && ! $sub->is_active) {
+                return redirect()->intended(route('newsletter.account'))
+                    ->with('info', 'Langganan buletin Anda saat ini nonaktif. Klik "Aktifkan Kembali Langganan" atau simpan preferensi sektor untuk mengaktifkannya kembali.');
+            }
 
             return redirect()->intended(route('newsletter.account'))->with('success', 'Selamat datang kembali di Portal Preferensi Buletin Prolabios.');
         }
 
         return back()->withInput($request->only('email', 'remember'))->withErrors([
-            'email' => 'Email atau kata sandi tidak cocok, atau akun dinonaktifkan.',
+            'email' => 'Email atau kata sandi tidak cocok.',
         ]);
     }
 
@@ -98,7 +106,32 @@ class NewsletterAuthController extends Controller
         $sectors = Sector::orderBy('name')->get();
         $selectedSectorIds = $subscriber->sectors()->pluck('sectors.id')->toArray();
 
-        return view('newsletter.account', compact('subscriber', 'sectors', 'selectedSectorIds'));
+        $recentBroadcasts = NewsletterBroadcast::with('targetSector')
+            ->whereNotNull('sent_at')
+            ->where(function ($q) use ($selectedSectorIds) {
+                $q->whereNull('target_sector_id');
+                if (! empty($selectedSectorIds)) {
+                    $q->orWhereIn('target_sector_id', $selectedSectorIds);
+                }
+            })
+            ->latest('sent_at')
+            ->limit(8)
+            ->get();
+
+        return view('newsletter.account', compact('subscriber', 'sectors', 'selectedSectorIds', 'recentBroadcasts'));
+    }
+
+    public function reactivate()
+    {
+        /** @var NewsletterSubscriber|null $subscriber */
+        $subscriber = Auth::guard('subscriber')->user();
+        if (! $subscriber) {
+            return redirect()->route('newsletter.login');
+        }
+
+        $subscriber->update(['is_active' => true]);
+
+        return back()->with('success', 'Langganan buletin sektor Anda telah diaktifkan kembali.');
     }
 
     public function updatePreferences(Request $request)
@@ -126,6 +159,7 @@ class NewsletterAuthController extends Controller
             'last_name' => trim($validated['last_name'] ?? ''),
             'company' => trim($validated['company']),
             'city' => trim($validated['city'] ?? ''),
+            'is_active' => true,
         ];
 
         if (! empty($validated['password'])) {
@@ -135,7 +169,7 @@ class NewsletterAuthController extends Controller
         $subscriber->update($updateData);
         $subscriber->sectors()->sync($validated['sectors']);
 
-        return back()->with('success', 'Preferensi sektor dan profil Anda berhasil diperbarui.');
+        return back()->with('success', 'Preferensi sektor dan profil Anda berhasil diperbarui serta status langganan aktif.');
     }
 
     public function logout(Request $request)
