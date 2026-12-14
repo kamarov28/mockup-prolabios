@@ -8,7 +8,7 @@
 <x-admin.page-header
   label="Manual Operasional Sistem"
   title="Panduan & Dokumentasi Admin Prolabios"
-  description="Panduan komprehensif alur operasional portal B2B PT. Prolabios Mitra Analitika: penanganan RFQ korporasi, pengelolaan katalog produk, impor massal spreadsheet Excel, hierarki taksonomi, publikasi artikel berita, dan tata kelola keamanan sistem."
+  description="Panduan komprehensif alur operasional portal B2B PT. Prolabios Mitra Analitika: penanganan RFQ korporasi, pengelolaan katalog 4-level, impor massal spreadsheet Excel, editor konten & profil perusahaan, analitik GA4, buletin sektor, serta tata kelola keamanan sistem."
 />
 
 {{-- Table of Contents (TOC) --}}
@@ -23,8 +23,8 @@
     <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px;">
       <a href="#rfq" class="guide-toc-link"><i data-lucide="receipt"></i> 1. RFQ &amp; Pipeline Sales</a>
       <a href="#produk" class="guide-toc-link"><i data-lucide="package"></i> 2. Produk &amp; Impor Excel</a>
-      <a href="#kategori" class="guide-toc-link"><i data-lucide="folder-tree"></i> 3. Kategori &amp; Sektor</a>
-      <a href="#konten" class="guide-toc-link"><i data-lucide="sliders"></i> 4. Beranda &amp; Konten</a>
+      <a href="#kategori" class="guide-toc-link"><i data-lucide="folder-tree"></i> 3. Katalog 4-Level &amp; Sektor</a>
+      <a href="#konten" class="guide-toc-link"><i data-lucide="sliders"></i> 4. Beranda, Profil &amp; Konten</a>
       <a href="#artikel" class="guide-toc-link"><i data-lucide="file-text"></i> 5. Artikel &amp; Prinsipal</a>
       <a href="#analytics" class="guide-toc-link"><i data-lucide="bar-chart-2"></i> 6. Analitik Web GA4</a>
       <a href="#buletin" class="guide-toc-link"><i data-lucide="mail"></i> 7. Buletin &amp; Siaran Sektor</a>
@@ -37,7 +37,7 @@
 <div id="rfq" class="admin-card" style="margin-bottom: 20px;">
   <div class="admin-card-header">
     <div>
-      <span class="admin-card-header-label">Modul 01 · Transaksi &amp; Lead</span>
+      <span class="admin-card-header-label">Modul 01 &middot; Transaksi &amp; Lead</span>
       <h2 class="admin-card-header-title"><i data-lucide="receipt" class="me-2" style="color: var(--color-accent);"></i>Manajemen Pengajuan RFQ (Request for Quotation)</h2>
     </div>
     @can('manage-rfq')
@@ -56,7 +56,7 @@
       Sistem ini beroperasi dengan model <strong>B2B Quotation Lead Management</strong> (bukan checkout instan retail). Pelanggan instansi/laboratorium menyusun daftar kebutuhan barang untuk meminta penawaran harga resmi dari tim Sales Prolabios.
     </p>
 
-    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 20px;">
+    <div class="guide-feature-grid" style="margin-bottom: 20px;">
       <div class="guide-feature-box">
         <h4 class="guide-feature-title"><i data-lucide="kanban" style="color: var(--color-accent);"></i> Tampilan Kanban &amp; Tabel</h4>
         <p class="guide-feature-desc">
@@ -73,7 +73,7 @@
 
     <h3 class="guide-h3">Alur Operasional RFQ Aktif</h3>
     <ol class="guide-steps">
-      <li><strong>Penyusunan Keranjang:</strong> Customer memilih produk laboratorium dan menentukan estimasi kuantitas ke keranjang RFQ (disimpan aman di session browser hingga 7 hari / 10.080 menit).</li>
+      <li><strong>Penyusunan Keranjang &amp; Penanganan Indent:</strong> Customer memilih produk laboratorium dan menentukan kuantitas ke keranjang RFQ (disimpan aman di session browser hingga 7 hari). Jika kuantitas pesanan melebihi stok riil yang tersedia, sistem otomatis mengonversi selisihnya ke mode <strong>Indent / Pre-Order</strong> agar pengajuan tetap dapat diproses.</li>
       <li><strong>Pengisian Kredensial Korporat:</strong> Customer memasukkan nama instansi/perusahaan, nomor kontak PIC, email kantor (atau email pribadi yang valid), dan catatan kebutuhan.</li>
       <li><strong>Pengiriman &amp; Notifikasi Asinkron:</strong> Sistem memproses RFQ secara asinkronus (queue jobs), mengirim email tanda terima ke PIC serta notifikasi ke admin internal.</li>
       <li><strong>Tindak Lanjut Cepat (Dual-Channel Follow-up):</strong> Admin membuka detail RFQ di <code>/admin/rfqs/{id}</code> dan dapat mengklik tombol <strong>Hubungi via WhatsApp</strong> atau <strong>Salin Draf WA</strong> untuk membuka atau menyalin draf pesan WhatsApp terformat otomatis (nomor RFQ, nama perusahaan, dan rincian produk), atau mengirim email penawaran resmi.</li>
@@ -95,7 +95,7 @@
           <tr>
             <td><span class="admin-badge admin-badge-warning">Baru</span></td>
             <td>Pengajuan baru masuk dari formulir website, belum dihubungi oleh tim sales.</td>
-            <td>Buka detail RFQ, verifikasi nomor kontak &amp; ketersediaan stok, lalu hubungi PIC via WhatsApp / Email.</td>
+            <td>Buka detail RFQ, verifikasi nomor kontak &amp; ketersediaan stok/indent, lalu hubungi PIC via WhatsApp / Email.</td>
           </tr>
           <tr>
             <td><span class="admin-badge admin-badge-info">Dihubungi</span></td>
@@ -122,7 +122,7 @@
 <div id="produk" class="admin-card" style="margin-bottom: 20px;">
   <div class="admin-card-header">
     <div>
-      <span class="admin-card-header-label">Modul 02 · Katalog &amp; Stok</span>
+      <span class="admin-card-header-label">Modul 02 &middot; Katalog &amp; Stok</span>
       <h2 class="admin-card-header-title"><i data-lucide="package" class="me-2" style="color: var(--color-accent);"></i>Manajemen Produk &amp; Impor Massal Excel</h2>
     </div>
     <div class="d-flex align-items-center gap-2">
@@ -146,13 +146,13 @@
       Katalog produk mendukung pengelolaan item tunggal maupun impor data massal ratusan item sekaligus menggunakan spreadsheet Excel (.xlsx) atau CSV.
     </p>
 
-    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 24px;">
+    <div class="guide-feature-grid" style="margin-bottom: 24px;">
       <div>
         <h3 class="guide-h3" style="margin-top: 0;">Pengelolaan Produk Tunggal</h3>
         <ul class="guide-list">
           <li><strong>Identitas Unik:</strong> Judul produk, Nomor Katalog (SKU pabrikan), dan slug URL kanonikal otomatis untuk SEO.</li>
-          <li><strong>Harga &amp; Stok:</strong> Harga patokan rupiah dan ketersediaan stok riil (otomatis badge indikator hijau/merah).</li>
-          <li><strong>Relasi Taksonomi:</strong> Hubungkan ke Kategori utama, Subkategori dinamis, dan centang multi-pilihan Sektor Industri (dilengkapi tombol pintas <em>Pilih Semua / Hapus Semua</em>).</li>
+          <li><strong>Harga &amp; Stok:</strong> Harga patokan rupiah dan ketersediaan stok riil (otomatis badge indikator hijau/merah serta dukungan otomatis mode <em>Indent</em> jika stok 0 atau pesanan melebihi stok).</li>
+          <li><strong>Relasi Taksonomi &amp; Prinsipal:</strong> Hubungkan ke Prinsipal manufaktur, Kategori utama, Subkategori dinamis, dan centang multi-pilihan Sektor Industri (dilengkapi tombol pintas <em>Pilih Semua / Hapus Semua</em>).</li>
           <li><strong>Produk Unggulan:</strong> Toggle switch <em>Produk Unggulan</em> untuk menampilkan item pada 4 slot kartu prioritas beranda situs.</li>
           <li><strong>Multi-Foto Galeri:</strong> Dilengkapi dropzone untuk mengunggah hingga 10 foto galeri pendukung selain Cover Utama.</li>
           <li><strong>Dokumen Spesifikasi PDF:</strong> Opsi unggah file PDF langsung ke server lokal (direkomendasikan) atau tautan URL eksternal.</li>
@@ -187,8 +187,8 @@
 <div id="kategori" class="admin-card" style="margin-bottom: 20px;">
   <div class="admin-card-header">
     <div>
-      <span class="admin-card-header-label">Modul 03 · Taksonomi &amp; Pemetaan</span>
-      <h2 class="admin-card-header-title"><i data-lucide="folder-tree" class="me-2" style="color: var(--color-accent);"></i>Hierarki Kategori &amp; Sektor Industri</h2>
+      <span class="admin-card-header-label">Modul 03 &middot; Taksonomi &amp; Pemetaan</span>
+      <h2 class="admin-card-header-title"><i data-lucide="folder-tree" class="me-2" style="color: var(--color-accent);"></i>Katalog 4-Level, Kategori &amp; Sektor Industri</h2>
     </div>
     @can('manage-catalog')
     <div class="d-flex align-items-center gap-2">
@@ -198,13 +198,17 @@
     @endcan
   </div>
   <div class="admin-card-body">
-    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px;">
+    <p class="guide-lead">
+      Halaman publik <code>/produk</code> menggunakan navigasi bertingkat <strong>4 Level</strong> (<strong>Level 1:</strong> Daftar Prinsipal &rarr; <strong>Level 2:</strong> Profil Prinsipal &amp; Kategori Utama &rarr; <strong>Level 3:</strong> Subkategori &rarr; <strong>Level 4:</strong> Daftar Produk), disertai pencarian langsung global dari bilah pencarian.
+    </p>
+
+    <div class="guide-feature-grid">
       <div>
         <h3 class="guide-h3" style="margin-top: 0;">
           <i data-lucide="folder-tree" class="me-1" style="color: var(--color-accent); width: 16px; height: 16px;"></i> Hierarki Kategori &amp; Subkategori
         </h3>
         <p class="guide-lead" style="margin-bottom: 12px; font-size: 0.88rem;">
-          Struktur klasifikasi 2-tingkat (Parent Category dan Subkategori) untuk katalog produk laboratorium:
+          Struktur klasifikasi 2-tingkat (Parent Category dan Subkategori) yang terhubung ke masing-masing Prinsipal:
         </p>
         <ul class="guide-list">
           <li><strong>Tree Accordion UI:</strong> Menampilkan relasi bertingkat antara kategori induk (Level 1) dan subkategori spesifik (Level 2) yang dapat dibuka/tutup interaktif.</li>
@@ -237,25 +241,25 @@
 <div id="konten" class="admin-card" style="margin-bottom: 20px;">
   <div class="admin-card-header">
     <div>
-      <span class="admin-card-header-label">Modul 04 · Visual &amp; Marketing</span>
-      <h2 class="admin-card-header-title"><i data-lucide="sliders" class="me-2" style="color: var(--color-accent);"></i>Pengaturan Halaman Depan / Beranda</h2>
+      <span class="admin-card-header-label">Modul 04 &middot; Visual, Halaman &amp; Marketing</span>
+      <h2 class="admin-card-header-title"><i data-lucide="sliders" class="me-2" style="color: var(--color-accent);"></i>Editor Beranda, Profil Perusahaan &amp; Pengaturan Web</h2>
     </div>
     @can('manage-system')
     <a href="{{ route('admin.home.edit') }}" class="admin-btn admin-btn-ghost admin-btn-sm">
-      <i data-lucide="edit-3"></i> Buka Editor Beranda
+      <i data-lucide="edit-3"></i> Buka Editor Konten
     </a>
     @endcan
   </div>
   <div class="admin-card-body">
     <p class="guide-lead">
-      Pengaturan komponen visual dan teks kredibilitas pada halaman beranda publik tanpa perlu menyentuh kode program:
+      Pengaturan komponen visual, teks kredibilitas beranda, konten halaman statis (Profil Perusahaan, Layanan, Kontak), pengaturan SEO/footer, serta kamus terjemahan dwibahasa (ID/EN) tanpa perlu menyentuh kode program:
     </p>
     <ul class="guide-list">
       <li><strong>Hero Section &amp; Aksen Teks:</strong> Headline utama mendukung penyisipan tag khusus seperti <code>&lt;span class="text-accent"&gt;Kata Kunci&lt;/span&gt;</code> atau <code>&lt;span&gt;</code> agar kata tersebut otomatis menyala dengan warna merah Ruby khas Prolabios.</li>
-      <li><strong>4 Slot Produk Unggulan:</strong> Beranda menampilkan 4 produk unggulan terbaru yang dicentang (<code>is_featured = true</code>). Jika produk berbintang kurang dari 4, sistem memiliki auto-fallback cerdas yang otomatis melengkapi slot kosong dari katalog terbaru agar tampilan grid tetap simetris.</li>
-      <li><strong>Bento Grid Keunggulan:</strong> Poin nilai tambah Prolabios (distribusi rantai dingin teruji, keaslian sertifikasi COA/lot, technical support lab).</li>
-      <li><strong>Statistik Performa:</strong> Jumlah klien aktif, varian katalog produk, dan jangkauan pengiriman seluruh Indonesia.</li>
-      <li><strong>Integrasi Kontak Telepon &amp; Saluran Resmi:</strong> Konfigurasi nomor telepon kantor divisi Marketing &amp; Keuangan serta email resmi korporat.</li>
+      <li><strong>Editor Profil Perusahaan &amp; Upload Tanpa Watermark:</strong> Tab <em>Halaman</em> menyediakan editor Summernote lengkap (gambar, tautan, tabel) untuk menyusun konten profil perusahaan, dengan dukungan unggah gambar <strong>tanpa watermark</strong> agar diagram, bagan organisasi, maupun foto fasilitas tampil bersih.</li>
+      <li><strong>4 Slot Produk Unggulan:</strong> Beranda menampilkan 4 produk unggulan terbaru yang dicentang (<code>is_featured = true</code>). Jika produk berbintang kurang dari 4, sistem memiliki auto-fallback cerdas yang melengkapi slot kosong dari produk paling banyak dicari atau katalog terbaru agar tampilan grid tetap simetris.</li>
+      <li><strong>Bento Grid Keunggulan &amp; Statistik Performa:</strong> Poin nilai tambah Prolabios (distribusi rantai dingin teruji, keaslian sertifikasi COA/lot, technical support lab) serta indikator jumlah klien aktif dan jangkauan pengiriman nasional.</li>
+      <li><strong>Pengaturan Web &amp; Terjemahan (ID/EN):</strong> Kelola kontak kantor divisi Marketing &amp; Keuangan, GA4 Measurement ID, media sosial, serta label teks antarmuka bahasa Indonesia dan Inggris dalam satu panel terpusat.</li>
       <li><strong>Tipografi Mandiri (Self-Hosted):</strong> Font IBM Plex Sans &amp; Mono telah di-host secara lokal di server Prolabios, bebas dari latensi DNS Google Fonts dan memiliki masa cache 1 tahun.</li>
     </ul>
   </div>
@@ -265,7 +269,7 @@
 <div id="artikel" class="admin-card" style="margin-bottom: 20px;">
   <div class="admin-card-header">
     <div>
-      <span class="admin-card-header-label">Modul 05 · Publikasi &amp; Kemitraan</span>
+      <span class="admin-card-header-label">Modul 05 &middot; Publikasi &amp; Kemitraan</span>
       <h2 class="admin-card-header-title"><i data-lucide="file-text" class="me-2" style="color: var(--color-accent);"></i>Artikel Berita &amp; Prinsipal Laboratorium</h2>
     </div>
     <div class="d-flex align-items-center gap-2">
@@ -278,7 +282,7 @@
     </div>
   </div>
   <div class="admin-card-body">
-    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px;">
+    <div class="guide-feature-grid">
       <div>
         <h3 class="guide-h3" style="margin-top: 0;">
           <i data-lucide="file-text" class="me-1" style="color: var(--color-accent); width: 16px; height: 16px;"></i> Artikel Berita &amp; Edukasi Lab
@@ -296,10 +300,9 @@
           <i data-lucide="award" class="me-1" style="color: var(--color-accent); width: 16px; height: 16px;"></i> Prinsipal / Mitra Manufaktur
         </h3>
         <ul class="guide-list">
-          <li>Unggah logo brand prinsipal global terpercaya (Liofilchem, Bioendo, Terragene, Scharlau, dsb.).</li>
-          <li>Tampil otomatis di slider marquee mitra beranda situs dan halaman katalog produk.</li>
-          <li>Gunakan file gambar dengan rasio proporsional dan latar belakang transparan (PNG/WebP) untuk tampilan terbaik.</li>
-          <li><strong>Proteksi Integritas Katalog:</strong> Sistem menolak penghapusan prinsipal jika masih terhubung dengan data produk aktif untuk mencegah kerusakan relasi.</li>
+          <li><strong>Pintu Masuk Utama Katalog (Level 1):</strong> Prinsipal berstatus aktif (<em>Online</em>) tampil di etalase utama <code>/produk</code> beserta ringkasan profil, jumlah kategori, dan jumlah produk.</li>
+          <li><strong>Logo &amp; Identitas Brand:</strong> Unggah logo prinsipal global (Liofilchem, Bioendo, Terragene, Scharlau, dsb.) berlatar transparan (PNG/WebP) untuk slider marquee beranda dan kartu katalog.</li>
+          <li><strong>Proteksi Integritas Katalog:</strong> Sistem menolak penghapusan prinsipal jika masih terhubung dengan kategori atau produk aktif untuk mencegah kerusakan relasi.</li>
         </ul>
       </div>
     </div>
@@ -310,7 +313,7 @@
 <div id="analytics" class="admin-card" style="margin-bottom: 20px;">
   <div class="admin-card-header">
     <div>
-      <span class="admin-card-header-label">Modul 06 · Intelijen Bisnis &amp; Pengunjung</span>
+      <span class="admin-card-header-label">Modul 06 &middot; Intelijen Bisnis &amp; Pengunjung</span>
       <h2 class="admin-card-header-title"><i data-lucide="bar-chart-2" class="me-2" style="color: var(--color-accent);"></i>Integrasi Google Analytics 4 &amp; Intelijen Wilayah</h2>
     </div>
     @can('manage-system')
@@ -324,7 +327,7 @@
       Sistem analitik terintegrasi dua arah dengan <strong>Google Analytics 4 (GA4)</strong>: pelacakan pengunjung publik di frontend dan penarikan live data laporan ke panel admin via <strong>Google Analytics Data API</strong> tanpa perlu membuka antarmuka GA4 eksternal yang rumit.
     </p>
 
-    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 20px;">
+    <div class="guide-feature-grid" style="margin-bottom: 20px;">
       <div class="guide-feature-box">
         <h4 class="guide-feature-title"><i data-lucide="map-pin" style="color: var(--color-accent);"></i> Sebaran Wilayah / Provinsi</h4>
         <p class="guide-feature-desc">
@@ -341,7 +344,7 @@
 
     <h3 class="guide-h3">Arsitektur &amp; Konfigurasi Google Service Account</h3>
     <ol class="guide-steps">
-      <li><strong>Tag Pelacak Publik (Frontend):</strong> Masukkan GA4 Measurement ID (format: <code>G-XXXXXXXXXX</code>) di menu <em>Pengaturan Web &gt; SEO</em>. Script pelacak dirender otomatis dengan dukungan header keamanan CSP nonce.</li>
+      <li><strong>Tag Pelacak Publik (Frontend):</strong> Masukkan GA4 Measurement ID (format: <code>G-XXXXXXXXXX</code>) di menu <em>Editor Konten &gt; Pengaturan</em>. Script pelacak dirender otomatis dengan dukungan header keamanan CSP nonce.</li>
       <li><strong>Kunci Robot Service Account (Backend API):</strong> Sistem menggunakan autentikasi OAuth2 berbasis penandatanganan JWT (RS256) via OpenSSL native PHP (tanpa dependensi eksternal berat). Unggah file kunci <code>.json</code> Service Account langsung dari browser di halaman <code>/admin/analytics</code>.</li>
       <li><strong>GA4 Property ID Numerik:</strong> Masukkan 9 digit Property ID dari Google Analytics (tersedia di <em>Admin &gt; Property Settings</em> atau URL browser: <code>.../p557886119/...</code>) ke form konfigurasi analitik.</li>
       <li><strong>Izin Akses Robot Google:</strong> Pastikan alamat email Service Account (contoh: <code>analytics-reader@prolabios-analytics.iam.gserviceaccount.com</code>) telah ditambahkan sebagai <strong>Viewer</strong> pada menu <em>Google Analytics &gt; Admin &gt; Property Access Management</em>.</li>
@@ -354,25 +357,40 @@
 {{-- 7. Modul Buletin & Siaran Sektor --}}
 <div id="buletin" class="admin-card" style="margin-bottom: 20px;">
   <div class="admin-card-header">
-    <span class="guide-badge">Modul 7</span>
-    <h2 class="admin-card-title">Manajemen Buletin &amp; Siaran Sektor</h2>
+    <div>
+      <span class="admin-card-header-label">Modul 07 &middot; CRM &amp; Distribusi Informasi</span>
+      <h2 class="admin-card-header-title"><i data-lucide="mail" class="me-2" style="color: var(--color-accent);"></i>Manajemen Buletin &amp; Siaran Sektor</h2>
+    </div>
+    @can('manage-system')
+    <div class="d-flex align-items-center gap-2">
+      <a href="{{ route('admin.newsletter.import.template') }}" class="admin-btn admin-btn-ghost admin-btn-sm" title="Unduh template Excel pelanggan buletin">
+        <i data-lucide="download"></i> Template Pelanggan
+      </a>
+      <a href="{{ route('admin.newsletter.create') }}" class="admin-btn admin-btn-ghost admin-btn-sm">
+        <i data-lucide="send"></i> Buat Siaran
+      </a>
+      <a href="{{ route('admin.newsletter.index') }}" class="admin-btn admin-btn-primary admin-btn-sm">
+        <i data-lucide="users"></i> Kelola Pelanggan
+      </a>
+    </div>
+    @endcan
   </div>
   <div class="admin-card-body">
     <p class="guide-lead">
-      Pusat komunikasi resmi untuk mengelola basis data pelanggan institusi laboratorium dan mendistribusikan email teknis (rilis produk baru, revisi regulasi BPOM/ISO) tersegmentasi per sektor industri.
+      Pusat komunikasi resmi untuk mengelola basis data pelanggan institusi laboratorium (termasuk portal preferensi mandiri pelanggan di <code>/newsletter/account</code>) dan mendistribusikan email teknis (rilis produk baru, revisi regulasi BPOM/ISO) tersegmentasi per sektor industri.
     </p>
 
-    <div class="guide-feature-grid" style="margin-bottom: 24px;">
+    <div class="guide-feature-grid">
       <div class="guide-feature-box">
         <h4 class="guide-feature-title"><i data-lucide="file-spreadsheet" style="color: #059669;"></i> Impor Pelanggan via Excel</h4>
         <p class="guide-feature-desc">
-          Mendukung penambahan kontak massal via template Excel multi-sheet. Sistem otomatis memetakan sektor minat institusi dan mengeliminasi data email duplikat.
+          Mendukung penambahan kontak massal via template Excel multi-sheet. Sistem otomatis memetakan sektor minat institusi, mengeliminasi data email duplikat, dan menyediakan tautan <em>unsubscribe</em> satu klik.
         </p>
       </div>
       <div class="guide-feature-box">
         <h4 class="guide-feature-title"><i data-lucide="send" style="color: var(--color-accent);"></i> Siaran Email Tersegmentasi</h4>
         <p class="guide-feature-desc">
-          Kirim siaran email resmi ke seluruh pelanggan atau target sektor spesifik (Food &amp; Beverage, Clinical, Farmasi) via Background Queue Job.
+          Kirim siaran email resmi ke seluruh pelanggan aktif atau target sektor spesifik (Food &amp; Beverage, Clinical, Farmasi, Lingkungan) via Background Queue Job agar tidak membebani waktu muat server.
         </p>
       </div>
     </div>
@@ -383,22 +401,27 @@
 <div id="keamanan" class="admin-card" style="margin-bottom: 20px;">
   <div class="admin-card-header">
     <div>
-      <span class="admin-card-header-label">Modul 07 · Kepatuhan, Infrastruktur &amp; Proteksi</span>
+      <span class="admin-card-header-label">Modul 08 &middot; Kepatuhan, Infrastruktur &amp; Proteksi</span>
       <h2 class="admin-card-header-title"><i data-lucide="shield-check" class="me-2" style="color: var(--color-accent);"></i>Keamanan Sistem, Server &amp; Audit Log</h2>
     </div>
+    @can('manage-users')
+    <a href="{{ route('admin.users.index') }}" class="admin-btn admin-btn-ghost admin-btn-sm">
+      <i data-lucide="user-cog"></i> Kelola Akun Admin
+    </a>
+    @endcan
   </div>
   <div class="admin-card-body">
-    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+    <div class="guide-feature-grid">
       <ul class="guide-list">
         <li><strong>Multi-Admin Role (4 Divisi):</strong> Sistem membagi wewenang berdasarkan divisi: Super Admin, Sales &amp; RFQ, Product Specialist, dan Content Writer. Kelola akun staf di menu <code>/admin/users</code>.</li>
         <li><strong>Audit Logging:</strong> Setiap tindakan kritis (pembuatan produk, perubahan status RFQ, modifikasi kategori/sektor, import excel) dicatat otomatis di log audit internal.</li>
         <li><strong>Proteksi Rate Limit:</strong> Form login admin (<code>throttle:admin-login</code>), formulir kontak publik, dan pengajuan RFQ dilindungi oleh rate limiter ketat terhadap serangan brute-force.</li>
-        <li><strong>Sanitasi HTMLPurifier:</strong> Seluruh input konten kaya (deskripsi produk &amp; artikel) dibersihkan dari script berbahaya, dengan izin pemutar video terpercaya (YouTube &amp; Instagram).</li>
+        <li><strong>Sanitasi HTMLPurifier:</strong> Seluruh input konten kaya (deskripsi produk, profil perusahaan, &amp; artikel) dibersihkan dari script berbahaya, dengan izin pemutar video terpercaya (YouTube &amp; Instagram).</li>
       </ul>
       <ul class="guide-list">
         <li><strong>Lockdown Folder Uploads:</strong> Folder publik (<code>storage/app/public/.htaccess</code>) dikunci ketat dengan <code>php_flag engine off</code> dan pemblokiran eksekusi skrip (.php, .phtml, .cgi) untuk mencegah ancaman web-shell.</li>
         <li><strong>Izin Berkas Kredensial (.env):</strong> Di server hosting cPanel DomaiNesia, pastikan berkas <code>.env</code> selalu diatur dengan izin hak akses aman <code>chmod 600</code> atau <code>640</code>.</li>
-        <li><strong>Otomasi Cronjob cPanel:</strong> Pastikan cronjob cPanel <code>php artisan schedule:run</code> berjalan tiap menit untuk memproses antrean email RFQ secara otomatis serta mencadangkan basis data harian jam 02:00.</li>
+        <li><strong>Otomasi Cronjob cPanel:</strong> Pastikan cronjob cPanel <code>php artisan schedule:run</code> berjalan tiap menit untuk memproses antrean email RFQ &amp; buletin secara otomatis serta mencadangkan basis data harian jam 02:00.</li>
         <li><strong>Pengarsipan Data Transaksi:</strong> Hindari menghapus transaksi RFQ yang valid. Gunakan status <strong>Selesai</strong> untuk pengarsipan historis.</li>
       </ul>
     </div>
@@ -462,6 +485,11 @@
     line-height: 1.75;
   }
   .guide-list li { margin-bottom: 6px; }
+  .guide-feature-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
   .guide-feature-box {
     background: var(--color-surface-2, #F9FAFB);
     border: 1px solid var(--color-border, #E5E7EB);
@@ -508,7 +536,7 @@
     border-radius: 6px;
   }
   @media (max-width: 768px) {
-    .admin-card-body > div[style*="grid-template-columns: 1fr 1fr"] {
+    .guide-feature-grid {
       grid-template-columns: 1fr !important;
     }
   }
