@@ -37,7 +37,7 @@
       <p style="margin-top: 24px; font-size: 13px; color: #64748B;">
         Salam hangat,<br>
         <strong>Tim Teknis &amp; Produk PT. Prolabios Mitra Analitika</strong><br>
-        Telepon: (021) 3874-1447 / (021) 8792-9433 • marketing@prolabios.com
+        Telepon: (021) 3874-1447 / (021) 8792-9433 &bull; marketing@prolabios.com
       </p>
     </div>
     <div class="email-footer">

@@ -79,10 +79,14 @@ class AdminNewsletterController extends Controller
                     default => 'announcement',
                 };
 
+                $safeTitle = e($post->title);
+                $safeExcerpt = e($excerpt);
+                $safeUrl = e($articleUrl);
+
                 $prefill = [
                     'subject' => "[Buletin Prolabios] {$post->title}",
                     'type' => $mappedType,
-                    'content' => "<p>Kami baru saja mempublikasikan pembaruan teknis dan informasi terbaru:</p>\n<h3>{$post->title}</h3>\n<p>{$excerpt}</p>\n<p><a href=\"{$articleUrl}\" style=\"display:inline-block;padding:10px 18px;background:#A6171C;color:#ffffff;text-decoration:none;border-radius:6px;font-weight:bold;\">Baca Selengkapnya di Portal Informasi &rarr;</a></p>",
+                    'content' => "<p>Kami baru saja mempublikasikan pembaruan teknis dan informasi terbaru:</p>\n<h3>{$safeTitle}</h3>\n<p>{$safeExcerpt}</p>\n<p><a href=\"{$safeUrl}\" style=\"display:inline-block;padding:10px 18px;background:#A6171C;color:#ffffff;text-decoration:none;border-radius:6px;font-weight:bold;\">Baca Selengkapnya di Portal Informasi &rarr;</a></p>",
                     'source_post' => $post,
                 ];
             }

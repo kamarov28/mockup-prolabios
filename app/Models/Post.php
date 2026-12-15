@@ -93,14 +93,17 @@ class Post extends Model
 
     public function scopeByCategory(Builder $query, string $category): Builder
     {
-        $cat = strtolower($category);
+        $cat = strtolower(trim($category));
         if ($cat === 'info') {
             return $query->where(function (Builder $q) {
                 $q->where('category', 'Info Terkait')->orWhere('category', 'Info');
             });
         }
+        if ($cat === 'publikasi-ilmiah' || $cat === 'publikasi ilmiah') {
+            return $query->whereRaw('LOWER(category) = ?', ['publikasi ilmiah']);
+        }
 
-        return $query->whereRaw('LOWER(category) = ?', [$cat]);
+        return $query->whereRaw('LOWER(category) = ?', [str_replace('-', ' ', $cat)]);
     }
 
     protected static function booted(): void

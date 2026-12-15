@@ -124,7 +124,13 @@ class AdminPostController extends Controller
         ];
 
         $this->posts->addPost($post);
-        if ($postModel = Post::where('slug', $slug)->first()) { $postModel->syncTranslations($request->input('translations.en', [])); }
+        if ($postModel = Post::where('slug', $slug)->first()) {
+            $enTrans = $request->input('translations.en', []);
+            if (is_array($enTrans) && isset($enTrans['content'])) {
+                $enTrans['content'] = \App\Helpers\HtmlSanitizer::clean($enTrans['content']);
+            }
+            $postModel->syncTranslations(is_array($enTrans) ? $enTrans : []);
+        }
 
         AuditLogger::log('post.create', 'Post', null, [
             'title' => $title,
@@ -189,7 +195,13 @@ class AdminPostController extends Controller
         ];
 
         $this->posts->updatePost($slug, $updatedPost);
-        if ($postModel = Post::where('slug', $newSlug)->first()) { $postModel->syncTranslations($request->input('translations.en', [])); }
+        if ($postModel = Post::where('slug', $newSlug)->first()) {
+            $enTrans = $request->input('translations.en', []);
+            if (is_array($enTrans) && isset($enTrans['content'])) {
+                $enTrans['content'] = \App\Helpers\HtmlSanitizer::clean($enTrans['content']);
+            }
+            $postModel->syncTranslations(is_array($enTrans) ? $enTrans : []);
+        }
 
         AuditLogger::log('post.update', 'Post', $post['id'] ?? $slug, [
             'old_title' => $oldTitle,

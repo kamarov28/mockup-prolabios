@@ -24,6 +24,10 @@ class StorePostRequest extends FormRequest
             'publish_date' => 'nullable|date',
             'is_featured' => 'nullable',
             'highlight' => 'nullable',
+            'translations' => 'nullable|array',
+            'translations.en' => 'nullable|array',
+            'translations.en.title' => 'nullable|string|max:255',
+            'translations.en.content' => 'nullable|string',
         ];
     }
 }

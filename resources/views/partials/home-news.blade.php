@@ -1,4 +1,4 @@
-<!-- 6. Technical Insights & Articles — Editorial Bento Grid (Kristi-inspired) -->
+<!-- 6. Technical Insights & Articles &mdash; Editorial Bento Grid -->
 <section class="section-spacious typo-news-section">
   <div class="container">
     <!-- Section Header -->
@@ -36,7 +36,7 @@
           <div class="col-lg-7">
             <article class="editorial-featured-card h-100 d-flex flex-column">
               <!-- Thumbnail -->
-              <a href="{{ url('/informasi/' . $leadPost['slug']) }}" class="editorial-featured-thumb d-block text-decoration-none" aria-label="{{ $leadPost['title'] }}">
+              <a href="{{ route('informasi.detail', ['slug' => $leadPost['slug']]) }}" class="editorial-featured-thumb d-block text-decoration-none" aria-label="{{ $leadPost['title'] }}">
                 <img
                   src="{{ $leadImage }}"
                   alt="{{ $leadPost['title'] }}"
@@ -55,12 +55,12 @@
                     {{ $leadPost['category'] ?? 'BERITA' }}
                   </span>
                   <span class="editorial-meta">
-                    • {{ $leadDateRaw }}
+                    &bull; {{ $leadDateRaw }}
                   </span>
                 </div>
 
                 <h3 class="editorial-featured-title">
-                  <a href="{{ url('/informasi') }}?detail={{ $leadPost['slug'] }}">
+                  <a href="{{ route('informasi.detail', ['slug' => $leadPost['slug']]) }}">
                     {{ $leadPost['title'] }}
                   </a>
                 </h3>
@@ -70,7 +70,7 @@
                 </p>
 
                 <div class="mt-auto pt-3 d-flex align-items-center justify-content-between flex-wrap gap-2">
-                  <a href="{{ url('/informasi') }}?detail={{ $leadPost['slug'] }}" class="editorial-read-link" aria-label="Baca pembahasan lengkap: {{ $leadPost['title'] }}">
+                  <a href="{{ route('informasi.detail', ['slug' => $leadPost['slug']]) }}" class="editorial-read-link" aria-label="Baca pembahasan lengkap: {{ $leadPost['title'] }}">
                     Baca Pembahasan Lengkap <i data-lucide="arrow-right" class="ms-1"></i>
                   </a>
                   <span class="editorial-meta">Panduan Mutu &amp; Regulasi</span>
@@ -101,7 +101,7 @@
               </div>
 
               <h4 class="editorial-list-title mb-0">
-                <a href="{{ url('/informasi') }}?detail={{ $post['slug'] }}">
+                <a href="{{ route('informasi.detail', ['slug' => $post['slug']]) }}">
                   {{ $post['title'] }}
                 </a>
               </h4>

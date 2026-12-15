@@ -328,7 +328,7 @@ class ProductImportService
                 elseif (isset($principalNameLookup[$normPrincipal])) {
                     $principalId = $principalNameLookup[$normPrincipal];
                 }
-                // 3. Slug match (menghindari conflict perbedaan aksen / simbol seperti bioMÃƒÂ©rieux vs biomerieux)
+                // 3. Slug match (menghindari conflict perbedaan aksen / simbol seperti bioMerieux vs biomerieux)
                 elseif ($slugPrincipal !== '' && isset($principalSlugLookup[$slugPrincipal])) {
                     $principalId = $principalSlugLookup[$slugPrincipal];
                 }

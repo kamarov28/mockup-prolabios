@@ -117,7 +117,13 @@ class PostService
 
     public function deletePost(string $slug): bool
     {
-        $deleted = Post::query()->where('slug', $slug)->delete();
+        $posts = Post::query()->where('slug', $slug)->get();
+        $deleted = 0;
+        foreach ($posts as $post) {
+            if ($post->delete()) {
+                $deleted++;
+            }
+        }
         $this->clearPostsCache();
 
         return $deleted > 0;
@@ -129,7 +135,13 @@ class PostService
             return 0;
         }
 
-        $deleted = Post::query()->whereIn('id', $ids)->delete();
+        $posts = Post::query()->whereIn('id', $ids)->get();
+        $deleted = 0;
+        foreach ($posts as $post) {
+            if ($post->delete()) {
+                $deleted++;
+            }
+        }
         $this->clearPostsCache();
 
         return $deleted;

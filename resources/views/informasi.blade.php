@@ -212,12 +212,15 @@
               <nav class="layanan-sidebar-nav">
                 @foreach($categoryCounts as $catName => $count)
                   @php
-                    $catSlug = '';
-                    if ($catName === 'Berita') $catSlug = 'berita';
-                    elseif ($catName === 'Event') $catSlug = 'event';
-                    elseif ($catName === 'Info Terkait') $catSlug = 'info';
-                    elseif ($catName === 'IPTEK') $catSlug = 'iptek';
-                    elseif ($catName === 'Kegiatan') $catSlug = 'kegiatan';
+                    $catSlug = match ($catName) {
+                        'Berita' => 'berita',
+                        'Event' => 'event',
+                        'Info Terkait' => 'info',
+                        'IPTEK' => 'iptek',
+                        'Kegiatan' => 'kegiatan',
+                        'Publikasi Ilmiah' => 'publikasi-ilmiah',
+                        default => \Illuminate\Support\Str::slug($catName),
+                    };
                   @endphp
                   <a href="{{ url('/informasi') }}?kategori={{ $catSlug }}"
                      class="layanan-sidebar-link d-flex align-items-center justify-content-between {{ $selectedCategory == $catSlug ? 'is-active' : '' }}">
