@@ -102,4 +102,23 @@ trait HasTranslations
 
         return $value;
     }
+
+    public function attributesToArray(): array
+    {
+        $attributes = parent::attributesToArray();
+
+        if (
+            property_exists($this, 'translatable')
+            && App::getLocale() !== 'id'
+            && ! request()->is('admin*')
+        ) {
+            foreach ($this->translatable as $field) {
+                if (array_key_exists($field, $attributes)) {
+                    $attributes[$field] = $this->getTranslation($field, App::getLocale(), true);
+                }
+            }
+        }
+
+        return $attributes;
+    }
 }

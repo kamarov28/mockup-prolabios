@@ -40,11 +40,19 @@ class TranslationsSectionUpdater extends AbstractSettingsSection
             'contact_title_en', 'contact_subtitle_en', 'contact_form_title_en', 'contact_rfq_notice_en', 'contact_success_title_en', 'contact_success_desc_en',
         ];
 
+        $richEnKeys = [
+            'services_s1_desc_en', 'services_s2_desc_en', 'services_s3_desc_en',
+        ];
+
         foreach ($scalarEnKeys as $enKey) {
             if ($request->exists($enKey)) {
                 $raw = trim((string) $request->input($enKey, ''));
                 $decoded = $raw !== '' ? $this->decodeText($raw) : '';
-                $patch[$enKey] = str_contains($enKey, 'title') || str_contains($enKey, 'subtitle') || str_contains($enKey, 'body')
+                $needsHtmlClean = str_contains($enKey, 'title')
+                    || str_contains($enKey, 'subtitle')
+                    || str_contains($enKey, 'body')
+                    || in_array($enKey, $richEnKeys, true);
+                $patch[$enKey] = $needsHtmlClean
                     ? ($decoded !== '' ? HtmlSanitizer::clean($decoded) : '')
                     : $decoded;
             }
