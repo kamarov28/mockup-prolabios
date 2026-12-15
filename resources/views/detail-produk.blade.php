@@ -50,7 +50,7 @@
         </a>
         @if(!empty($product['category']))
           <span class="text-muted small flex-shrink-0">/</span>
-          <a href="{{ url('/produk?kategori=' . ($product['category_slug'] ?? $product['category'])) }}" class="small text-muted text-capitalize text-decoration-none text-nowrap flex-shrink-0">
+          <a href="{{ !empty($product->principal) ? route('produk.index', ['principal' => $product->principal->slug, 'category' => $product['category']]) . '#catalog-section' : route('produk.index', ['search' => str_replace('-', ' ', (string) $product['category'])]) . '#catalog-section' }}" class="small text-muted text-capitalize text-decoration-none text-nowrap flex-shrink-0">
             {{ str_replace('-', ' ', $product['category']) }}
           </a>
         @endif
@@ -91,26 +91,26 @@
                     <span class="product-cat-code">CAT. {{ $product['catalog'] }}</span>
                   @endif
                   @if(!empty($product['category']))
-                    <span class="text-muted small">·</span>
-                    <a href="{{ url('/produk?kategori=' . ($product['category_slug'] ?? $product['category'])) }}" class="text-muted small text-capitalize text-decoration-none" title="Filter kategori {{ $product['category'] }}">
+                    <span class="text-muted small">Â·</span>
+                    <a href="{{ !empty($product->principal) ? route('produk.index', ['principal' => $product->principal->slug, 'category' => $product['category']]) . '#catalog-section' : route('produk.index', ['search' => str_replace('-', ' ', (string) $product['category'])]) . '#catalog-section' }}" class="text-muted small text-capitalize text-decoration-none" title="Filter kategori {{ $product['category'] }}">
                       {{ str_replace('-', ' ', $product['category']) }}
                     </a>
                   @endif
                   @if(isset($product->sectors) && $product->sectors->isNotEmpty())
                     @foreach($product->sectors as $sec)
-                      <span class="text-muted small">·</span>
+                      <span class="text-muted small">Â·</span>
                       <a href="{{ url('/sektor?s=' . $sec->id) }}" class="text-muted small text-decoration-none" title="Lihat solusi sektor {{ $sec->name }}">
                         {{ $sec->name }}
                       </a>
                     @endforeach
                   @elseif(!empty($product['sector']))
-                    <span class="text-muted small">·</span>
+                    <span class="text-muted small">Â·</span>
                     <a href="{{ url('/sektor?s=' . \Illuminate\Support\Str::slug($product['sector'])) }}" class="text-muted small text-decoration-none" title="Lihat solusi sektor {{ $product['sector'] }}">
                       {{ $product['sector'] }}
                     </a>
                   @endif
                   @if(!empty($product->principal))
-                    <span class="text-muted small">·</span>
+                    <span class="text-muted small">Â·</span>
                     <a href="{{ url('/produk?principal=' . urlencode($product->principal->name)) }}#catalog-section" class="text-dark small fw-semibold text-decoration-none" title="Lihat produk {{ $product->principal->name }}">
                       {{ $product->principal->name }}
                     </a>
@@ -149,7 +149,7 @@
             <div class="row g-5">
               <div class="col-md-5">
                 <div class="detail-product-img-wrap" data-bs-toggle="modal" data-bs-target="#imageLightboxModal" title="{{ __('Klik untuk memperbesar gambar') }}">
-                  <img id="main-product-image" src="{{ $mainImage }}" alt="{{ $product['title'] }} — Instrumen & Reagen Laboratorium" class="detail-product-img" width="500" height="350" fetchpriority="high" decoding="async" data-fallback-src="{{ asset('images/placeholder.svg') }}">
+                  <img id="main-product-image" src="{{ $mainImage }}" alt="{{ $product['title'] }} â€” Instrumen & Reagen Laboratorium" class="detail-product-img" width="500" height="350" fetchpriority="high" decoding="async" data-fallback-src="{{ asset('images/placeholder.svg') }}">
                 </div>
                 @if(count($allImages) > 1)
                   <div class="d-flex gap-2 mt-3 flex-wrap product-gallery-thumbs">
@@ -192,15 +192,15 @@
 
                     @php
                       $catDisplay = $product->categoryRelation?->name
-                        ?? (!empty($product['category']) ? ucwords(str_replace('-', ' ', (string) $product['category'])) : '—');
+                        ?? (!empty($product['category']) ? ucwords(str_replace('-', ' ', (string) $product['category'])) : 'â€”');
                       $subCatDisplay = $product->subCategoryRelation?->name
-                        ?? (!empty($product['sub_category']) ? ucwords(str_replace('-', ' ', (string) $product['sub_category'])) : '—');
+                        ?? (!empty($product['sub_category']) ? ucwords(str_replace('-', ' ', (string) $product['sub_category'])) : 'â€”');
                       $sectorDisplay = (isset($product->sectors) && $product->sectors->isNotEmpty())
                         ? $product->sectors->pluck('name')->implode(', ')
-                        : (!empty($product['sector']) ? ucwords(str_replace('-', ' ', (string) $product['sector'])) : '—');
-                      $packagingDisplay = !empty($product['packaging']) ? $product['packaging'] : ($product->packaging ?? '—');
-                      $functionDisplay = !empty($product['function']) ? $product['function'] : ($product->function ?? '—');
-                      $refMethodDisplay = !empty($product['reference_method']) ? $product['reference_method'] : ($product->reference_method ?? '—');
+                        : (!empty($product['sector']) ? ucwords(str_replace('-', ' ', (string) $product['sector'])) : 'â€”');
+                      $packagingDisplay = !empty($product['packaging']) ? $product['packaging'] : ($product->packaging ?? 'â€”');
+                      $functionDisplay = !empty($product['function']) ? $product['function'] : ($product->function ?? 'â€”');
+                      $refMethodDisplay = !empty($product['reference_method']) ? $product['reference_method'] : ($product->reference_method ?? 'â€”');
                     @endphp
 
                     {{-- Spesifikasi Teknis Produk (2 Kolom, 6 Baris) --}}
@@ -215,7 +215,7 @@
                             <th scope="row" style="width: 32%; background: #F8FAFC; color: #475569; font-weight: 600; padding: 9px 14px; vertical-align: middle;">{{ __('Kategori') }}</th>
                             <td style="color: var(--nb-ink); padding: 9px 14px; vertical-align: middle;">
                               @if(!empty($product['category']))
-                                <a href="{{ url('/produk?kategori=' . ($product['category_slug'] ?? $product['category'])) }}" class="text-decoration-underline text-dark" title="Filter kategori {{ $catDisplay }}">{{ $catDisplay }}</a>
+                                <a href="{{ !empty($product->principal) ? route('produk.index', ['principal' => $product->principal->slug, 'category' => $product['category']]) . '#catalog-section' : route('produk.index', ['search' => str_replace('-', ' ', (string) $product['category'])]) . '#catalog-section' }}" class="text-decoration-underline text-dark" title="Filter kategori {{ $catDisplay }}">{{ $catDisplay }}</a>
                               @else
                                 {{ $catDisplay }}
                               @endif
@@ -235,7 +235,7 @@
                               @elseif(!empty($product['sector']))
                                 <a href="{{ url('/sektor?s=' . \Illuminate\Support\Str::slug($product['sector'])) }}" class="text-decoration-underline text-dark" title="Jelajahi solusi sektor {{ $product['sector'] }}">{{ ucwords(str_replace('-', ' ', (string) $product['sector'])) }}</a>
                               @else
-                                —
+                                â€”
                               @endif
                             </td>
                           </tr>
@@ -313,7 +313,7 @@
                   {{-- 4. Subtle SLA Trust Micro-copy --}}
                   <div class="d-flex align-items-center gap-2 text-muted small pt-1" style="font-size: 0.8rem;">
                     <i data-lucide="shield-check" class="text-success flex-shrink-0" style="width: 15px; height: 15px;"></i>
-                    <span>{{ __('Surat Penawaran Harga (SPH) resmi & konfirmasi lot diterbitkan sales dalam 1–2 jam kerja.') }}</span>
+                    <span>{{ __('Surat Penawaran Harga (SPH) resmi & konfirmasi lot diterbitkan sales dalam 1â€“2 jam kerja.') }}</span>
                   </div>
 
                   {{-- 5. Navigation Links --}}

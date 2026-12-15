@@ -9,6 +9,7 @@ use App\Models\Rfq;
 use App\Models\RfqItem;
 use App\Services\System\AuditLogger;
 use App\Services\System\CaptchaService;
+use App\Services\Catalog\CartService;
 use App\Services\Catalog\ProductService;
 use App\Traits\ResolvesProducts;
 use Illuminate\Http\Request;
@@ -23,7 +24,7 @@ class RfqController extends Controller
     /** Character length of the random suffix appended to RFQ numbers */
     private const RFQ_SUFFIX_LENGTH = 6;
 
-    public function __construct(protected ProductService $products) {}
+    public function __construct(protected ProductService $products, protected CartService $cart) {}
 
     // -------------------------------------------------------------------------
     // Actions
@@ -31,21 +32,13 @@ class RfqController extends Controller
 
     public function checkout()
     {
-        $cart = session()->get('cart', []);
+        $cart = $this->cart->getNormalizedCart();
         if (empty($cart)) {
             return redirect()->route('cart.index')
                 ->with('error', 'Keranjang belanja Anda masih kosong.');
         }
 
-        $total = 0;
-        foreach ($cart as $key => $item) {
-            $product = $this->resolveProduct($item['id'] ?? null, $item['title'] ?? null);
-
-            $price = $product ? (float) ($product->price ?? 0) : (float) ($item['price'] ?? 0);
-            $cart[$key]['price'] = $price;
-            $total += $price * (int) $item['quantity'];
-        }
-        session()->put('cart', $cart);
+        $total = $this->cart->cartTotal($cart);
 
         return view('rfq-checkout', compact('cart', 'total'));
     }

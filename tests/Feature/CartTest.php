@@ -59,9 +59,10 @@ class CartTest extends TestCase
         $response->assertStatus(200)
             ->assertJson([
                 'success' => true,
-                'isIndent' => true,
                 'cartCount' => 10,
-            ]);
+                'quantity' => 10,
+            ])
+            ->assertJsonMissing(['isIndent', 'stock']);
 
         $response->assertSessionHas('cart.'.$id.'.quantity', 10);
     }

@@ -23,7 +23,7 @@ class CartController extends Controller
     {
         $id = $request->input('id');
         $title = $request->input('title');
-        $qty = (int) $request->input('quantity', 1);
+        $qty = max(1, min(self::MAX_ITEM_QUANTITY, (int) $request->input('quantity', 1)));
 
         $result = $this->cart->addItem(
             $id !== null ? (string) $id : null,
@@ -39,17 +39,13 @@ class CartController extends Controller
             return redirect()->back()->with('error', 'Produk tidak ditemukan.');
         }
 
-        $successMessage = $result['isIndent']
-            ? 'Produk berhasil ditambahkan ke keranjang (Status: Indent / Pre-Order)!'
-            : 'Produk berhasil ditambahkan ke keranjang!';
+        $successMessage = 'Produk berhasil ditambahkan ke keranjang penawaran!';
 
         if ($request->wantsJson()) {
             return response()->json([
                 'success' => true,
                 'message' => $successMessage,
                 'cartCount' => $result['cartCount'],
-                'isIndent' => $result['isIndent'],
-                'stock' => $result['stock'],
                 'quantity' => $result['quantity'],
             ]);
         }

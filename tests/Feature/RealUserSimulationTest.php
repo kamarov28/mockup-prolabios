@@ -122,8 +122,9 @@ class RealUserSimulationTest extends TestCase
             ->assertJson([
                 'success' => true,
                 'cartCount' => 3,
-                'isIndent' => false,
-            ]);
+                'quantity' => 3,
+            ])
+            ->assertJsonMissing(['isIndent', 'stock']);
 
         // 5. Buyer navigates back to catalog and orders 5 units of low stock product (Stock is 2 -> triggers Indent)
         $addIndentResponse = $this->postJson(route('cart.add'), [
@@ -136,8 +137,9 @@ class RealUserSimulationTest extends TestCase
             ->assertJson([
                 'success' => true,
                 'cartCount' => 8, // 3 + 5
-                'isIndent' => true,
-            ]);
+                'quantity' => 5,
+            ])
+            ->assertJsonMissing(['isIndent', 'stock']);
 
         // 6. Buyer navigates to /cart
         $cartPage = $this->get(route('cart.index'));
