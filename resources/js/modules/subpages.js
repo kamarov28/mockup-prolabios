@@ -270,17 +270,45 @@ function initCartPage() {
   const cartSection = document.querySelector('.cart-item-card') || document.querySelector('.cart-sidebar-panel');
   if (!cartSection) return;
 
+  const cartUpdateTimers = new WeakMap();
+  const cartUpdateControllers = new WeakMap();
+
+  function syncLocalCartBackup(cartMap) {
+    try {
+      if (!cartMap || typeof cartMap !== 'object' || Object.keys(cartMap).length === 0) {
+        localStorage.removeItem('prolabios_cart_backup');
+        return;
+      }
+      const items = Object.values(cartMap).map(item => ({
+        id: item.id,
+        title: item.title,
+        quantity: item.quantity
+      }));
+      localStorage.setItem('prolabios_cart_backup', JSON.stringify(items));
+    } catch (err) {}
+  }
+
+  function scheduleCartUpdate(form, delayMs = 220) {
+    if (!form) return;
+    const prevTimer = cartUpdateTimers.get(form);
+    if (prevTimer) clearTimeout(prevTimer);
+    const timer = setTimeout(() => {
+      window.updateCartItemAjax(form);
+    }, delayMs);
+    cartUpdateTimers.set(form, timer);
+  }
+
   window.stepCartQty = function (btn, amount) {
     const form = btn.closest('form');
     if (!form) return;
     const input = form.querySelector('.cart-qty-input');
     if (!input) return;
 
-    let val = parseInt(input.value) || 1;
-    val = Math.max(1, val + amount);
+    let val = parseInt(input.value, 10) || 1;
+    val = Math.max(1, Math.min(99999, val + amount));
     input.value = val;
 
-    window.updateCartItemAjax(form);
+    scheduleCartUpdate(form, 200);
   };
 
   document.addEventListener('click', function (e) {
@@ -292,7 +320,11 @@ function initCartPage() {
 
   document.addEventListener('change', function (e) {
     if (e.target && e.target.classList.contains('cart-qty-input')) {
-      if (e.target.form) window.updateCartItemAjax(e.target.form);
+      let val = parseInt(e.target.value, 10);
+      if (isNaN(val) || val < 1) val = 1;
+      if (val > 99999) val = 99999;
+      e.target.value = val;
+      if (e.target.form) scheduleCartUpdate(e.target.form, 0);
     }
   });
 
@@ -317,12 +349,18 @@ function initCartPage() {
   });
 
   window.updateCartItemAjax = function (form) {
+    const prevController = cartUpdateControllers.get(form);
+    if (prevController) prevController.abort();
+    const controller = new AbortController();
+    cartUpdateControllers.set(form, controller);
+
     const formData = new FormData(form);
     const itemCard = form.closest('.cart-item-card');
 
     fetch(form.action, {
       method: 'POST',
       body: formData,
+      signal: controller.signal,
       headers: ajaxHeaders()
     })
     .then(res => res.json())
@@ -333,6 +371,14 @@ function initCartPage() {
           if (subtotalEl) {
             subtotalEl.textContent = data.itemSubtotal;
           }
+          const qtyInput = itemCard.querySelector('.cart-qty-input');
+          if (qtyInput && typeof data.quantity === 'number') {
+            qtyInput.value = data.quantity;
+          }
+        }
+
+        if (data.cart) {
+          syncLocalCartBackup(data.cart);
         }
 
         const totalUnitsEl = document.getElementById('sidebar-total-units');
@@ -349,10 +395,14 @@ function initCartPage() {
           mobileTotalEstEl.textContent = data.totalFormatted;
         }
 
+        if (data.cart) { syncLocalCartBackup(data.cart); }
         setCartBadgeCount(data.cartCount);
       }
     })
-    .catch(err => console.error('Ajax Cart Error:', err));
+    .catch(err => {
+      if (err && err.name === 'AbortError') return;
+      console.error('Ajax Cart Error:', err);
+    });
   };
 
   function executeRemoveAjax(form) {
@@ -391,6 +441,7 @@ function initCartPage() {
           mobileTotalEstEl.textContent = data.totalFormatted;
         }
 
+        if (data.cart) { syncLocalCartBackup(data.cart); }
         setCartBadgeCount(data.cartCount);
 
         if (typeof window.Swal !== 'undefined') {

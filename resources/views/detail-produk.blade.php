@@ -91,26 +91,26 @@
                     <span class="product-cat-code">CAT. {{ $product['catalog'] }}</span>
                   @endif
                   @if(!empty($product['category']))
-                    <span class="text-muted small">Ã‚Â·</span>
+                    <span class="text-muted small">&middot;</span>
                     <a href="{{ !empty($product->principal) ? route('produk.index', ['principal' => $product->principal->slug, 'category' => $product['category']]) . '#catalog-section' : route('produk.index', ['search' => str_replace('-', ' ', (string) $product['category'])]) . '#catalog-section' }}" class="text-muted small text-capitalize text-decoration-none" title="Filter kategori {{ $product['category'] }}">
                       {{ str_replace('-', ' ', $product['category']) }}
                     </a>
                   @endif
                   @if(isset($product->sectors) && $product->sectors->isNotEmpty())
                     @foreach($product->sectors as $sec)
-                      <span class="text-muted small">Ã‚Â·</span>
+                      <span class="text-muted small">&middot;</span>
                       <a href="{{ url('/sektor?s=' . $sec->id) }}" class="text-muted small text-decoration-none" title="Lihat solusi sektor {{ $sec->name }}">
                         {{ $sec->name }}
                       </a>
                     @endforeach
                   @elseif(!empty($product['sector']))
-                    <span class="text-muted small">Ã‚Â·</span>
+                    <span class="text-muted small">&middot;</span>
                     <a href="{{ url('/sektor?s=' . \Illuminate\Support\Str::slug($product['sector'])) }}" class="text-muted small text-decoration-none" title="Lihat solusi sektor {{ $product['sector'] }}">
                       {{ $product['sector'] }}
                     </a>
                   @endif
                   @if(!empty($product->principal))
-                    <span class="text-muted small">Ã‚Â·</span>
+                    <span class="text-muted small">&middot;</span>
                     <a href="{{ url('/produk?principal=' . urlencode($product->principal->name)) }}#catalog-section" class="text-dark small fw-semibold text-decoration-none" title="Lihat produk {{ $product->principal->name }}">
                       {{ $product->principal->name }}
                     </a>
@@ -149,7 +149,7 @@
             <div class="row g-5">
               <div class="col-md-5">
                 <div class="detail-product-img-wrap" data-bs-toggle="modal" data-bs-target="#imageLightboxModal" title="{{ __('Klik untuk memperbesar gambar') }}">
-                  <img id="main-product-image" src="{{ $mainImage }}" alt="{{ $product['title'] }} Ã¢â‚¬â€ Instrumen & Reagen Laboratorium" class="detail-product-img" width="500" height="350" fetchpriority="high" decoding="async" data-fallback-src="{{ asset('images/placeholder.svg') }}">
+                  <img id="main-product-image" src="{{ $mainImage }}" alt="{{ $product['title'] }} &mdash; Instrumen & Reagen Laboratorium" class="detail-product-img" width="500" height="350" fetchpriority="high" decoding="async" data-fallback-src="{{ asset('images/placeholder.svg') }}">
                 </div>
                 @if(count($allImages) > 1)
                   <div class="d-flex gap-2 mt-3 flex-wrap product-gallery-thumbs">
@@ -192,15 +192,15 @@
 
                     @php
                       $catDisplay = $product->categoryRelation?->name
-                        ?? (!empty($product['category']) ? ucwords(str_replace('-', ' ', (string) $product['category'])) : 'Ã¢â‚¬â€');
+                        ?? (!empty($product['category']) ? ucwords(str_replace('-', ' ', (string) $product['category'])) : '&mdash;');
                       $subCatDisplay = $product->subCategoryRelation?->name
-                        ?? (!empty($product['sub_category']) ? ucwords(str_replace('-', ' ', (string) $product['sub_category'])) : 'Ã¢â‚¬â€');
+                        ?? (!empty($product['sub_category']) ? ucwords(str_replace('-', ' ', (string) $product['sub_category'])) : '&mdash;');
                       $sectorDisplay = (isset($product->sectors) && $product->sectors->isNotEmpty())
                         ? $product->sectors->pluck('name')->implode(', ')
-                        : (!empty($product['sector']) ? ucwords(str_replace('-', ' ', (string) $product['sector'])) : 'Ã¢â‚¬â€');
-                      $packagingDisplay = !empty($product['packaging']) ? $product['packaging'] : ($product->packaging ?? 'Ã¢â‚¬â€');
-                      $functionDisplay = !empty($product['function']) ? $product['function'] : ($product->function ?? 'Ã¢â‚¬â€');
-                      $refMethodDisplay = !empty($product['reference_method']) ? $product['reference_method'] : ($product->reference_method ?? 'Ã¢â‚¬â€');
+                        : (!empty($product['sector']) ? ucwords(str_replace('-', ' ', (string) $product['sector'])) : '&mdash;');
+                      $packagingDisplay = !empty($product['packaging']) ? $product['packaging'] : ($product->packaging ?? '&mdash;');
+                      $functionDisplay = !empty($product['function']) ? $product['function'] : ($product->function ?? '&mdash;');
+                      $refMethodDisplay = !empty($product['reference_method']) ? $product['reference_method'] : ($product->reference_method ?? '&mdash;');
                     @endphp
 
                     {{-- Spesifikasi Teknis Produk (2 Kolom, 6 Baris) --}}
@@ -235,7 +235,7 @@
                               @elseif(!empty($product['sector']))
                                 <a href="{{ url('/sektor?s=' . \Illuminate\Support\Str::slug($product['sector'])) }}" class="text-decoration-underline text-dark" title="Jelajahi solusi sektor {{ $product['sector'] }}">{{ ucwords(str_replace('-', ' ', (string) $product['sector'])) }}</a>
                               @else
-                                Ã¢â‚¬â€
+                                &mdash;
                               @endif
                             </td>
                           </tr>
@@ -331,6 +331,45 @@
                 </div>
               </div>
             </div>
+
+            {{-- Produk Terkait dalam Kategori / Prinsipal yang Sama --}}
+            @php
+              $relatedQuery = \App\Models\Product::query()
+                ->with(['principal', 'categoryRelation', 'subCategoryRelation', 'sectors'])
+                ->where('id', '!=', $product['id'] ?? $product->id ?? 0);
+
+              if (!empty($product['category'])) {
+                $relatedQuery->where('category', $product['category']);
+              } elseif (!empty($product->principal_id)) {
+                $relatedQuery->where('principal_id', $product->principal_id);
+              }
+
+              $relatedItems = $relatedQuery->orderBy('title')->limit(3)->get();
+            @endphp
+
+            @if($relatedItems->isNotEmpty())
+              <div class="mt-5 pt-4 border-top" id="detail-related-products" style="border-color: rgba(0,0,0,0.08) !important;">
+                <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-4">
+                  <div>
+                    <h2 class="profil-section-title mb-1" style="font-size: 1.4rem !important;">
+                      {{ __('Produk Terkait dalam Kategori Ini') }}
+                    </h2>
+                    <span class="text-muted small d-block">
+                      {{ __('Instrumen dan reagen sejenis yang sering dipesan bersamaan.') }}
+                    </span>
+                  </div>
+                  <a href="{{ !empty($product->principal) && !empty($product['category']) ? route('produk.index', ['principal' => $product->principal->slug, 'category' => $product['category']]) . '#catalog-section' : url('/produk') }}" class="nb-btn nb-btn-ghost" style="font-size: 0.82rem; padding: 6px 14px;">
+                    {{ __('Lihat Semua') }} <i data-lucide="arrow-right" class="ms-1"></i>
+                  </a>
+                </div>
+
+                <div class="row row-cols-1 row-cols-md-3 g-4">
+                  @foreach($relatedItems as $relProd)
+                    <x-product-card :product="$relProd" />
+                  @endforeach
+                </div>
+              </div>
+            @endif
 
             {{-- Lightbox Modal --}}
             <div class="modal fade" id="imageLightboxModal" tabindex="-1" aria-labelledby="imageLightboxModalLabel" aria-hidden="true" data-bs-backdrop="true">

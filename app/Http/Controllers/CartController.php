@@ -55,11 +55,12 @@ class CartController extends Controller
 
     public function update(Request $request)
     {
-        $result = $this->cart->updateItem(
-            trim((string) $request->input('id', '')),
-            trim((string) $request->input('title', '')),
-            (int) $request->input('quantity', 1)
-        );
+        $id = trim((string) $request->input('id', ''));
+        $title = trim((string) $request->input('title', ''));
+        $rawQty = (int) $request->input('quantity', 1);
+        $clampedQty = max(1, min(self::MAX_ITEM_QUANTITY, $rawQty));
+
+        $result = $this->cart->updateItem($id, $title, $clampedQty);
 
         if ($request->ajax() || $request->wantsJson()) {
             $total = $result['total'];
@@ -67,7 +68,8 @@ class CartController extends Controller
 
             return response()->json([
                 'success' => true,
-                'cart' => $result['cart'],
+                'cart' => $this->toPublicCart($result['cart']),
+                'quantity' => $clampedQty,
                 'total' => $total,
                 'totalFormatted' => $total > 0 ? 'Rp '.number_format($total, 0, ',', '.') : 'Rp 0',
                 'itemSubtotal' => $itemSubtotal > 0 ? 'Rp '.number_format($itemSubtotal, 0, ',', '.') : 'Est. Penawaran',
@@ -90,7 +92,7 @@ class CartController extends Controller
 
             return response()->json([
                 'success' => true,
-                'cart' => $result['cart'],
+                'cart' => $this->toPublicCart($result['cart']),
                 'total' => $total,
                 'totalFormatted' => $total > 0 ? 'Rp '.number_format($total, 0, ',', '.') : 'Rp 0',
                 'cartCount' => $result['cartCount'],
@@ -107,9 +109,6 @@ class CartController extends Controller
         return redirect()->route('cart.index')->with('success', 'Keranjang belanja telah dikosongkan.');
     }
 
-    /**
-     * Restore items from client-side backup (e.g. after expired session).
-     */
     public function restore(Request $request)
     {
         $items = $request->input('items', []);
@@ -137,5 +136,14 @@ class CartController extends Controller
         }
 
         return redirect()->route('cart.index')->with('success', "Berhasil memulihkan {$result['restoredCount']} item ke keranjang.");
+    }
+
+    private function toPublicCart(array $cart): array
+    {
+        return array_map(function (array $row): array {
+            unset($row['stock']);
+
+            return $row;
+        }, $cart);
     }
 }
