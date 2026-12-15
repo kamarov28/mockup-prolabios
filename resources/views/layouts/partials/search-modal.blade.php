@@ -11,10 +11,10 @@
     </button>
 
     <div class="search-modal-header">
-      <form action="{{ url('/produk') }}" method="GET" class="search-modal-form w-100" role="search">
+      <form action="{{ route('produk.index') }}#catalog-section" method="GET" class="search-modal-form w-100" role="search">
         <div class="search-input-box">
           <i data-lucide="search" class="search-modal-icon"></i>
-          <input type="search" name="q" id="search-overlay-input" placeholder="{{ __('Cari produk, reagen, atau kode katalog...') }}" autocomplete="off" enterkeyhint="search">
+          <input type="search" name="search" id="search-overlay-input" placeholder="{{ __('Cari produk, reagen, atau kode katalog...') }}" autocomplete="off" enterkeyhint="search">
           <kbd class="search-modal-kbd d-none d-sm-inline-flex">ESC</kbd>
         </div>
       </form>
@@ -24,7 +24,7 @@
       <div class="search-section-label">{{ __('Rekomendasi Pencarian') }}</div>
       <div class="search-suggestions mb-0">
         @foreach($searchSuggestions ?? ['Agar', 'Broth', 'Pipette', 'Bactobank', 'Sampler', 'Endotoxin', 'Petriswiss'] as $tag)
-          <a href="{{ url('/produk?q=' . urlencode($tag)) }}" class="suggestion-tag"><i data-lucide="arrow-up-right" class="me-1 opacity-50"></i>{{ $tag }}</a>
+          <a href="{{ route('produk.index', ['search' => $tag]) }}#catalog-section" class="suggestion-tag"><i data-lucide="arrow-up-right" class="me-1 opacity-50"></i>{{ $tag }}</a>
         @endforeach
       </div>
     </div>

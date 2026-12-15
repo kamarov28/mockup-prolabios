@@ -9,10 +9,13 @@ class SectorService
 {
     public function getSectors(): array
     {
-        return Cache::remember('sectors_list_v2', 3600, function () {
+        $locale = app()->getLocale() ?: 'id';
+        $cacheKey = "sectors_list_v2_{$locale}";
+
+        return Cache::remember($cacheKey, 3600, function () use ($locale) {
             return Sector::orderBy('name')
                 ->get()
-                ->map(fn (Sector $s) => $this->toArray($s))
+                ->map(fn (Sector $s) => $this->toArray($s, $locale))
                 ->toArray();
         });
     }
@@ -21,7 +24,14 @@ class SectorService
     {
         $sector = Sector::find($id);
 
-        return $sector ? $this->toArray($sector) : null;
+        return $sector ? $this->toArray($sector, 'id', true) : null;
+    }
+
+    public function clearCache(): void
+    {
+        Cache::forget('sectors_list_v2');
+        Cache::forget('sectors_list_v2_id');
+        Cache::forget('sectors_list_v2_en');
     }
 
     public function addSector(array $sector): bool
@@ -35,7 +45,7 @@ class SectorService
             'image' => $sector['image'] ?? null,
         ]);
 
-        Cache::forget('sectors_list_v2');
+        $this->clearCache();
 
         return true;
     }
@@ -55,7 +65,7 @@ class SectorService
             'image' => $updatedSector['image'] ?? null,
         ]);
 
-        Cache::forget('sectors_list_v2');
+        $this->clearCache();
 
         return true;
     }
@@ -68,22 +78,42 @@ class SectorService
         }
 
         $deleted = $sector->delete();
-        Cache::forget('sectors_list_v2');
+        $this->clearCache();
 
         return (bool) $deleted;
     }
 
-    private function toArray(Sector $sector): array
+    private function toArray(Sector $sector, string $locale = 'id', bool $rawForEdit = false): array
     {
-        $desc = $sector->description;
-        if (is_string($desc)) {
-            $desc = json_decode($desc, true) ?? [];
+        $rawDesc = $sector->description;
+        if (is_string($rawDesc)) {
+            $rawDesc = json_decode($rawDesc, true) ?? [];
+        }
+        $rawDesc = is_array($rawDesc) ? $rawDesc : [];
+
+        $name = $sector->name;
+        $desc = $rawDesc;
+
+        if (! $rawForEdit && $locale === 'en') {
+            $enTrans = is_array($sector->translations['en'] ?? null) ? $sector->translations['en'] : [];
+            if (! empty($enTrans['name'])) {
+                $name = $enTrans['name'];
+            }
+            if (! empty($enTrans['description'])) {
+                $enDesc = is_string($enTrans['description'])
+                    ? (json_decode($enTrans['description'], true) ?? array_filter(array_map('trim', explode("\n", $enTrans['description']))))
+                    : $enTrans['description'];
+                if (is_array($enDesc) && count($enDesc) > 0) {
+                    $desc = array_values($enDesc);
+                }
+            }
         }
 
         return [
             'id' => $sector->id,
-            'name' => $sector->name,
-            'description' => is_array($desc) ? $desc : [],
+            'name' => $name,
+            'description' => $desc,
+            'translations' => $sector->translations ?? [],
             'image' => $sector->image,
             'created_at' => optional($sector->created_at)?->toDateTimeString(),
             'updated_at' => optional($sector->updated_at)?->toDateTimeString(),

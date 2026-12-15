@@ -19,8 +19,6 @@
 
         <!-- Sidebar (Left, Order 1 on Desktop to browse sectors easily, Order 2 on Mobile/Tablet) -->
         <div class="col-12 col-lg-4 order-2 order-lg-1" id="sektor-sidebar">
-          {{-- $activeSector is passed from PageController::sektor() --}}
-
           <!-- Sector Selector Card -->
           <div class="card p-4 mb-4">
             <h3 class="profil-sidebar-title mb-3">
@@ -30,7 +28,7 @@
               @if(isset($sectors) && count($sectors) > 0)
                 @foreach($sectors as $sec)
                   <a href="{{ url('/sektor') }}?s={{ $sec['id'] }}#sektor-nav"
-                     class="layanan-sidebar-link d-flex align-items-center {{ $activeSector == $sec['id'] ? 'is-active' : '' }}"
+                     class="layanan-sidebar-link d-flex align-items-center js-sector-switch-link {{ $activeSector == $sec['id'] ? 'is-active' : '' }}"
                      data-sector-id="{{ $sec['id'] }}">
                     <span>{{ $sec['name'] }}</span>
                   </a>
@@ -67,7 +65,7 @@
               <div class="d-flex align-items-center gap-2 overflow-x-auto pb-2 mobile-pill-scroll">
                 @foreach($sectors as $sec)
                   <a href="{{ url('/sektor') }}?s={{ $sec['id'] }}#sektor-nav"
-                     class="sektor-pill-link nb-btn {{ $activeSector == $sec['id'] ? 'nb-btn-primary is-active' : 'nb-btn-ghost' }} text-nowrap py-2 px-3"
+                     class="sektor-pill-link js-sector-switch-link nb-btn {{ $activeSector == $sec['id'] ? 'nb-btn-primary is-active' : 'nb-btn-ghost' }} text-nowrap py-2 px-3"
                      style="font-size: 0.82rem; border-radius: 20px; flex-shrink: 0;"
                      data-sector-id="{{ $sec['id'] }}">
                     {{ $sec['name'] }}
@@ -95,7 +93,7 @@
             $descriptionParagraphs = $currentData['description'] ?? [];
             if (empty($descriptionParagraphs)) {
                 $descriptionParagraphs = [
-                    "Kami menyediakan berbagai solusi mutakhir untuk mendukung aktivitas dan pengujian di sektor <strong>" . ($currentData['name'] ?? '') . "</strong>. Seluruh produk kami dikembangkan dengan standar kualitas tertinggi guna menjamin keandalan, akurasi, dan kepatuhan terhadap standar industri terkini.",
+                    "Kami menyediakan berbagai solusi mutakhir untuk mendukung aktivitas dan pengujian di sektor <strong>" . e($currentData['name'] ?? '') . "</strong>. Seluruh produk kami dikembangkan dengan standar kualitas tertinggi guna menjamin keandalan, akurasi, dan kepatuhan terhadap standar industri terkini.",
                     "Jelajahi rangkaian produk spesifik yang kami tawarkan, mulai dari reagen, instrumen analitik, hingga media kultur yang dirancang khusus untuk memenuhi kebutuhan pengujian harian laboratorium maupun lini produksi Anda."
                 ];
             }
@@ -114,8 +112,6 @@
               <div class="profil-hero-img mb-4">
                 <img src="{{ $currentImage }}" alt="{{ $currentData['name'] }} Sector" class="w-100" width="800" height="450" style="aspect-ratio: 16/9; width: 100%; height: auto; object-fit: cover; display: block; max-height: 440px;" loading="lazy" decoding="async">
               </div>
-
-
 
               <h2 class="profil-section-title mb-3">{{ $currentData['name'] }}</h2>
               @foreach($descriptionParagraphs as $desc)
@@ -148,13 +144,14 @@
               </div>
 
               <div class="table-responsive sektor-table-card" id="sektor-product-table-wrap">
-                <table class="table custom-table align-middle mb-0" style="min-width: 650px;">
+                <table class="table custom-table align-middle mb-0" style="min-width: 720px;">
                   <thead>
                     <tr>
-                      <th class="table-col-catalog" style="width: 17%;">{{ __('Katalog') }}</th>
-                      <th style="width: 38%;">{{ __('Produk') }}</th>
-                      <th style="width: 18%;">{{ __('Prinsipal') }}</th>
-                      <th style="width: 27%;">{{ __('Aplikasi & Fungsi') }}</th>
+                      <th class="table-col-catalog" style="width: 15%;">{{ __('Katalog') }}</th>
+                      <th style="width: 34%;">{{ __('Produk') }}</th>
+                      <th style="width: 17%;">{{ __('Prinsipal') }}</th>
+                      <th style="width: 22%;">{{ __('Aplikasi & Fungsi') }}</th>
+                      <th class="text-end" style="width: 12%;">{{ __('Aksi') }}</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -165,9 +162,9 @@
                         <tr>
                           <td class="table-col-catalog">
                             @if(!empty($prod['catalog']))
-                              <span class="catalog-code-text">CAT. {{ $prod['catalog'] }}</span>
+                              <span class="product-cat-code" title="Klik untuk menyalin">CAT. {{ $prod['catalog'] }}</span>
                             @else
-                              <span class="text-muted small">—</span>
+                              <span class="text-muted small">&mdash;</span>
                             @endif
                           </td>
                           <td>
@@ -178,22 +175,42 @@
                           <td>
                             @if(!empty($prod->principal) && !empty($prod->principal->logo))
                               <div class="table-principal-logo" title="Prinsipal: {{ $prod->principal->name }}">
-                                <img src="{{ str_starts_with($prod->principal->logo, 'http') || str_starts_with($prod->principal->logo, '/') ? $prod->principal->logo : asset('storage/' . $prod->principal->logo) }}"
-                                     alt="Logo {{ $prod->principal->name }}"
-                                     loading="lazy"
-                                     data-hide-parent-on-error="1">
+                                <a href="{{ route('produk.index', ['principal' => $prod->principal->slug]) }}#catalog-section" class="d-inline-block text-decoration-none">
+                                  <img src="{{ str_starts_with($prod->principal->logo, 'http') || str_starts_with($prod->principal->logo, '/') ? $prod->principal->logo : asset('storage/' . $prod->principal->logo) }}"
+                                       alt="Logo {{ $prod->principal->name }}"
+                                       loading="lazy"
+                                       data-hide-parent-on-error="1">
+                                </a>
                               </div>
                             @elseif(!empty($prod->principal))
-                              <span class="fw-semibold text-secondary small">{{ $prod->principal->name }}</span>
+                              <a href="{{ route('produk.index', ['principal' => $prod->principal->slug]) }}#catalog-section" class="fw-semibold text-secondary small text-decoration-none">
+                                {{ $prod->principal->name }}
+                              </a>
                             @else
-                              <span class="text-muted small">—</span>
+                              <span class="text-muted small">&mdash;</span>
                             @endif
                           </td>
-                          <td style="color: var(--nb-muted); font-size: 0.88rem; line-height: 1.5;">
+                          <td style="color: var(--nb-muted); font-size: 0.86rem; line-height: 1.5;">
                             @php
                               $descText = trim(strip_tags(html_entity_decode($prod['description'] ?? '')));
                             @endphp
-                            {{ $descText ? Str::limit($descText, 120) : 'Instrumen dan reagen pendukung pengujian laboratorium.' }}
+                            {{ $descText ? Str::limit($descText, 100) : 'Instrumen dan reagen pendukung pengujian laboratorium.' }}
+                          </td>
+                          <td class="text-end">
+                            <div class="d-inline-flex align-items-center gap-1">
+                              <form action="{{ route('cart.add') }}" method="POST" class="m-0 d-inline-flex">
+                                @csrf
+                                <input type="hidden" name="id" value="{{ $prod['id'] ?? '' }}">
+                                <input type="hidden" name="title" value="{{ $prod['title'] }}">
+                                <input type="hidden" name="quantity" value="1">
+                                <button type="submit" class="nb-btn nb-btn-primary table-rfq-btn" title="Tambahkan ke Pengajuan Penawaran">
+                                  <i data-lucide="plus"></i><span>RFQ</span>
+                                </button>
+                              </form>
+                              <a href="{{ product_url($prod) }}" class="nb-btn nb-btn-ghost table-detail-btn text-decoration-none" title="Lihat Spesifikasi Lengkap" aria-label="Lihat Spesifikasi Lengkap">
+                                <i data-lucide="arrow-right"></i>
+                              </a>
+                            </div>
                           </td>
                         </tr>
                       @endforeach
@@ -257,4 +274,78 @@
       </div>
     </div>
   </section>
+
+  <script @nonce>
+    (function () {
+      if (window.__prolabiosSektorAjaxBound) return;
+      window.__prolabiosSektorAjaxBound = true;
+
+      let activeController = null;
+
+      async function loadSectorPage(targetUrl, pushHistory = true) {
+        const navContainer = document.getElementById('sektor-nav');
+        if (!navContainer) {
+          window.location.href = targetUrl;
+          return;
+        }
+
+        if (activeController) activeController.abort();
+        activeController = new AbortController();
+
+        const mainPanel = document.getElementById('sektor-main');
+        if (mainPanel) {
+          mainPanel.style.opacity = '0.55';
+          mainPanel.style.transition = 'opacity 0.18s ease';
+        }
+
+        try {
+          const res = await fetch(targetUrl, {
+            signal: activeController.signal,
+            headers: { 'X-Requested-With': 'XMLHttpRequest', 'Accept': 'text/html' }
+          });
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+
+          const html = await res.text();
+          const doc = new DOMParser().parseFromString(html, 'text/html');
+          const nextNav = doc.getElementById('sektor-nav');
+
+          if (nextNav) {
+            navContainer.innerHTML = nextNav.innerHTML;
+            if (window.lucide && window.lucide.createIcons) {
+              window.lucide.createIcons();
+            }
+            if (typeof window.initScrollAnimations === 'function') {
+              window.initScrollAnimations();
+            }
+            if (pushHistory) {
+              const cleanUrl = targetUrl.split('#')[0];
+              window.history.pushState({ url: cleanUrl }, '', cleanUrl);
+            }
+            navContainer.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          } else {
+            window.location.href = targetUrl;
+          }
+        } catch (err) {
+          if (err.name === 'AbortError') return;
+          window.location.href = targetUrl;
+        }
+      }
+
+      document.addEventListener('click', function (e) {
+        const link = e.target.closest('#sektor-nav .js-sector-switch-link, #sektor-nav .pagination a');
+        if (!link) return;
+        const href = link.getAttribute('href');
+        if (!href || href.startsWith('#')) return;
+
+        e.preventDefault();
+        loadSectorPage(link.href, true);
+      });
+
+      window.addEventListener('popstate', function () {
+        if (window.location.pathname.startsWith('/sektor')) {
+          loadSectorPage(window.location.href, false);
+        }
+      });
+    })();
+  </script>
 @endsection

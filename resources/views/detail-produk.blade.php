@@ -91,26 +91,26 @@
                     <span class="product-cat-code">CAT. {{ $product['catalog'] }}</span>
                   @endif
                   @if(!empty($product['category']))
-                    <span class="text-muted small">Â·</span>
+                    <span class="text-muted small">Ã‚Â·</span>
                     <a href="{{ !empty($product->principal) ? route('produk.index', ['principal' => $product->principal->slug, 'category' => $product['category']]) . '#catalog-section' : route('produk.index', ['search' => str_replace('-', ' ', (string) $product['category'])]) . '#catalog-section' }}" class="text-muted small text-capitalize text-decoration-none" title="Filter kategori {{ $product['category'] }}">
                       {{ str_replace('-', ' ', $product['category']) }}
                     </a>
                   @endif
                   @if(isset($product->sectors) && $product->sectors->isNotEmpty())
                     @foreach($product->sectors as $sec)
-                      <span class="text-muted small">Â·</span>
+                      <span class="text-muted small">Ã‚Â·</span>
                       <a href="{{ url('/sektor?s=' . $sec->id) }}" class="text-muted small text-decoration-none" title="Lihat solusi sektor {{ $sec->name }}">
                         {{ $sec->name }}
                       </a>
                     @endforeach
                   @elseif(!empty($product['sector']))
-                    <span class="text-muted small">Â·</span>
+                    <span class="text-muted small">Ã‚Â·</span>
                     <a href="{{ url('/sektor?s=' . \Illuminate\Support\Str::slug($product['sector'])) }}" class="text-muted small text-decoration-none" title="Lihat solusi sektor {{ $product['sector'] }}">
                       {{ $product['sector'] }}
                     </a>
                   @endif
                   @if(!empty($product->principal))
-                    <span class="text-muted small">Â·</span>
+                    <span class="text-muted small">Ã‚Â·</span>
                     <a href="{{ url('/produk?principal=' . urlencode($product->principal->name)) }}#catalog-section" class="text-dark small fw-semibold text-decoration-none" title="Lihat produk {{ $product->principal->name }}">
                       {{ $product->principal->name }}
                     </a>
@@ -149,7 +149,7 @@
             <div class="row g-5">
               <div class="col-md-5">
                 <div class="detail-product-img-wrap" data-bs-toggle="modal" data-bs-target="#imageLightboxModal" title="{{ __('Klik untuk memperbesar gambar') }}">
-                  <img id="main-product-image" src="{{ $mainImage }}" alt="{{ $product['title'] }} â€” Instrumen & Reagen Laboratorium" class="detail-product-img" width="500" height="350" fetchpriority="high" decoding="async" data-fallback-src="{{ asset('images/placeholder.svg') }}">
+                  <img id="main-product-image" src="{{ $mainImage }}" alt="{{ $product['title'] }} Ã¢â‚¬â€ Instrumen & Reagen Laboratorium" class="detail-product-img" width="500" height="350" fetchpriority="high" decoding="async" data-fallback-src="{{ asset('images/placeholder.svg') }}">
                 </div>
                 @if(count($allImages) > 1)
                   <div class="d-flex gap-2 mt-3 flex-wrap product-gallery-thumbs">
@@ -192,15 +192,15 @@
 
                     @php
                       $catDisplay = $product->categoryRelation?->name
-                        ?? (!empty($product['category']) ? ucwords(str_replace('-', ' ', (string) $product['category'])) : 'â€”');
+                        ?? (!empty($product['category']) ? ucwords(str_replace('-', ' ', (string) $product['category'])) : 'Ã¢â‚¬â€');
                       $subCatDisplay = $product->subCategoryRelation?->name
-                        ?? (!empty($product['sub_category']) ? ucwords(str_replace('-', ' ', (string) $product['sub_category'])) : 'â€”');
+                        ?? (!empty($product['sub_category']) ? ucwords(str_replace('-', ' ', (string) $product['sub_category'])) : 'Ã¢â‚¬â€');
                       $sectorDisplay = (isset($product->sectors) && $product->sectors->isNotEmpty())
                         ? $product->sectors->pluck('name')->implode(', ')
-                        : (!empty($product['sector']) ? ucwords(str_replace('-', ' ', (string) $product['sector'])) : 'â€”');
-                      $packagingDisplay = !empty($product['packaging']) ? $product['packaging'] : ($product->packaging ?? 'â€”');
-                      $functionDisplay = !empty($product['function']) ? $product['function'] : ($product->function ?? 'â€”');
-                      $refMethodDisplay = !empty($product['reference_method']) ? $product['reference_method'] : ($product->reference_method ?? 'â€”');
+                        : (!empty($product['sector']) ? ucwords(str_replace('-', ' ', (string) $product['sector'])) : 'Ã¢â‚¬â€');
+                      $packagingDisplay = !empty($product['packaging']) ? $product['packaging'] : ($product->packaging ?? 'Ã¢â‚¬â€');
+                      $functionDisplay = !empty($product['function']) ? $product['function'] : ($product->function ?? 'Ã¢â‚¬â€');
+                      $refMethodDisplay = !empty($product['reference_method']) ? $product['reference_method'] : ($product->reference_method ?? 'Ã¢â‚¬â€');
                     @endphp
 
                     {{-- Spesifikasi Teknis Produk (2 Kolom, 6 Baris) --}}
@@ -235,7 +235,7 @@
                               @elseif(!empty($product['sector']))
                                 <a href="{{ url('/sektor?s=' . \Illuminate\Support\Str::slug($product['sector'])) }}" class="text-decoration-underline text-dark" title="Jelajahi solusi sektor {{ $product['sector'] }}">{{ ucwords(str_replace('-', ' ', (string) $product['sector'])) }}</a>
                               @else
-                                â€”
+                                Ã¢â‚¬â€
                               @endif
                             </td>
                           </tr>
@@ -284,10 +284,10 @@
                     <input type="hidden" name="id" value="{{ $product['id'] ?? $product->id ?? '' }}">
                     <input type="hidden" name="title" value="{{ $product['title'] ?? $product->title ?? '' }}">
 
-                    <div class="d-flex flex-wrap align-items-end gap-2 gap-sm-3">
-                      <div>
-                        <label class="d-block text-uppercase fw-bold mb-2 detail-qty-label" style="font-size: 0.72rem; color: var(--nb-muted);">{{ __('Jumlah Unit') }}</label>
-                        <div class="nb-stepper-wrap">
+                    <div>
+                      <label for="qty-input" class="d-block text-uppercase fw-bold mb-2 detail-qty-label" style="font-size: 0.72rem; color: var(--nb-muted);">{{ __('Jumlah Unit') }}</label>
+                      <div class="d-flex flex-wrap align-items-center gap-2 gap-sm-3">
+                        <div class="nb-stepper-wrap flex-shrink-0">
                           <button type="button" class="nb-stepper-btn" data-step="-1" data-step-action="stepQty" aria-label="{{ __('Kurangi jumlah unit') }}">
                             <i data-lucide="minus"></i>
                           </button>
@@ -296,24 +296,26 @@
                             <i data-lucide="plus"></i>
                           </button>
                         </div>
+
+                        <div class="nb-rfq-actions d-inline-flex flex-wrap align-items-center gap-2 flex-grow-1">
+                          <button type="submit" class="nb-btn nb-btn-primary justify-content-center flex-grow-1 px-4 detail-add-btn" style="height: 48px; font-weight: 600;" aria-label="Tambah {{ $product['title'] }} ke keranjang penawaran" title="{{ __('Tambah ke Keranjang Penawaran') }}">
+                            <i data-lucide="shopping-cart"></i>
+                            <span>{{ __('Tambah ke Keranjang') }}</span>
+                          </button>
+
+                          <a href="tel:{{ preg_replace('/[^0-9+]/', '', $siteSettings['contact_phone_marketing'] ?? '02138741447') }}" class="nb-btn nb-btn-ghost justify-content-center px-3 px-sm-4 detail-wa-btn" style="height: 48px; font-weight: 600;" title="{{ __('Hubungi Telepon Kantor') }}">
+                            <i data-lucide="phone"></i>
+                            <span>{{ __('Hubungi Kantor') }}</span>
+                          </a>
+                        </div>
                       </div>
-
-                      <button type="submit" class="nb-btn nb-btn-primary flex-grow-1 detail-add-btn" style="height: 48px; font-weight: 600;" aria-label="Tambah {{ $product['title'] }} ke keranjang penawaran" title="{{ __('Tambah ke Keranjang Penawaran') }}">
-                        <i data-lucide="shopping-cart" class="me-2"></i>
-                        <span class="d-none d-xxl-inline">{{ __('Tambah ke Keranjang Penawaran') }}</span>
-                        <span class="d-inline d-xxl-none">Tambah ke RFQ</span>
-                      </button>
-
-                      <a href="tel:{{ preg_replace('/[^0-9+]/', '', $siteSettings['contact_phone_marketing'] ?? '02138741447') }}" class="nb-btn nb-btn-ghost detail-wa-btn" style="height: 48px; font-weight: 600;" title="{{ __('Hubungi Telepon Kantor') }}">
-                        <i data-lucide="phone" class="me-1"></i> {{ __('Hubungi Kantor') }}
-                      </a>
                     </div>
                   </form>
 
                   {{-- 4. Subtle SLA Trust Micro-copy --}}
                   <div class="d-flex align-items-center gap-2 text-muted small pt-1" style="font-size: 0.8rem;">
                     <i data-lucide="shield-check" class="text-success flex-shrink-0" style="width: 15px; height: 15px;"></i>
-                    <span>{{ __('Surat Penawaran Harga (SPH) resmi & konfirmasi lot diterbitkan sales dalam 1â€“2 jam kerja.') }}</span>
+                    <span>Surat Penawaran Harga (SPH) resmi &amp; konfirmasi lot diterbitkan sales dalam 1&ndash;2 jam kerja.</span>
                   </div>
 
                   {{-- 5. Navigation Links --}}

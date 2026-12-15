@@ -44,7 +44,7 @@ class Sector extends Model
 
     protected static function booted(): void
     {
-        $clear = fn () => Cache::forget('sectors_list_v2');
+        $clear = function () { Cache::forget('sectors_list_v2'); Cache::forget('sectors_list_v2_id'); Cache::forget('sectors_list_v2_en'); };
         static::saved($clear);
         static::updated(function (Sector $sector) {
             if ($sector->wasChanged('image')) {
