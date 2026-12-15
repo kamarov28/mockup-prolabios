@@ -40,9 +40,19 @@ export function initContactForm() {
 
   const urlParams = new URLSearchParams(window.location.search);
   const subjekParam = urlParams.get('subjek');
+  const pesanParam = urlParams.get('pesan');
   if (subjekParam) {
     const subjekSelect = document.getElementById('subjek');
     if (subjekSelect) subjekSelect.value = subjekParam;
+  }
+  if (pesanParam) {
+    const pesanInput = document.getElementById('pesan');
+    if (pesanInput && !pesanInput.value) {
+      pesanInput.value = pesanParam;
+    }
+  }
+  if (subjekParam || pesanParam) {
+    form.scrollIntoView({ behavior: 'smooth', block: 'center' });
   }
 
   form.addEventListener('submit', async function (event) {
@@ -113,7 +123,18 @@ export function initContactForm() {
             success.scrollIntoView({ behavior: 'smooth', block: 'center' });
           }
         } else {
-          showToast(data.message || 'Gagal mengirim pesan.', 'warning');
+          let errMsg = data.message || 'Gagal mengirim pesan.';
+          if (data.errors && typeof data.errors === 'object') {
+            const firstKey = Object.keys(data.errors)[0];
+            if (firstKey && Array.isArray(data.errors[firstKey]) && data.errors[firstKey][0]) {
+              errMsg = data.errors[firstKey][0];
+            }
+            Object.keys(data.errors).forEach(function (fieldName) {
+              const el = form.querySelector(`[name="${fieldName}"]`);
+              if (el) el.classList.add('has-error');
+            });
+          }
+          showToast(errMsg, 'warning');
           submitBtn.disabled = false;
           submitBtn.innerHTML = originalBtnText;
         }

@@ -15,7 +15,7 @@
       <div class="row g-4">
         <!-- Nomor Telepon Resmi Kantor (Sesuai Kebijakan Komunikasi Korporat) -->
         <div class="col-md-6">
-          <label for="contact_phone_marketing" class="admin-form-label mb-2">Telepon Kantor â€” Head Office &amp; Marketing</label>
+          <label for="contact_phone_marketing" class="admin-form-label mb-2">Telepon Kantor — Head Office &amp; Marketing</label>
           <div class="input-group">
             <span class="input-group-text"><i data-lucide="phone"></i></span>
             <input type="text" class="form-control @error('contact_phone_marketing') is-invalid @enderror" id="contact_phone_marketing" name="contact_phone_marketing" value="{{ old('contact_phone_marketing', $homeData['contact_phone_marketing'] ?? '021-3874-1447') }}" required>
@@ -25,7 +25,7 @@
         </div>
 
         <div class="col-md-6">
-          <label for="contact_phone_finance" class="admin-form-label mb-2">Telepon Kantor â€” Finance &amp; Gudang Operasional</label>
+          <label for="contact_phone_finance" class="admin-form-label mb-2">Telepon Kantor — Finance &amp; Gudang Operasional</label>
           <div class="input-group">
             <span class="input-group-text"><i data-lucide="building"></i></span>
             <input type="text" class="form-control @error('contact_phone_finance') is-invalid @enderror" id="contact_phone_finance" name="contact_phone_finance" value="{{ old('contact_phone_finance', $homeData['contact_phone_finance'] ?? '021-8792-9433') }}" required>

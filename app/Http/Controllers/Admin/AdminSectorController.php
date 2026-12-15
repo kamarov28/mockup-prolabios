@@ -146,8 +146,8 @@ class AdminSectorController extends Controller
     public function bulkDestroy(Request $request)
     {
         $validated = $request->validate([
-            'ids' => 'required|array|min:1',
-            'ids.*' => 'string',
+            'ids' => 'required|array|min:1|max:100',
+            'ids.*' => 'string|exists:sectors,id',
         ]);
 
         $ids = $validated['ids'];

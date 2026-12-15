@@ -38,13 +38,12 @@
             <div class="kontak-info-icon"><i data-lucide="mail"></i></div>
             <h3 class="kontak-info-title">{{ __('Email Resmi') }}</h3>
             <a href="mailto:{{ $siteSettings['contact_email'] ?? 'marketing@prolabios.com' }}" class="kontak-info-link">{{ $siteSettings['contact_email'] ?? 'marketing@prolabios.com' }}</a>
-            <a href="mailto:sandi@prolabios.com" class="kontak-info-link">sandi@prolabios.com</a>
           </div>
 
           <div class="kontak-info-block">
             <div class="kontak-info-icon"><i data-lucide="clock"></i></div>
             <h3 class="kontak-info-title">{{ __('Jam Operasional') }}</h3>
-            <p class="profil-body-text mb-0">{{ $siteSettings['operational_hours'] ?? 'Senin – Jumat: 08.00 – 17.00 WIB' }}</p>
+            <p class="profil-body-text mb-0">{{ $siteSettings['operational_hours'] ?? 'Senin &ndash; Jumat: 08.00 &ndash; 17.00 WIB' }}</p>
           </div>
 
         </div>

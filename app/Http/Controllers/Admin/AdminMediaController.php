@@ -40,6 +40,11 @@ class AdminMediaController extends Controller
             ], 422);
         }
 
+        \App\Services\System\AuditLogger::log('media.upload', 'Media', null, [
+            'path' => $path,
+            'watermark' => $applyWatermark,
+        ]);
+
         return response()->json([
             'url' => $path,
         ]);

@@ -39,7 +39,7 @@ class AdminAnalyticsController extends Controller
     public function uploadCredentials(Request $request, GoogleAnalyticsService $analytics): RedirectResponse
     {
         $request->validate([
-            'credentials_file' => 'required|file|extensions:json|max:512',
+            'credentials_file' => 'required|file|extensions:json|mimetypes:application/json,text/plain|max:512',
         ], [
             'credentials_file.required' => 'Pilih file JSON kredensial Google Service Account.',
             'credentials_file.extensions' => 'File harus berupa format .json.',

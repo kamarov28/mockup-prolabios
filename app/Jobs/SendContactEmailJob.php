@@ -59,7 +59,16 @@ class SendContactEmailJob implements ShouldQueue
                 'inquiry_id' => $this->inquiryId,
             ]);
 
-            $recipient = config('contact.to_address', 'marketing@prolabios.com');
+            $dynamicEmail = null;
+            try {
+                $settings = app(\App\Services\Content\HomepageService::class)->getHomeData();
+                $dynamicEmail = $settings['contact_email'] ?? null;
+            } catch (\Throwable $ignore) {}
+
+            $recipient = (! empty($dynamicEmail) && filter_var($dynamicEmail, FILTER_VALIDATE_EMAIL))
+                ? $dynamicEmail
+                : config('contact.to_address', 'marketing@prolabios.com');
+
             if (empty($recipient) || ! filter_var($recipient, FILTER_VALIDATE_EMAIL)) {
                 throw new \Exception('Penerima email tidak valid atau belum dikonfigurasi.');
             }

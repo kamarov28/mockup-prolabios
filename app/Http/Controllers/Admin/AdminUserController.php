@@ -82,7 +82,7 @@ class AdminUserController extends Controller
 
     public function update(Request $request, int $id): RedirectResponse
     {
-        $user = User::findOrFail($id);
+        $user = User::where('is_admin', true)->findOrFail($id);
 
         $validated = $request->validate([
             'name' => ['required', 'string', 'max:255'],
@@ -132,7 +132,7 @@ class AdminUserController extends Controller
 
     public function destroy(int $id): RedirectResponse
     {
-        $user = User::findOrFail($id);
+        $user = User::where('is_admin', true)->findOrFail($id);
 
         // Security check: cannot delete own account
         if ($user->id === auth()->id()) {

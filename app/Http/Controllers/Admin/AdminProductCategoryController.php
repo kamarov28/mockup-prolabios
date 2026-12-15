@@ -239,6 +239,9 @@ class AdminProductCategoryController extends Controller
                 ->orderBy('name');
 
             if ($principalId !== null && $principalId !== '') {
+                if (! ctype_digit((string) $principalId)) {
+                    return response()->json([]);
+                }
                 $query->where(function ($q) use ($principalId) {
                     $q->where('principal_id', (int) $principalId)
                       ->orWhereNull('principal_id');

@@ -167,7 +167,11 @@ class AdminProductController extends Controller
 
             $createdProduct = $this->products->addProduct($product);
             if ($createdProduct) {
-                $createdProduct->syncTranslations($request->input('translations.en', []));
+                $enTrans = $request->input('translations.en', []);
+                if (is_array($enTrans) && isset($enTrans['description'])) {
+                    $enTrans['description'] = \App\Helpers\HtmlSanitizer::clean($enTrans['description']);
+                }
+                $createdProduct->syncTranslations(is_array($enTrans) ? $enTrans : []);
             }
 
             AuditLogger::log('product.create', 'Product', $createdProduct?->id, [
@@ -231,7 +235,11 @@ class AdminProductController extends Controller
 
         $this->products->updateProductById($id, $updatedProduct);
         if ($model = Product::find($id)) {
-            $model->syncTranslations($request->input('translations.en', []));
+            $enTrans = $request->input('translations.en', []);
+            if (is_array($enTrans) && isset($enTrans['description'])) {
+                $enTrans['description'] = \App\Helpers\HtmlSanitizer::clean($enTrans['description']);
+            }
+            $model->syncTranslations(is_array($enTrans) ? $enTrans : []);
         }
 
         AuditLogger::log('product.update', 'Product', $id, [
@@ -370,9 +378,10 @@ class AdminProductController extends Controller
     public function importExcel(Request $request, ProductImportService $importService)
     {
         $request->validate([
-            'excel_file' => 'required|file|max:10240',
+            'excel_file' => 'required|file|mimes:xlsx,xls,csv|max:10240',
         ], [
             'excel_file.required' => 'Pilih file Excel (.xlsx) atau CSV yang ingin diimpor.',
+            'excel_file.mimes' => 'Format file harus berupa Excel (.xlsx, .xls) atau CSV (.csv).',
             'excel_file.max' => 'Ukuran file maksimal 10MB.',
         ]);
 
@@ -418,7 +427,7 @@ class AdminProductController extends Controller
                 'trace' => $e->getTraceAsString(),
             ]);
 
-            return redirect()->back()->with('error', 'Gagal memproses file Excel: '.$e->getMessage());
+            return redirect()->back()->with('error', config('app.debug') ? 'Gagal memproses file Excel: '.$e->getMessage() : 'Gagal memproses file Excel. Pastikan format kolom sesuai template resmi.');
         }
     }
 }

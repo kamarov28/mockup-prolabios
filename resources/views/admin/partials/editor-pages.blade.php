@@ -105,7 +105,7 @@
                 <div class="row g-3 align-items-center">
                   <div class="col-md-5">
                     <div class="overflow-hidden" style="aspect-ratio: 16/9; background: #fff; border: 1px solid var(--color-border); border-radius: 8px;">
-                      <img src="{{ str_starts_with($profilImg, 'http') ? $profilImg : asset(ltrim($profilImg, '/')) }}" alt="Preview Gambar Profil" class="w-100 h-100" style="object-fit: cover;">
+                      <img src="{{ str_starts_with($profilImg, 'http') ? $profilImg : asset(ltrim($profilImg, '/')) }}" id="profil_hero_image_preview" id="profil_hero_image_preview" alt="Preview Gambar Profil" class="w-100 h-100" style="object-fit: cover;">
                     </div>
                   </div>
                   <div class="col-md-7">
@@ -236,7 +236,7 @@
                         <div class="row g-3 align-items-center">
                           <div class="col-md-5">
                             <div class="overflow-hidden" style="aspect-ratio: 16/9; background: #fff; border: 1px solid var(--color-border); border-radius: 8px;">
-                              <img src="{{ str_starts_with($sImgVal, 'http') ? $sImgVal : asset(ltrim($sImgVal, '/')) }}" alt="Preview {{ $sMeta['badge'] }}" class="w-100 h-100" style="object-fit: cover;">
+                              <img src="{{ str_starts_with($sImgVal, 'http') ? $sImgVal : asset(ltrim($sImgVal, '/')) }}" id="services_{{ $sCode }}_image_preview" id="services_{{ $sCode }}_image_preview" alt="Preview {{ $sMeta['badge'] }}" class="w-100 h-100" style="object-fit: cover;">
                             </div>
                           </div>
                           <div class="col-md-7">

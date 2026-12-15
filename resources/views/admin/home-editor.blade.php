@@ -16,10 +16,9 @@
   } elseif ($section === 'contacts') {
       $pageTitle = 'Pengaturan Kontak & Alamat';
   } elseif ($section === 'general') {
-    $pageTitle = 'Pengaturan Umum';
-} elseif ($section === 'translations') {
-    $pageTitle = 'Terjemahan Konten (ID & EN)';
       $pageTitle = 'Pengaturan Umum, Logo & SEO';
+  } elseif ($section === 'translations') {
+      $pageTitle = 'Terjemahan Konten (ID & EN)';
   } else {
       $pageTitle = 'Pengaturan & Editor Halaman Website';
   }
@@ -70,8 +69,11 @@
           <a href="{{ route('admin.home.edit', ['section' => 'contacts']) }}" class="admin-view-switcher-btn {{ $section === 'contacts' ? 'active' : '' }}" style="padding: 6px 14px; font-size: 0.78rem;">
             <i data-lucide="phone-outgoing" class="me-1"></i> <span>Kontak & Alamat</span>
           </a>
-<a href="{{ route('admin.home.edit', ['section' => 'general']) }}" class="admin-view-switcher-btn {{ $section === 'general' ? 'active' : '' }}" style="padding: 6px 14px; font-size: 0.78rem;">
-            <i data-lucide="settings" class="me-1"></i> <span>Umum & SEO</span>
+          <a href="{{ route('admin.home.edit', ['section' => 'general']) }}" class="admin-view-switcher-btn {{ $section === 'general' ? 'active' : '' }}" style="padding: 6px 14px; font-size: 0.78rem;">
+            <i data-lucide="settings" class="me-1"></i> <span>Umum &amp; SEO</span>
+          </a>
+          <a href="{{ route('admin.home.edit', ['section' => 'translations']) }}" class="admin-view-switcher-btn {{ $section === 'translations' ? 'active' : '' }}" style="padding: 6px 14px; font-size: 0.78rem;">
+            <i data-lucide="book-open" class="me-1"></i> <span>Terjemahan</span>
           </a>
         </div>
       </div>
@@ -318,6 +320,12 @@
       @endif
 
       @if($section === 'pages')
+        bindPreviewListener('profil_hero_image_file', 'profil_hero_image_preview');
+        bindUrlListener('profil_hero_image_url', 'profil_hero_image_preview');
+        ['s1', 's2', 's3'].forEach(code => {
+          bindPreviewListener(`services_${code}_image_file`, `services_${code}_image_preview`);
+          bindUrlListener(`services_${code}_image_url`, `services_${code}_image_preview`);
+        });
         if (window.jQuery && $.fn.summernote) {
           $('.js-summernote-compact').summernote({
             placeholder: 'Tulis pengantar singkat halaman profil...',

@@ -167,7 +167,7 @@
   </button>
 
   <script @nonce>
-    // â”€â”€ Global Summernote Image Uploader (Defined immediately on window) â”€â”€
+    // -- Global Summernote Image Uploader (Defined immediately on window) --
     window.uploadSummernoteImage = function(file, editorElement, options = {}) {
       const token = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content');
       const formData = new FormData();
@@ -215,7 +215,7 @@
 
     document.addEventListener('DOMContentLoaded', function() {
       if (typeof Swal !== 'undefined') {
-        const Toast = Swal.mixin({
+        window.adminToast = Swal.mixin({
           toast: true,
           position: 'top-end',
           showConfirmButton: false,
@@ -228,10 +228,10 @@
         });
 
         @if(session('success'))
-          Toast.fire({ icon: 'success', title: @js(session('success')) });
+          if (window.adminToast) window.adminif (window.adminToast) window.adminToast.fire({ icon: 'success', title: @js(session('success')) });
         @endif
         @if(session('error'))
-          Toast.fire({ icon: 'error', title: @js(session('error')) });
+          if (window.adminToast) window.adminif (window.adminToast) window.adminToast.fire({ icon: 'error', title: @js(session('error')) });
         @endif
       }
 
@@ -269,7 +269,7 @@
       });
     });
 
-    // â”€â”€ Global Bulk Actions Handler â”€â”€
+    // -- Global Bulk Actions Handler --
     const selectAllCb = document.querySelector('.select-all-checkbox');
     const rowCbs = document.querySelectorAll('.row-checkbox');
     const bulkBar = document.getElementById('bulkActionBar');
@@ -384,9 +384,9 @@
         const url = copyBtn.getAttribute('data-url');
         if (url) {
           navigator.clipboard.writeText(url).then(() => {
-            Toast.fire({ icon: 'success', title: 'Tautan disalin!' });
+            if (window.adminToast) window.adminif (window.adminToast) window.adminToast.fire({ icon: 'success', title: 'Tautan disalin!' });
           }).catch(() => {
-            Toast.fire({ icon: 'error', title: 'Gagal menyalin.' });
+            if (window.adminToast) window.adminif (window.adminToast) window.adminToast.fire({ icon: 'error', title: 'Gagal menyalin.' });
           });
         }
       }

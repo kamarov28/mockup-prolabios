@@ -50,6 +50,11 @@ class AdminRfqController extends Controller
         $filename = 'rekap-rfq-prolabios-'.now()->format('Ymd-His').'.xlsx';
         $spreadsheet = $exportService->buildSpreadsheet($rfqs);
 
+        AuditLogger::log('rfq.export', 'Rfq', null, [
+            'count' => $rfqs->count(),
+            'filename' => $filename,
+        ]);
+
         return response()->streamDownload(function () use ($spreadsheet) {
             $writer = new Xlsx($spreadsheet);
             $writer->save('php://output');
