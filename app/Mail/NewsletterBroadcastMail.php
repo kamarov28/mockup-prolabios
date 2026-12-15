@@ -32,7 +32,7 @@ class NewsletterBroadcastMail extends Mailable
     public function headers(): Headers
     {
         if (empty($this->subscriber->unsubscribe_token) || $this->subscriber->unsubscribe_token === 'preview-token') {
-            return new Headers();
+            return new Headers;
         }
 
         $unsubUrl = route('newsletter.unsubscribe', ['token' => $this->subscriber->unsubscribe_token]);

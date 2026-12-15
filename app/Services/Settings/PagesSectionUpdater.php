@@ -52,7 +52,7 @@ class PagesSectionUpdater extends AbstractSettingsSection
         }
         foreach (array_merge($shortKeys, $textKeys, array_keys($rules)) as $rk) {
             if (! str_ends_with($rk, '_en') && ! str_ends_with($rk, '_url')) {
-                $rules[$rk . '_en'] = str_contains($rk, 'desc') || str_contains($rk, 'sub') || str_contains($rk, 'body') || str_contains($rk, 'notice')
+                $rules[$rk.'_en'] = str_contains($rk, 'desc') || str_contains($rk, 'sub') || str_contains($rk, 'body') || str_contains($rk, 'notice')
                     ? self::TEXT_RULE
                     : self::SHORT_TEXT_RULE;
             }
@@ -87,7 +87,7 @@ class PagesSectionUpdater extends AbstractSettingsSection
                 $val = trim((string) $request->input($key, ''));
                 $patch[$key] = $val !== '' ? $this->decodeText($val) : ($homeData[$key] ?? '');
             }
-            $enKey = $key . '_en';
+            $enKey = $key.'_en';
             if ($request->exists($enKey)) {
                 $patch[$enKey] = $this->decodeText(trim((string) $request->input($enKey, '')));
             }
@@ -101,7 +101,7 @@ class PagesSectionUpdater extends AbstractSettingsSection
                 $rawSub = trim((string) $request->input($subKey, ''));
                 $patch[$subKey] = $rawSub !== '' ? HtmlSanitizer::clean($this->decodeText($rawSub)) : ($homeData[$subKey] ?? '');
             }
-            $subEnKey = $subKey . '_en';
+            $subEnKey = $subKey.'_en';
             if ($request->exists($subEnKey)) {
                 $rawSubEn = trim((string) $request->input($subEnKey, ''));
                 $patch[$subEnKey] = $rawSubEn !== '' ? HtmlSanitizer::clean($this->decodeText($rawSubEn)) : '';
@@ -143,7 +143,7 @@ class PagesSectionUpdater extends AbstractSettingsSection
         $normalized = $this->decodeText($rawBody);
         if (! preg_match('/<(p|ul|ol|h[2-4]|div|blockquote)\b/i', $normalized)) {
             $paragraphs = array_filter(array_map('trim', preg_split('/\R{2,}/', $normalized)));
-            $normalized = implode("\n", array_map(fn ($p) => '<p>' . nl2br(e($p)) . '</p>', $paragraphs));
+            $normalized = implode("\n", array_map(fn ($p) => '<p>'.nl2br(e($p)).'</p>', $paragraphs));
         }
 
         return HtmlSanitizer::clean($normalized);

@@ -4,6 +4,7 @@ namespace App\Jobs;
 
 use App\Mail\ContactMail;
 use App\Models\ContactInquiry;
+use App\Services\Content\HomepageService;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Bus\Dispatchable;
@@ -61,9 +62,10 @@ class SendContactEmailJob implements ShouldQueue
 
             $dynamicEmail = null;
             try {
-                $settings = app(\App\Services\Content\HomepageService::class)->getHomeData();
+                $settings = app(HomepageService::class)->getHomepageData();
                 $dynamicEmail = $settings['contact_email'] ?? null;
-            } catch (\Throwable $ignore) {}
+            } catch (\Throwable $ignore) {
+            }
 
             $recipient = (! empty($dynamicEmail) && filter_var($dynamicEmail, FILTER_VALIDATE_EMAIL))
                 ? $dynamicEmail

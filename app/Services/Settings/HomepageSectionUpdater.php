@@ -113,7 +113,7 @@ class HomepageSectionUpdater extends AbstractSettingsSection
             }
         }
 
-        $patch['hero_images'] = array_values($updatedHeroSlides);
+        $patch['hero_images'] = $updatedHeroSlides;
 
         $patch['bento_title'] = $this->decodeText((string) $request->input('bento_title', $homeData['bento_title'] ?? ''));
         $patch['bento_subtitle'] = $request->input('bento_subtitle', $homeData['bento_subtitle'] ?? '');
@@ -202,7 +202,7 @@ class HomepageSectionUpdater extends AbstractSettingsSection
         $patch['cta_banner_btn_text'] = $request->input('cta_banner_btn_text', $homeData['cta_banner_btn_text'] ?? '');
         $patch['cta_banner_btn_url'] = $request->input('cta_banner_btn_url', $homeData['cta_banner_btn_url'] ?? '');
         foreach (['cta_banner_badge', 'cta_banner_title', 'cta_banner_sub', 'cta_banner_btn_text'] as $ctaBase) {
-            $enKey = $ctaBase . '_en';
+            $enKey = $ctaBase.'_en';
             if ($request->exists($enKey)) {
                 $patch[$enKey] = $this->decodeText(trim((string) $request->input($enKey, '')));
             }

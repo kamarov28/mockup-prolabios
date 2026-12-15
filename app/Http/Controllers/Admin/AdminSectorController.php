@@ -5,9 +5,10 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\StoreSectorRequest;
 use App\Http\Requests\UpdateSectorRequest;
-use App\Services\System\AuditLogger;
+use App\Models\Sector;
 use App\Services\Catalog\ProductService;
 use App\Services\Catalog\SectorService;
+use App\Services\System\AuditLogger;
 use App\Traits\HandlesImageUploads;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -61,7 +62,12 @@ class AdminSectorController extends Controller
         ];
 
         $this->sectors->addSector($sector);
-        if ($secModel = \App\Models\Sector::find($id)) { $enIn = $request->input('translations.en', []); if (isset($enIn['description'])) { $enIn['description'] = array_values(array_filter(array_map('trim', explode("\n", (string) $enIn['description'])))); } $secModel->syncTranslations($enIn); }
+        if ($secModel = Sector::find($id)) {
+            $enIn = $request->input('translations.en', []);
+            if (isset($enIn['description'])) {
+                $enIn['description'] = array_values(array_filter(array_map('trim', explode("\n", (string) $enIn['description']))));
+            } $secModel->syncTranslations($enIn);
+        }
 
         AuditLogger::log('sector.create', 'Sector', $id, [
             'name' => $sector['name'],
@@ -105,7 +111,12 @@ class AdminSectorController extends Controller
         ];
 
         $this->sectors->updateSector($id, $updatedSector);
-        if ($secModel = \App\Models\Sector::find($id)) { $enIn = $request->input('translations.en', []); if (isset($enIn['description'])) { $enIn['description'] = array_values(array_filter(array_map('trim', explode("\n", (string) $enIn['description'])))); } $secModel->syncTranslations($enIn); }
+        if ($secModel = Sector::find($id)) {
+            $enIn = $request->input('translations.en', []);
+            if (isset($enIn['description'])) {
+                $enIn['description'] = array_values(array_filter(array_map('trim', explode("\n", (string) $enIn['description']))));
+            } $secModel->syncTranslations($enIn);
+        }
 
         AuditLogger::log('sector.update', 'Sector', $id, [
             'old_name' => $oldName,

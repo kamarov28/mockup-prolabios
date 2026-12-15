@@ -2,7 +2,6 @@
 
 namespace App\Services\Analytics;
 
-use App\Services\Analytics\Ga4DataClient;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Cache;
 

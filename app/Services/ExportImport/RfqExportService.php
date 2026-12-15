@@ -92,9 +92,9 @@ class RfqExportService
             $statusColor = $rfq->status instanceof RfqStatus
                 ? $rfq->status->color()
                 : match ($rfq->status) {
-                    Rfq::STATUS_QUOTED => '0369A1',
-                    Rfq::STATUS_CONTACTED => 'D97706',
-                    Rfq::STATUS_CLOSED => '475569',
+                    RfqStatus::Quoted->value => '0369A1',
+                    RfqStatus::Contacted->value => 'D97706',
+                    RfqStatus::Closed->value => '475569',
                     default => '15803D',
                 };
 

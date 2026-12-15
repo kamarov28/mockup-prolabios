@@ -20,6 +20,7 @@ use App\Http\Controllers\PageController;
 use App\Http\Controllers\RfqController;
 use App\Http\Controllers\SitemapController;
 use App\Http\Middleware\AdminAuthenticate;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/sitemap.xml', [SitemapController::class, 'sitemap'])->middleware('throttle:60,1')->name('seo.sitemap');
@@ -27,7 +28,7 @@ Route::get('/robots.txt', [SitemapController::class, 'robots'])->middleware('thr
 
 Route::get('/health', [HealthController::class, 'check'])->middleware('throttle:30,1')->name('system.health');
 
-Route::get('/locale/{locale}', function (string $locale, \Illuminate\Http\Request $request) {
+Route::get('/locale/{locale}', function (string $locale, Request $request) {
     if (! in_array($locale, ['id', 'en'], true)) {
         $locale = 'id';
     }

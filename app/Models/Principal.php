@@ -2,9 +2,8 @@
 
 namespace App\Models;
 
-use App\Traits\HasTranslations;
-
 use App\Services\System\StorageCleaner;
+use App\Traits\HasTranslations;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -15,6 +14,7 @@ class Principal extends Model
     use HasTranslations;
 
     public array $translatable = ['description'];
+
     protected $fillable = [
         'name',
         'slug',
@@ -50,6 +50,7 @@ class Principal extends Model
         return $this->hasMany(Product::class, 'principal_id');
     }
 
+    /** @return HasMany<ProductCategory, $this> */
     public function categories(): HasMany
     {
         return $this->hasMany(ProductCategory::class, 'principal_id')
@@ -85,7 +86,7 @@ class Principal extends Model
                 $slug = $base;
                 $i = 2;
                 while (static::where('slug', $slug)->when($principal->exists, fn ($q) => $q->where('id', '!=', $principal->id))->exists()) {
-                    $slug = $base . '-' . $i++;
+                    $slug = $base.'-'.$i++;
                 }
                 $principal->slug = $slug;
             }

@@ -584,7 +584,7 @@ trait HandlesImageUploads
         if ($rawFile !== null) {
             if (! $rawFile->isValid()) {
                 throw ValidationException::withMessages([
-                    $fileKey => ['File media gagal diunggah: ' . $rawFile->getErrorMessage()],
+                    $fileKey => ['File media gagal diunggah: '.$rawFile->getErrorMessage()],
                 ]);
             }
 
@@ -595,7 +595,7 @@ trait HandlesImageUploads
             if (in_array($ext, $videoExts, true)) {
                 if ($rawFile->getSize() > $maxVideoSizeBytes) {
                     throw ValidationException::withMessages([
-                        $fileKey => ['Ukuran file video terlalu besar (maksimal ' . round($maxVideoSizeBytes / 1024 / 1024) . 'MB).'],
+                        $fileKey => ['Ukuran file video terlalu besar (maksimal '.round($maxVideoSizeBytes / 1024 / 1024).'MB).'],
                     ]);
                 }
 
@@ -606,8 +606,8 @@ trait HandlesImageUploads
                     ]);
                 }
 
-                $filename = time() . '_' . Str::random(16) . '.' . $ext;
-                $relativePath = $folder . '/' . $filename;
+                $filename = time().'_'.Str::random(16).'.'.$ext;
+                $relativePath = $folder.'/'.$filename;
                 $stored = Storage::disk('public')->putFileAs($folder, $rawFile, $filename);
                 if (! $stored || ! Storage::disk('public')->exists($relativePath)) {
                     throw ValidationException::withMessages([
@@ -615,7 +615,7 @@ trait HandlesImageUploads
                     ]);
                 }
 
-                return '/storage/' . $relativePath;
+                return '/storage/'.$relativePath;
             }
         }
 

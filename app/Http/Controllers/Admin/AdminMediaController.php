@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Services\System\AuditLogger;
 use App\Traits\HandlesImageUploads;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -40,7 +41,7 @@ class AdminMediaController extends Controller
             ], 422);
         }
 
-        \App\Services\System\AuditLogger::log('media.upload', 'Media', null, [
+        AuditLogger::log('media.upload', 'Media', null, [
             'path' => $path,
             'watermark' => $applyWatermark,
         ]);

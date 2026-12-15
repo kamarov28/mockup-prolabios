@@ -47,9 +47,11 @@ class HomepageService
 
         if (! empty($data['bento_cards']) && is_array($data['bento_cards'])) {
             foreach ($data['bento_cards'] as $idx => $card) {
-                if (! is_array($card)) continue;
+                if (! is_array($card)) {
+                    continue;
+                }
                 foreach (['title', 'desc', 'foot_text', 'foot_link_text'] as $field) {
-                    $enField = $field . '_en';
+                    $enField = $field.'_en';
                     if (! empty($card[$enField]) && is_string($card[$enField]) && trim($card[$enField]) !== '') {
                         $data['bento_cards'][$idx][$field] = $card[$enField];
                     }
@@ -59,9 +61,11 @@ class HomepageService
 
         if (! empty($data['sector_panels']) && is_array($data['sector_panels'])) {
             foreach ($data['sector_panels'] as $sKey => $panel) {
-                if (! is_array($panel)) continue;
+                if (! is_array($panel)) {
+                    continue;
+                }
                 foreach (['tag', 'title', 'desc'] as $field) {
-                    $enField = $field . '_en';
+                    $enField = $field.'_en';
                     if (! empty($panel[$enField]) && is_string($panel[$enField]) && trim($panel[$enField]) !== '') {
                         $data['sector_panels'][$sKey][$field] = $panel[$enField];
                     }
@@ -273,7 +277,7 @@ class HomepageService
             'profil_hero_image' => '/images/sectors/general-purpose.jpg',
             'profil_subtitle' => '<strong>PT. Prolabios Mitra Analitika (PMA)</strong> menyuplai media kultur mikrobiologi, reagen kimia analitik, dan instrumen uji untuk laboratorium industri pangan, farmasi, universitas, dan fasilitas riset di Indonesia.',
             'profil_story_title' => 'Pasokan Reagen & Instrumen Siap Audit',
-                        'profil_story_body' => "<p>Didirikan untuk menjawab kendala pasokan laboratorium di Indonesia, <strong>PT. Prolabios Mitra Analitika (PMA)</strong> berfokus pada penyediaan media mikrobiologi siap pakai, dehidrasi media, indikator biologi, serta instrumen preparasi analitika.</p>\n<p>Setiap batch produk kami sertakan dengan dokumen ketertelusuran lengkap: <strong>Certificate of Analysis (COA)</strong>, <strong>Material Safety Data Sheet (MSDS)</strong>, dan izin edar resmi dari otoritas terkait. Untuk media kultur sensitif suhu, kami menerapkan sistem penyimpanan dan ekspedisi rantai dingin (<em>cold-chain 2°C – 8°C</em>) dengan pemantau suhu guna menjaga viabilitas media hingga tiba di lab Anda.</p>",
+            'profil_story_body' => "<p>Didirikan untuk menjawab kendala pasokan laboratorium di Indonesia, <strong>PT. Prolabios Mitra Analitika (PMA)</strong> berfokus pada penyediaan media mikrobiologi siap pakai, dehidrasi media, indikator biologi, serta instrumen preparasi analitika.</p>\n<p>Setiap batch produk kami sertakan dengan dokumen ketertelusuran lengkap: <strong>Certificate of Analysis (COA)</strong>, <strong>Material Safety Data Sheet (MSDS)</strong>, dan izin edar resmi dari otoritas terkait. Untuk media kultur sensitif suhu, kami menerapkan sistem penyimpanan dan ekspedisi rantai dingin (<em>cold-chain 2°C – 8°C</em>) dengan pemantau suhu guna menjaga viabilitas media hingga tiba di lab Anda.</p>",
             'profil_commitments_title' => '3 Komitmen Operasional Kami',
             'profil_commitments_sub' => 'Standar kerja harian tim Prolabios dalam mengawal pengadaan material uji Anda.',
             'profil_commit_1_title' => 'Ketertelusuran Batch',
@@ -380,7 +384,7 @@ class HomepageService
         $idValue = $settings[$key] ?? $default;
 
         if ($locale === 'en') {
-            $enValue = $settings[$key . '_en'] ?? null;
+            $enValue = $settings[$key.'_en'] ?? null;
             if (is_string($enValue) && trim($enValue) !== '') {
                 return $enValue;
             }
@@ -401,7 +405,7 @@ class HomepageService
         $idValue = $item[$field] ?? $default;
 
         if ($locale === 'en') {
-            $enValue = $item[$field . '_en'] ?? null;
+            $enValue = $item[$field.'_en'] ?? null;
             if (is_string($enValue) && trim($enValue) !== '') {
                 return $enValue;
             }

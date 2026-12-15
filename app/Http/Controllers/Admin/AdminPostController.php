@@ -2,12 +2,13 @@
 
 namespace App\Http\Controllers\Admin;
 
+use App\Helpers\HtmlSanitizer;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\StorePostRequest;
 use App\Http\Requests\UpdatePostRequest;
 use App\Models\Post;
-use App\Services\System\AuditLogger;
 use App\Services\Content\PostService;
+use App\Services\System\AuditLogger;
 use App\Traits\HandlesImageUploads;
 use App\Traits\PaginatesQuery;
 use Illuminate\Http\Request;
@@ -127,7 +128,7 @@ class AdminPostController extends Controller
         if ($postModel = Post::where('slug', $slug)->first()) {
             $enTrans = $request->input('translations.en', []);
             if (is_array($enTrans) && isset($enTrans['content'])) {
-                $enTrans['content'] = \App\Helpers\HtmlSanitizer::clean($enTrans['content']);
+                $enTrans['content'] = HtmlSanitizer::clean($enTrans['content']);
             }
             $postModel->syncTranslations(is_array($enTrans) ? $enTrans : []);
         }
@@ -198,7 +199,7 @@ class AdminPostController extends Controller
         if ($postModel = Post::where('slug', $newSlug)->first()) {
             $enTrans = $request->input('translations.en', []);
             if (is_array($enTrans) && isset($enTrans['content'])) {
-                $enTrans['content'] = \App\Helpers\HtmlSanitizer::clean($enTrans['content']);
+                $enTrans['content'] = HtmlSanitizer::clean($enTrans['content']);
             }
             $postModel->syncTranslations(is_array($enTrans) ? $enTrans : []);
         }

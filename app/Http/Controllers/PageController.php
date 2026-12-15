@@ -4,10 +4,10 @@ namespace App\Http\Controllers;
 
 use App\Models\Post;
 use App\Services\Catalog\CatalogBrowseService;
-use App\Services\Content\HomepageService;
-use App\Services\Content\PostService;
 use App\Services\Catalog\ProductService;
 use App\Services\Catalog\SectorService;
+use App\Services\Content\HomepageService;
+use App\Services\Content\PostService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;

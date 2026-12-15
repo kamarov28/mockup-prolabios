@@ -11,6 +11,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 class Rfq extends Model
 {
     use HasFactory, SoftDeletes;
+
     protected $table = 'rfqs';
 
     protected $fillable = [

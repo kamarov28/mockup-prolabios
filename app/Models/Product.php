@@ -3,9 +3,8 @@
 namespace App\Models;
 
 use App\Helpers\TextSanitizer;
-use App\Traits\HasTranslations;
-
 use App\Services\System\StorageCleaner;
+use App\Traits\HasTranslations;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -45,6 +44,7 @@ class Product extends Model
     use HasTranslations;
 
     public array $translatable = ['title', 'description', 'packaging', 'function', 'reference_method'];
+
     protected $fillable = [
         'catalog',
         'title',
@@ -107,7 +107,6 @@ class Product extends Model
     {
         return self::stockBadgeClass($this->stock);
     }
-
 
     // ----------------------------------------------------
     // Relationships

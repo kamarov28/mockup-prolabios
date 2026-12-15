@@ -4,6 +4,10 @@ namespace App\Traits;
 
 use Illuminate\Support\Facades\App;
 
+/**
+ * @property array<string, array<string, mixed>>|null $translations
+ * @property array<int, string> $translatable
+ */
 trait HasTranslations
 {
     public function initializeHasTranslations(): void
@@ -92,8 +96,7 @@ trait HasTranslations
         $value = parent::getAttribute($key);
 
         if (
-            property_exists($this, 'translatable')
-            && in_array($key, $this->translatable, true)
+            in_array($key, $this->translatable, true)
             && App::getLocale() !== 'id'
             && ! request()->is('admin*')
         ) {
@@ -108,8 +111,7 @@ trait HasTranslations
         $attributes = parent::attributesToArray();
 
         if (
-            property_exists($this, 'translatable')
-            && App::getLocale() !== 'id'
+            App::getLocale() !== 'id'
             && ! request()->is('admin*')
         ) {
             foreach ($this->translatable as $field) {

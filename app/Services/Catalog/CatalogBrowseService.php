@@ -58,7 +58,7 @@ class CatalogBrowseService
                 ->with(['categories.children'])
                 ->where(function ($q) use ($rawPrincipal) {
                     $q->where('slug', $rawPrincipal)
-                      ->orWhere('name', $rawPrincipal);
+                        ->orWhere('name', $rawPrincipal);
                 })
                 ->first();
         }

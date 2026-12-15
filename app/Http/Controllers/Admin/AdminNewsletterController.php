@@ -9,13 +9,13 @@ use App\Mail\NewsletterBroadcastMail;
 use App\Models\NewsletterBroadcast;
 use App\Models\NewsletterSubscriber;
 use App\Models\Post;
-use Illuminate\Support\Str;
 use App\Models\Sector;
 use App\Services\ExportImport\NewsletterImportService;
 use App\Services\System\AuditLogger;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Str;
 use PhpOffice\PhpSpreadsheet\Writer\Xlsx;
 use Symfony\Component\HttpFoundation\StreamedResponse;
 
@@ -137,7 +137,7 @@ class AdminNewsletterController extends Controller
             try {
                 Mail::to($previewSubscriber->email)->send(new NewsletterBroadcastMail(
                     $previewSubscriber,
-                    '[TEST] ' . trim($validated['subject']),
+                    '[TEST] '.trim($validated['subject']),
                     $cleanContent,
                     $sectorName,
                     $validated['type']
@@ -145,7 +145,7 @@ class AdminNewsletterController extends Controller
 
                 return back()->withInput()->with('success', "Email uji coba berhasil dikirim ke {$previewSubscriber->email}.");
             } catch (\Throwable $e) {
-                return back()->withInput()->with('error', 'Gagal mengirim email uji coba: ' . $e->getMessage());
+                return back()->withInput()->with('error', 'Gagal mengirim email uji coba: '.$e->getMessage());
             }
         }
 

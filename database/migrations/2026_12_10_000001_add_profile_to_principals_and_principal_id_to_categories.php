@@ -32,11 +32,11 @@ return new class extends Migration
         $principals = DB::table('principals')->get(['id', 'name', 'slug']);
         foreach ($principals as $p) {
             if (empty($p->slug)) {
-                $baseSlug = Str::slug($p->name) ?: 'principal-' . $p->id;
+                $baseSlug = Str::slug($p->name) ?: 'principal-'.$p->id;
                 $slug = $baseSlug;
                 $counter = 2;
                 while (DB::table('principals')->where('slug', $slug)->where('id', '!=', $p->id)->exists()) {
-                    $slug = $baseSlug . '-' . $counter++;
+                    $slug = $baseSlug.'-'.$counter++;
                 }
                 DB::table('principals')->where('id', $p->id)->update(['slug' => $slug]);
             }

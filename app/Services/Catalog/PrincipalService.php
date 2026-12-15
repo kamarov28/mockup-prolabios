@@ -181,7 +181,7 @@ class PrincipalService
                 ]);
                 $parentCat = $existingCat;
             } else {
-                $key = $this->generateUniqueCategoryKey($principal->slug . '-' . $catName);
+                $key = $this->generateUniqueCategoryKey($principal->slug.'-'.$catName);
                 $parentCat = ProductCategory::create([
                     'principal_id' => $principal->id,
                     'parent_id' => null,
@@ -222,7 +222,7 @@ class PrincipalService
                     ]);
                     $subCat = $existingSub;
                 } else {
-                    $subKey = $this->generateUniqueCategoryKey($principal->slug . '-' . $catName . '-' . $subName);
+                    $subKey = $this->generateUniqueCategoryKey($principal->slug.'-'.$catName.'-'.$subName);
                     $subCat = ProductCategory::create([
                         'principal_id' => $principal->id,
                         'parent_id' => $parentCat->id,
@@ -257,12 +257,12 @@ class PrincipalService
 
     private function generateUniqueCategoryKey(string $seed): string
     {
-        $base = Str::slug($seed) ?: 'cat-' . Str::lower(Str::random(5));
+        $base = Str::slug($seed) ?: 'cat-'.Str::lower(Str::random(5));
         $base = Str::limit($base, 85, '');
         $key = $base;
         $i = 2;
         while (ProductCategory::where('key', $key)->exists()) {
-            $key = $base . '-' . $i++;
+            $key = $base.'-'.$i++;
         }
 
         return $key;

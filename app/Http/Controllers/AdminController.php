@@ -2,8 +2,8 @@
 
 namespace App\Http\Controllers;
 
-use App\Services\System\AuditLogger;
 use App\Services\Content\HomepageService;
+use App\Services\System\AuditLogger;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 

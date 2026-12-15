@@ -2,10 +2,9 @@
 
 namespace App\Models;
 
-use App\Traits\HasTranslations;
-
 use App\Enums\PostStatus;
 use App\Services\System\StorageCleaner;
+use App\Traits\HasTranslations;
 use Carbon\Carbon;
 use Carbon\CarbonInterface;
 use Illuminate\Database\Eloquent\Builder;
@@ -16,6 +15,7 @@ class Post extends Model
     use HasTranslations;
 
     public array $translatable = ['title', 'content'];
+
     protected $fillable = [
         'slug',
         'title',

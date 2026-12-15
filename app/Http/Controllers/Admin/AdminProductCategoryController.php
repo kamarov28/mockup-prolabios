@@ -244,7 +244,7 @@ class AdminProductCategoryController extends Controller
                 }
                 $query->where(function ($q) use ($principalId) {
                     $q->where('principal_id', (int) $principalId)
-                      ->orWhereNull('principal_id');
+                        ->orWhereNull('principal_id');
                 });
             }
 

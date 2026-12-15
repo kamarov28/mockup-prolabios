@@ -2,9 +2,8 @@
 
 namespace App\Models;
 
-use App\Traits\HasTranslations;
-
 use App\Services\System\StorageCleaner;
+use App\Traits\HasTranslations;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Support\Facades\Cache;
@@ -14,6 +13,7 @@ class Sector extends Model
     use HasTranslations;
 
     public array $translatable = ['name', 'description'];
+
     protected $primaryKey = 'id';
 
     public $incrementing = false;
@@ -42,9 +42,19 @@ class Sector extends Model
             ->withTimestamps();
     }
 
+    public function subscribers(): BelongsToMany
+    {
+        return $this->belongsToMany(NewsletterSubscriber::class, 'newsletter_subscriber_sector', 'sector_id', 'newsletter_subscriber_id')
+            ->withTimestamps();
+    }
+
     protected static function booted(): void
     {
-        $clear = function () { Cache::forget('sectors_list_v2'); Cache::forget('sectors_list_v2_id'); Cache::forget('sectors_list_v2_en'); };
+        $clear = function () {
+            Cache::forget('sectors_list_v2');
+            Cache::forget('sectors_list_v2_id');
+            Cache::forget('sectors_list_v2_en');
+        };
         static::saved($clear);
         static::updated(function (Sector $sector) {
             if ($sector->wasChanged('image')) {

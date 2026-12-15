@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Admin;
 
+use App\Helpers\HtmlSanitizer;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\StoreProductRequest;
 use App\Http\Requests\UpdateProductRequest;
@@ -169,7 +170,7 @@ class AdminProductController extends Controller
             if ($createdProduct) {
                 $enTrans = $request->input('translations.en', []);
                 if (is_array($enTrans) && isset($enTrans['description'])) {
-                    $enTrans['description'] = \App\Helpers\HtmlSanitizer::clean($enTrans['description']);
+                    $enTrans['description'] = HtmlSanitizer::clean($enTrans['description']);
                 }
                 $createdProduct->syncTranslations(is_array($enTrans) ? $enTrans : []);
             }
@@ -237,7 +238,7 @@ class AdminProductController extends Controller
         if ($model = Product::find($id)) {
             $enTrans = $request->input('translations.en', []);
             if (is_array($enTrans) && isset($enTrans['description'])) {
-                $enTrans['description'] = \App\Helpers\HtmlSanitizer::clean($enTrans['description']);
+                $enTrans['description'] = HtmlSanitizer::clean($enTrans['description']);
             }
             $model->syncTranslations(is_array($enTrans) ? $enTrans : []);
         }

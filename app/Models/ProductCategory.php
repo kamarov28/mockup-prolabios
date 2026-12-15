@@ -2,9 +2,8 @@
 
 namespace App\Models;
 
-use App\Traits\HasTranslations;
-
 use App\Services\System\StorageCleaner;
+use App\Traits\HasTranslations;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -14,6 +13,7 @@ class ProductCategory extends Model
     use HasTranslations;
 
     public array $translatable = ['name'];
+
     protected $fillable = [
         'principal_id',
         'parent_id',
@@ -33,6 +33,7 @@ class ProductCategory extends Model
         return $this->belongsTo(ProductCategory::class, 'parent_id');
     }
 
+    /** @return HasMany<ProductCategory, $this> */
     public function children(): HasMany
     {
         return $this->hasMany(ProductCategory::class, 'parent_id')
