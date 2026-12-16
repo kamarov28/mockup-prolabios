@@ -41,6 +41,8 @@
                 if (! empty($pr['logo']) && ! file_exists(public_path(ltrim($pr['logo'], '/')))) {
                     if (str_contains(strtolower($pr['name']), 'bioendo') && file_exists(public_path('images/vendor/Bioendo-labs.png'))) {
                         $pr['logo'] = '/images/vendor/Bioendo-labs.png';
+                    } else {
+                        $pr['logo'] = '';
                     }
                 }
             }
