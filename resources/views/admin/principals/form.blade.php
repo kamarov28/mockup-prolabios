@@ -10,10 +10,12 @@
           return [
               'id' => $cat->id,
               'name' => $cat->name,
+              'image_url' => $cat->image,
               'subcategories' => $cat->children->map(function ($sub) {
                   return [
                       'id' => $sub->id,
                       'name' => $sub->name,
+                      'image_url' => $sub->image,
                   ];
               })->values()->all(),
           ];

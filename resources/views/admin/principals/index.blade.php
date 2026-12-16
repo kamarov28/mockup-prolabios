@@ -73,7 +73,7 @@
                   </div>
                 </td>
                 <td>
-                  @if($p->status === 'online')
+                  @if($p->isOnline())
                     <span class="admin-badge admin-badge-success">Online</span>
                   @else
                     <span class="admin-badge admin-badge-muted">Draft / Sembunyi</span>
