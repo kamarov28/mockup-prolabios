@@ -332,7 +332,7 @@
       const name = this.getAttribute('data-name');
       Swal.fire({
         title: 'Hapus Produk?',
-        html: `Hapus "<strong>${name}</strong>"? Tidak bisa dibatalkan.`,
+        html: `Hapus "<strong>${escapeHtml(name)}</strong>"? Tidak bisa dibatalkan.`,
         icon: 'warning',
         showCancelButton: true,
         confirmButtonText: 'Ya, Hapus',

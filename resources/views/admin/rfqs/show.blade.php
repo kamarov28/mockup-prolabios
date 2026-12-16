@@ -408,7 +408,7 @@
         const name = this.getAttribute('data-name');
         Swal.fire({
           title: 'Hapus Pengajuan RFQ?',
-          html: `Hapus pengajuan "<strong>${name}</strong>"? Tindakan ini tidak dapat dibatalkan.`,
+          html: `Hapus pengajuan "<strong>${escapeHtml(name)}</strong>"? Tindakan ini tidak dapat dibatalkan.`,
           icon: 'warning',
           showCancelButton: true,
           confirmButtonText: 'Ya, Hapus',

@@ -488,7 +488,7 @@
       const block = addSubBtn.closest('.principal-category-block');
       const catIdx = block.getAttribute('data-cat-index');
       const subList = block.querySelector('.subcat-list');
-      const subIdx = subList.querySelectorAll('.subcat-row').length + Date.now() % 1000;
+      const subIdx = 'n' + Date.now() + Math.floor(Math.random() * 1000);
       const row = createSubcatRow(catIdx, subIdx);
       subList.appendChild(row);
       refreshIcons();

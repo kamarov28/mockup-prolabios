@@ -167,6 +167,12 @@
   </button>
 
   <script @nonce>
+    window.escapeHtml = function (value) {
+      return String(value === null || value === undefined ? '' : value).replace(/[&<>"']/g, function (c) {
+        return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+      });
+    };
+
     // -- Global Summernote Image Uploader (Defined immediately on window) --
     window.uploadSummernoteImage = function(file, editorElement, options = {}) {
       const token = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content');

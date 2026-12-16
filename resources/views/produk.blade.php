@@ -125,7 +125,7 @@
           <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 g-3 g-md-4">
             @foreach($principals as $pr)
               @php
-                $prLogo = !empty($pr->logo) ? $pr->logo : asset('images/placeholder.svg');
+                $prLogo = $pr->resolved_logo_url;
                 $prUrl = route('produk.index', ['principal' => $pr->slug]) . '#catalog-section';
               @endphp
               <div class="col">
@@ -170,7 +170,7 @@
       ===================================================================== --}}
       @elseif($viewLevel === 'principal_detail' && $selectedPrincipal)
         @php
-          $prLogo = !empty($selectedPrincipal->logo) ? $selectedPrincipal->logo : asset('images/placeholder.svg');
+          $prLogo = $selectedPrincipal->resolved_logo_url;
           $profilePhotos = $selectedPrincipal->profile_images_list;
         @endphp
 

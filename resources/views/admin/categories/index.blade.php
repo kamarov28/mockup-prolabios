@@ -268,7 +268,7 @@
       if (typeof Swal !== 'undefined') {
         Swal.fire({
           title: 'Hapus Kategori?',
-          html: `Hapus "<strong>${name}</strong>"?<br><small class="text-muted">Jika kategori memiliki subkategori, data terkait dapat terpengaruh.</small>`,
+          html: `Hapus "<strong>${escapeHtml(name)}</strong>"?<br><small class="text-muted">Jika kategori memiliki subkategori, data terkait dapat terpengaruh.</small>`,
           icon: 'warning',
           showCancelButton: true,
           confirmButtonText: 'Ya, Hapus',

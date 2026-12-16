@@ -38,14 +38,9 @@
             }
 
             foreach ($items as &$pr) {
-                if (! empty($pr['logo']) && ! file_exists(public_path(ltrim($pr['logo'], '/')))) {
-                    if (str_contains(strtolower($pr['name']), 'bioendo') && file_exists(public_path('images/vendor/Bioendo-labs.png'))) {
-                        $pr['logo'] = '/images/vendor/Bioendo-labs.png';
-                    } else {
-                        $pr['logo'] = '';
-                    }
-                }
+                $pr['logo_url'] = \App\Models\Principal::resolveLogoUrl($pr['name'] ?? '', $pr['logo'] ?? '');
             }
+            unset($pr);
 
             return $items;
         });
@@ -65,12 +60,12 @@
           <div class="marquee-content">
             @foreach($displayPrincipals as $pr)
               <div class="marquee-logo-box nb-logo-cell">
-                <img src="{{ !empty($pr['logo']) ? asset($pr['logo']) : asset('images/placeholder.svg') }}" alt="{{ $pr['name'] }} — Logo prinsipal resmi" loading="eager" decoding="async">
+                <img src="{{ $pr['logo_url'] ?? \App\Models\Principal::resolveLogoUrl($pr['name'] ?? '', $pr['logo'] ?? '') }}" alt="{{ $pr['name'] }} — Logo prinsipal resmi" data-fallback-src="{{ asset('images/placeholder.svg') }}" loading="eager" decoding="async">
               </div>
             @endforeach
             @foreach($displayPrincipals as $pr)
               <div class="marquee-logo-box nb-logo-cell">
-                <img src="{{ !empty($pr['logo']) ? asset($pr['logo']) : asset('images/placeholder.svg') }}" alt="{{ $pr['name'] }} — Logo prinsipal resmi" loading="eager" decoding="async">
+                <img src="{{ $pr['logo_url'] ?? \App\Models\Principal::resolveLogoUrl($pr['name'] ?? '', $pr['logo'] ?? '') }}" alt="{{ $pr['name'] }} — Logo prinsipal resmi" data-fallback-src="{{ asset('images/placeholder.svg') }}" loading="eager" decoding="async">
               </div>
             @endforeach
           </div>

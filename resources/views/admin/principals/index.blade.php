@@ -51,12 +51,7 @@
           <tbody>
             @foreach($principals as $index => $p)
               @php
-                $logoPath = $p->logo;
-                if (!empty($logoPath) && !file_exists(public_path(ltrim($logoPath, '/')))) {
-                    if (str_contains(strtolower($p->name), 'bioendo') && file_exists(public_path('images/vendor/Bioendo-labs.png'))) {
-                        $logoPath = '/images/vendor/Bioendo-labs.png';
-                    }
-                }
+                $logoPath = $p->resolved_logo_url;
               @endphp
               <tr>
                 <td style="text-align: center;">
@@ -124,7 +119,7 @@
       const name = this.getAttribute('data-name');
       Swal.fire({
         title: 'Hapus Prinsipal?',
-        html: `Hapus "<strong>${name}</strong>"? Tidak bisa dibatalkan.`,
+        html: `Hapus "<strong>${escapeHtml(name)}</strong>"? Tidak bisa dibatalkan.`,
         icon: 'warning',
         showCancelButton: true,
         confirmButtonText: 'Ya, Hapus',
