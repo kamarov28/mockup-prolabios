@@ -7,6 +7,7 @@ use App\Traits\HasTranslations;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 
 class Principal extends Model
@@ -43,6 +44,52 @@ class Principal extends Model
     public function isOnline(): bool
     {
         return $this->status === 'online';
+    }
+
+    public static function resolveLogoUrl(?string $name, ?string $logo): string
+    {
+        $logo = trim((string) $logo);
+
+        if ($logo === '') {
+            return asset('images/placeholder.svg');
+        }
+
+        if (preg_match('#^https?://#i', $logo)) {
+            return $logo;
+        }
+
+        $isRootRelative = str_starts_with($logo, '/');
+        $relativePath = $isRootRelative ? ltrim($logo, '/') : 'storage/'.ltrim($logo, '/');
+
+        if (is_file(public_path($relativePath))) {
+            return $isRootRelative ? asset($logo) : asset('storage/'.ltrim($logo, '/'));
+        }
+
+        if (str_contains(strtolower((string) $name), 'bioendo') && is_file(public_path('images/vendor/Bioendo-labs.png'))) {
+            return asset('images/vendor/Bioendo-labs.png');
+        }
+
+        return asset('images/placeholder.svg');
+    }
+
+    public function getResolvedLogoUrlAttribute(): string
+    {
+        return static::resolveLogoUrl($this->name, $this->logo);
+    }
+
+    private static function deferStorageCleanup(string $url): void
+    {
+        if ($url === '') {
+            return;
+        }
+
+        $callback = static fn () => StorageCleaner::deleteIfUnreferenced($url);
+
+        if (DB::transactionLevel() > 0) {
+            DB::afterCommit($callback);
+        } else {
+            $callback();
+        }
     }
 
     public function products(): HasMany
@@ -94,22 +141,22 @@ class Principal extends Model
 
         static::updated(function (Principal $principal) {
             if ($principal->wasChanged('logo')) {
-                StorageCleaner::deleteIfUnreferenced($principal->getOriginal('logo'));
+                self::deferStorageCleanup((string) $principal->getOriginal('logo'));
             }
             if ($principal->wasChanged('profile_images')) {
                 $old = $principal->getOriginal('profile_images');
                 $oldArr = is_string($old) ? (json_decode($old, true) ?: []) : (is_array($old) ? $old : []);
                 $newArr = is_array($principal->profile_images) ? $principal->profile_images : [];
                 foreach (array_diff($oldArr, $newArr) as $removedUrl) {
-                    StorageCleaner::deleteIfUnreferenced($removedUrl);
+                    self::deferStorageCleanup((string) $removedUrl);
                 }
             }
         });
 
         static::deleted(function (Principal $principal) {
-            StorageCleaner::deleteIfUnreferenced($principal->logo);
+            self::deferStorageCleanup((string) $principal->logo);
             foreach ($principal->profile_images_list as $imgUrl) {
-                StorageCleaner::deleteIfUnreferenced($imgUrl);
+                self::deferStorageCleanup((string) $imgUrl);
             }
         });
     }

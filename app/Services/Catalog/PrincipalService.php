@@ -81,7 +81,14 @@ class PrincipalService
         }
 
         DB::transaction(function () use ($principal) {
-            ProductCategory::where('principal_id', $principal->id)->delete();
+            $categories = ProductCategory::where('principal_id', $principal->id)
+                ->orderByRaw('parent_id IS NULL')
+                ->get();
+
+            foreach ($categories as $category) {
+                $category->delete();
+            }
+
             $principal->delete();
         });
 
@@ -99,9 +106,21 @@ class PrincipalService
         }
 
         $count = DB::transaction(function () use ($ids) {
-            ProductCategory::whereIn('principal_id', $ids)->delete();
+            $categories = ProductCategory::whereIn('principal_id', $ids)
+                ->orderByRaw('parent_id IS NULL')
+                ->get();
 
-            return Principal::whereIn('id', $ids)->delete();
+            foreach ($categories as $category) {
+                $category->delete();
+            }
+
+            $principals = Principal::whereIn('id', $ids)->get();
+
+            foreach ($principals as $principal) {
+                $principal->delete();
+            }
+
+            return $principals->count();
         });
 
         $this->clearCaches();
@@ -238,14 +257,14 @@ class PrincipalService
         }
 
         // Hapus kategori/sub-kategori yang dihapus user dari form (jika tidak dipakai produk)
-        $toDelete = $existingAll->except($keptIds);
+        $toDelete = $existingAll->except($keptIds)
+            ->sortBy(fn (ProductCategory $cat) => $cat->parent_id === null ? 1 : 0);
+
         foreach ($toDelete as $removedCat) {
-            $usedCount = Product::where('principal_id', $principal->id)
-                ->where(function ($q) use ($removedCat) {
-                    $q->where('category', $removedCat->key)
-                        ->orWhere('sub_category', $removedCat->key);
-                })
-                ->count();
+            $usedCount = Product::where(function ($q) use ($removedCat) {
+                $q->where('category', $removedCat->key)
+                    ->orWhere('sub_category', $removedCat->key);
+            })->count();
 
             if ($usedCount > 0) {
                 throw new \RuntimeException("Kategori \"{$removedCat->name}\" tidak dapat dihapus karena masih digunakan oleh {$usedCount} produk. Ubah kategori produk terkait terlebih dahulu.");

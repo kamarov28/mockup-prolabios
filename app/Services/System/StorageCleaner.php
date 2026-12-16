@@ -5,6 +5,7 @@ namespace App\Services\System;
 use App\Models\Post;
 use App\Models\Principal;
 use App\Models\Product;
+use App\Models\ProductCategory;
 use App\Models\Sector;
 use Illuminate\Support\Facades\Storage;
 
@@ -79,7 +80,20 @@ class StorageCleaner
             return true;
         }
 
-        if (Principal::query()->whereIn('logo', $candidates)->exists()) {
+        if (
+            Principal::query()
+                ->whereIn('logo', $candidates)
+                ->orWhereIn('profile_image_1', $candidates)
+                ->orWhereIn('profile_image_2', $candidates)
+                ->orWhereIn('profile_image_3', $candidates)
+                ->orWhere('profile_images', 'like', '%'.addcslashes($storageUrl, '%_\\').'%')
+                ->orWhere('profile_images', 'like', '%'.addcslashes(str_replace('/', '\\/', $storageUrl), '%_\\').'%')
+                ->exists()
+        ) {
+            return true;
+        }
+
+        if (ProductCategory::query()->whereIn('image', $candidates)->exists()) {
             return true;
         }
 

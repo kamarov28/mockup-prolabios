@@ -216,7 +216,13 @@ class AdminProductCategoryController extends Controller
 
         $name = $category->name;
 
-        $category->delete();
+        DB::transaction(function () use ($category) {
+            foreach ($category->children as $child) {
+                $child->delete();
+            }
+
+            $category->delete();
+        });
 
         AuditLogger::log('product_category.delete', 'ProductCategory', $id, ['name' => $name]);
         Cache::forget('categories_structure');
