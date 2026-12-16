@@ -1,5 +1,7 @@
 # 09. Production Deployment Guide
 
+> **Note:** This document assumes VPS with terminal access. For Domainesia deployment (Git Version Control, no terminal), see `docs/10-domainesia-deploy.md`.
+
 Dokumen ini berisi panduan teknis dan checklist wajib saat melakukan deploy sistem Prolabios ke server production.
 
 ---

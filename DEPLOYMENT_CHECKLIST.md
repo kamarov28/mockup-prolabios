@@ -28,6 +28,8 @@ Checklist singkat sebelum domain production live. Detail operasional: `deploy/PR
 
 ## C. Deploy sequence (setiap rilis)
 
+> **Catatan Domainesia:** Bagian ini untuk VPS dengan akses terminal. Untuk deployment Domainesia (tanpa terminal), lihat `docs/10-domainesia-deploy.md`.
+
 ```bash
 cd /var/www/mockup-prolabios   # sesuaikan path
 git pull origin main
