@@ -211,7 +211,7 @@
         if (typeof Swal !== 'undefined') {
           Swal.fire({
             title: 'Tidak Dapat Menghapus Sektor',
-            html: `Sektor "<strong>${escapeHtml(name)}</strong>" masih terhubung dengan <strong>${escapeHtml(count)}</strong> produk katalog.<br><small class="text-muted">Ubah atau hapus pemetaan produk terkait terlebih dahulu di menu Produk.</small>`,
+            text: `Sektor "${name}" masih terhubung dengan ${count} produk katalog. Ubah atau hapus pemetaan produk terkait terlebih dahulu di menu Produk.`,
             icon: 'error',
             confirmButtonText: 'Mengerti',
             customClass: {
@@ -228,7 +228,7 @@
       if (typeof Swal !== 'undefined') {
         Swal.fire({
           title: 'Hapus Sektor?',
-          html: `Hapus sektor "<strong>${escapeHtml(name)}</strong>"?<br><small class="text-muted">Tindakan ini tidak dapat dibatalkan.</small>`,
+          text: `Hapus sektor "${name}"? Tindakan ini tidak dapat dibatalkan.`,
           icon: 'warning',
           showCancelButton: true,
           confirmButtonText: 'Ya, Hapus',

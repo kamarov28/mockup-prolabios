@@ -378,7 +378,7 @@
       if (typeof Swal !== 'undefined') {
         Swal.fire({
           title: 'Hapus Artikel?',
-          html: `Hapus "<strong>${escapeHtml(name)}</strong>"?<br><small class="text-muted">Artikel yang dihapus tidak dapat dipulihkan kembali.</small>`,
+          text: `Hapus "${name}"? Artikel yang dihapus tidak dapat dipulihkan kembali.`,
           icon: 'warning',
           showCancelButton: true,
           confirmButtonText: 'Ya, Hapus',

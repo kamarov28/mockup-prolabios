@@ -5,3 +5,4 @@ deployment:
     - /bin/rm -f $DEPLOYPATH/bootstrap/cache/config.php
     - /bin/rm -f $DEPLOYPATH/bootstrap/cache/routes-v7.php
     - /bin/rm -rf $DEPLOYPATH/storage/framework/cache/data/*
+    - /bin/rm -f $DEPLOYPATH/storage/framework/views/*.php
