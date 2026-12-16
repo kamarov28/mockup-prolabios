@@ -58,18 +58,15 @@ class Principal extends Model
             return $logo;
         }
 
-        $isRootRelative = str_starts_with($logo, '/');
-        $relativePath = $isRootRelative ? ltrim($logo, '/') : 'storage/'.ltrim($logo, '/');
-
-        if (is_file(public_path($relativePath))) {
-            return $isRootRelative ? asset($logo) : asset('storage/'.ltrim($logo, '/'));
+        if (str_starts_with($logo, '/')) {
+            return asset($logo);
         }
 
-        if (str_contains(strtolower((string) $name), 'bioendo') && is_file(public_path('images/vendor/Bioendo-labs.png'))) {
-            return asset('images/vendor/Bioendo-labs.png');
+        if (str_starts_with($logo, 'storage/') || str_starts_with($logo, 'uploads/') || str_starts_with($logo, 'images/')) {
+            return asset($logo);
         }
 
-        return asset('images/placeholder.svg');
+        return asset('storage/'.ltrim($logo, '/'));
     }
 
     public function getResolvedLogoUrlAttribute(): string
