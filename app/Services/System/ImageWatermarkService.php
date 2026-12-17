@@ -39,23 +39,34 @@ class ImageWatermarkService
         unset($logo);
 
         // Adjust alpha channel of every non-transparent pixel to specified opacity (0.20)
+        $colorCache = [];
         for ($x = 0; $x < $targetW; $x++) {
             for ($y = 0; $y < $targetH; $y++) {
                 $color = imagecolorat($scaled, $x, $y);
-                $rgba = imagecolorsforindex($scaled, $color);
-                $currAlpha = $rgba['alpha']; // 0 = opaque, 127 = full transparent
-                if ($currAlpha < 127) {
-                    $effectiveOpacity = (127 - $currAlpha) / 127.0;
-                    $newOpacity = $effectiveOpacity * $opacity;
-                    $newAlpha = 127 - (int) round($newOpacity * 127);
-                    $newColor = imagecolorallocatealpha($scaled, $rgba['red'], $rgba['green'], $rgba['blue'], $newAlpha);
-                    imagesetpixel($scaled, $x, $y, $newColor);
+                if (! isset($colorCache[$color])) {
+                    $rgba = imagecolorsforindex($scaled, $color);
+                    $currAlpha = $rgba['alpha']; // 0 = opaque, 127 = full transparent
+                    if ($currAlpha < 127) {
+                        $effectiveOpacity = (127 - $currAlpha) / 127.0;
+                        $newOpacity = $effectiveOpacity * $opacity;
+                        $newAlpha = 127 - (int) round($newOpacity * 127);
+                        $colorCache[$color] = imagecolorallocatealpha($scaled, $rgba['red'], $rgba['green'], $rgba['blue'], $newAlpha);
+                    } else {
+                        $colorCache[$color] = $color;
+                    }
+                }
+                if ($colorCache[$color] !== $color) {
+                    imagesetpixel($scaled, $x, $y, $colorCache[$color]);
                 }
             }
         }
 
         // Rotate by $angle degrees counter-clockwise (so it slants from bottom-left to top-right)
         $rotated = imagerotate($scaled, $angle, $trans);
+        if (! $rotated) {
+            unset($scaled);
+            return;
+        }
         imagealphablending($rotated, false);
         imagesavealpha($rotated, true);
         unset($scaled);

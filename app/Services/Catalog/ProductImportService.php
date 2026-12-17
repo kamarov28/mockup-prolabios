@@ -23,7 +23,6 @@ class ProductImportService
     }
 
     /**
-    /**
      * Generate standard Excel (.xlsx) template for bulk product import.
      */
     public function generateTemplate(): Spreadsheet
@@ -38,7 +37,17 @@ class ProductImportService
      */
     public function import(UploadedFile $file): array
     {
-        $spreadsheet = IOFactory::load($file->getRealPath());
+        try {
+            $spreadsheet = IOFactory::load($file->getRealPath());
+        } catch (\Throwable $e) {
+            return [
+                'success' => false,
+                'imported' => 0,
+                'skipped' => 0,
+                'errors' => ['File spreadsheet tidak dapat dibaca atau rusak: '.$e->getMessage()],
+            ];
+        }
+
         $sheet = $spreadsheet->getActiveSheet();
         $rows = $sheet->toArray(null, true, true, true);
 
@@ -76,7 +85,6 @@ class ProductImportService
             $sectorLookup[strtolower(trim($sec->name))] = $sec->id;
         }
 
-        // Cache daftar judul dan katalog yang sudah ada untuk skip duplikat secara otomatis
         $existingTitles = array_fill_keys(
             Product::query()->pluck('title')->map(fn ($t) => strtolower(trim((string) $t)))->filter()->all(),
             true
@@ -88,7 +96,6 @@ class ProductImportService
         $seenTitlesInBatch = [];
         $seenCatalogsInBatch = [];
 
-        // Build dynamic header column mapping from row 1 to support custom/exported sheets
         $headerRow = reset($rows);
         $colMap = [];
         if (is_array($headerRow)) {
@@ -149,7 +156,7 @@ class ProductImportService
             if ($rowIndex === 1) {
                 $rowIndex++;
 
-                continue; // Skip header
+                continue;
             }
             $rowIndex++;
 
@@ -157,7 +164,6 @@ class ProductImportService
             $rawTitle = trim((string) ($row[$colMap['title'] ?? 'B'] ?? ''));
             $rawCategory = trim((string) ($row[$colMap['category'] ?? 'C'] ?? ''));
 
-            // Abaikan baris kosong total
             if ($rawTitle === '' && $catalog === '' && $rawCategory === '') {
                 continue;
             }
@@ -169,19 +175,16 @@ class ProductImportService
                 continue;
             }
 
-            // Ekstrak baris pertama sebagai Judul Produk resmi jika di sel Excel ada deskripsi/daftar komposisi multiline
             $titleLines = array_values(array_filter(array_map('trim', preg_split('/\r\n|\r|\n/', $rawTitle)), fn ($l) => $l !== ''));
             $extractedTitle = $titleLines[0] ?? $rawTitle;
-            // Bersihkan koma atau titik dua yang menggantung di akhir baris judul (misal: "Listeria System 18 R - REAGENT,")
             $extractedTitle = rtrim($extractedTitle, " ,:\t\n\r\0\x0B");
 
             $titleAppendedDesc = '';
             if (count($titleLines) > 1) {
-                // Sisa baris dari sel nama produk otomatis dipindahkan menjadi deskripsi terstruktur (HTML list)
                 $descLines = array_values(array_filter(array_slice($titleLines, 1), fn ($l) => ! str_starts_with(strtolower($l), 'consist of')));
                 $titleAppendedDesc = '<div class="product-composition-list"><p><strong>Komposisi / Rincian:</strong></p><ul>';
                 foreach ($descLines as $dLine) {
-                    $cleanDLine = preg_replace('/^\d+[\.\)]\s*/', '', $dLine); // buang nomor urut jika ada
+                    $cleanDLine = preg_replace('/^\d+[\.\)]\s*/', '', $dLine);
                     $titleAppendedDesc .= '<li>'.e($cleanDLine).'</li>';
                 }
                 $titleAppendedDesc .= '</ul></div>';
@@ -199,7 +202,6 @@ class ProductImportService
             $normTitle = strtolower($title);
             $normCatalog = strtolower($catalog);
 
-            // Cek duplikat judul terhadap database & file yang sedang diproses
             if (isset($existingTitles[$normTitle]) || isset($seenTitlesInBatch[$normTitle])) {
                 $skipped++;
                 $errors[] = "Baris {$rowIndex} ('{$title}'): Dilewati karena judul produk sudah ada di database/file (duplikat).";
@@ -207,7 +209,6 @@ class ProductImportService
                 continue;
             }
 
-            // Cek duplikat nomor katalog jika diisi
             if ($catalog !== '' && (isset($existingCatalogs[$normCatalog]) || isset($seenCatalogsInBatch[$normCatalog]))) {
                 $skipped++;
                 $errors[] = "Baris {$rowIndex} ('{$title}'): Dilewati karena nomor katalog '{$catalog}' sudah ada di database/file (duplikat).";
@@ -224,7 +225,6 @@ class ProductImportService
             $parentCat = null;
 
             if (! $catKey) {
-                // Auto-create kategori baru jika belum terdaftar di database
                 $catSlug = Str::slug($rawCategory);
                 if ($catSlug === '') {
                     $catSlug = 'kategori-'.time();
@@ -259,7 +259,6 @@ class ProductImportService
                 $parentCat = ProductCategory::whereNull('parent_id')->where('key', $catKey)->first();
             }
 
-            // Auto-create sub-kategori jika belum ada di bawah kategori induk
             $subCategory = trim((string) ($row[$colMap['sub_category'] ?? 'D'] ?? ''));
             $subCategoryKey = null;
 
@@ -302,38 +301,32 @@ class ProductImportService
                 $price = max(0.0, (float) $rawPriceVal);
             } else {
                 $rawPrice = trim((string) $rawPriceVal);
-                // Hapus desimal .00 atau ,00 di ujung jika ada sebelum membersihkan pemisah ribuan
-                $rawPrice = preg_replace('/[.,]00$/', '', $rawPrice);
-                $cleanPrice = preg_replace('/[^\d]/', '', $rawPrice);
-                $price = $cleanPrice !== '' ? (float) $cleanPrice : 0.0;
+                if (is_numeric($rawPrice)) {
+                    $price = max(0.0, (float) $rawPrice);
+                } else {
+                    $rawPrice = preg_replace('/[.,]00$/', '', $rawPrice);
+                    $cleanPrice = preg_replace('/[^\d]/', '', $rawPrice);
+                    $price = $cleanPrice !== '' ? (float) $cleanPrice : 0.0;
+                }
             }
 
-            // Parse stok
             $rawStock = isset($colMap['stock']) ? (string) ($row[$colMap['stock']] ?? '0') : (! $hasMappedHeaders ? (string) ($row['F'] ?? '0') : '0');
             $cleanStock = preg_replace('/[^\d]/', '', $rawStock);
             $stock = $cleanStock !== '' ? (int) $cleanStock : 0;
 
-            // Parse prinsipal
             $rawPrincipal = isset($colMap['principal']) ? trim((string) ($row[$colMap['principal']] ?? '')) : (! $hasMappedHeaders ? trim((string) ($row['G'] ?? '')) : '');
             $principalId = null;
             if ($rawPrincipal !== '') {
                 $normPrincipal = strtolower($rawPrincipal);
                 $slugPrincipal = Str::slug($rawPrincipal);
 
-                // 1. Direct ID match jika cell berupa numeric ID prinsipal
                 if (ctype_digit($rawPrincipal) && isset($principalIdLookup[$rawPrincipal])) {
                     $principalId = $principalIdLookup[$rawPrincipal];
-                }
-                // 2. Direct exact name match (case-insensitive di memory)
-                elseif (isset($principalNameLookup[$normPrincipal])) {
+                } elseif (isset($principalNameLookup[$normPrincipal])) {
                     $principalId = $principalNameLookup[$normPrincipal];
-                }
-                // 3. Slug match (menghindari conflict perbedaan aksen / simbol seperti bioMerieux vs biomerieux)
-                elseif ($slugPrincipal !== '' && isset($principalSlugLookup[$slugPrincipal])) {
+                } elseif ($slugPrincipal !== '' && isset($principalSlugLookup[$slugPrincipal])) {
                     $principalId = $principalSlugLookup[$slugPrincipal];
-                }
-                // 4. Cek langsung ke database (mencegah duplikasi jika prinsipal baru ditambahkan di tab lain)
-                elseif ($existingPr = Principal::whereRaw('LOWER(TRIM(name)) = ?', [$normPrincipal])->first()) {
+                } elseif ($existingPr = Principal::whereRaw('LOWER(TRIM(name)) = ?', [$normPrincipal])->first()) {
                     $principalId = $existingPr->id;
                     $principalIdLookup[(string) $existingPr->id] = $existingPr->id;
                     $principalNameLookup[$normPrincipal] = $existingPr->id;
@@ -341,9 +334,7 @@ class ProductImportService
                     if ($slugPrincipal !== '') {
                         $principalSlugLookup[$slugPrincipal] = $existingPr->id;
                     }
-                }
-                // 5. Fuzzy prefix match terhadap prinsipal yang sudah ada (min 3 huruf agar tidak salah cocok)
-                else {
+                } else {
                     if (strlen($normPrincipal) >= 3) {
                         foreach ($principalNameLookup as $existingName => $pId) {
                             if (strlen($existingName) >= 3 && (str_starts_with($normPrincipal, $existingName) || str_starts_with($existingName, $normPrincipal))) {
@@ -353,7 +344,6 @@ class ProductImportService
                         }
                     }
 
-                    // 6. Jika benar-benar belum ada, otomatis buat prinsipal baru tanpa duplikasi/conflict
                     if (! $principalId) {
                         $newPr = Principal::firstOrCreate(
                             ['name' => $rawPrincipal],
@@ -372,7 +362,6 @@ class ProductImportService
                 }
             }
 
-            // Parse sektor industri
             $rawSector = isset($colMap['sector']) ? trim((string) ($row[$colMap['sector']] ?? '')) : (! $hasMappedHeaders ? trim((string) ($row['H'] ?? '')) : '');
             $matchedSectorIds = [];
             if ($rawSector !== '') {
@@ -396,7 +385,6 @@ class ProductImportService
                         if ($foundId) {
                             $matchedSectorIds[] = $foundId;
                         } else {
-                            // Auto-create new sector if it does not exist in database yet
                             $baseId = Str::slug($part);
                             if ($baseId === '') {
                                 $baseId = 'sektor-'.time();
@@ -414,6 +402,8 @@ class ProductImportService
                                 'image' => null,
                             ]);
 
+                            app(SectorService::class)->clearCache();
+
                             $matchedSectorIds[] = $sectorId;
                             $sectorLookup[$normPart] = $sectorId;
                             $sectorLookup[strtolower($sectorId)] = $sectorId;
@@ -424,12 +414,10 @@ class ProductImportService
             }
             $sectorCsv = ! empty($matchedSectorIds) ? implode(',', array_unique($matchedSectorIds)) : null;
 
-            // Spesifikasi Baru: Kemasan, Fungsi, Metode Referensi
             $packaging = isset($colMap['packaging']) ? trim((string) ($row[$colMap['packaging']] ?? '')) : (! $hasMappedHeaders && isset($row['I']) && ! preg_match('/^(\/|https?:\/\/|storage)/i', trim((string) $row['I'])) ? trim((string) $row['I']) : '');
             $function = isset($colMap['function']) ? trim((string) ($row[$colMap['function']] ?? '')) : (! $hasMappedHeaders && isset($row['J']) && ! preg_match('/^(\/|https?:\/\/|storage)/i', trim((string) $row['J'])) ? trim((string) $row['J']) : '');
             $refMethod = isset($colMap['reference_method']) ? trim((string) ($row[$colMap['reference_method']] ?? '')) : (! $hasMappedHeaders && isset($row['K']) && ! str_contains(trim((string) $row['K']), '<') && strlen(trim((string) $row['K'])) < 100 ? trim((string) $row['K']) : '');
 
-            // URL Cover, PDF Datasheet, & PDF MSDS
             $imageUrl = isset($colMap['image']) ? trim((string) ($row[$colMap['image']] ?? '')) : (! $hasMappedHeaders ? (isset($row['L']) ? trim((string) $row['L']) : (isset($row['I']) && preg_match('/^(\/|https?:\/\/|storage)/i', trim((string) $row['I'])) ? trim((string) $row['I']) : '')) : '');
             $datasheetUrl = isset($colMap['datasheet']) ? trim((string) ($row[$colMap['datasheet']] ?? '')) : (! $hasMappedHeaders ? (isset($row['M']) ? trim((string) $row['M']) : (isset($row['J']) && preg_match('/^(\/|https?:\/\/|storage)/i', trim((string) $row['J'])) ? trim((string) $row['J']) : '')) : '');
             $msdsUrl = isset($colMap['msds']) ? trim((string) ($row[$colMap['msds']] ?? '')) : (! $hasMappedHeaders && isset($row['N']) && preg_match('/^(\/|https?:\/\/|storage)/i', trim((string) $row['N'])) ? trim((string) $row['N']) : '');
@@ -450,7 +438,9 @@ class ProductImportService
                 $msdsUrl = '/'.$msdsUrl;
             }
 
-            $isUrlOrPath = fn (string $val) => $val !== '' && (preg_match('/^(\/|https?:\/\/)/i', $val) === 1);
+            $safeImage = $this->sanitizeAssetUrl($imageUrl);
+            $safeDatasheet = $this->sanitizeAssetUrl($datasheetUrl);
+            $safeMsds = $this->sanitizeAssetUrl($msdsUrl);
 
             $productsToStore[] = [
                 'catalog' => Str::limit($catalog, 255, ''),
@@ -462,10 +452,10 @@ class ProductImportService
                 'reference_method' => Str::limit($refMethod, 500, '') ?: null,
                 'sector' => $sectorCsv,
                 'principal_id' => $principalId,
-                'datasheet_url' => $isUrlOrPath($datasheetUrl) ? $datasheetUrl : null,
-                'msds_url' => $isUrlOrPath($msdsUrl) ? $msdsUrl : null,
+                'datasheet_url' => $safeDatasheet,
+                'msds_url' => $safeMsds,
                 'description' => HtmlSanitizer::clean($description),
-                'image' => $isUrlOrPath($imageUrl) ? $imageUrl : '/images/placeholder.svg',
+                'image' => $safeImage ?? '/images/placeholder.svg',
                 'price' => $price,
                 'stock' => $stock,
             ];
@@ -482,5 +472,37 @@ class ProductImportService
             'skipped' => $skipped,
             'errors' => $errors,
         ];
+    }
+
+    protected function sanitizeAssetUrl(string $val): ?string
+    {
+        if ($val === '' || str_contains($val, '..') || str_contains($val, "\0")) {
+            return null;
+        }
+
+        if (str_starts_with($val, '/')) {
+            return $val;
+        }
+
+        $valid = filter_var(filter_var($val, FILTER_SANITIZE_URL), FILTER_VALIDATE_URL);
+        if (! $valid || ! in_array(strtolower((string) parse_url($valid, PHP_URL_SCHEME)), ['http', 'https'], true)) {
+            return null;
+        }
+
+        $host = strtolower((string) parse_url($valid, PHP_URL_HOST));
+        if (
+            $host === '' ||
+            $host === 'localhost' ||
+            $host === '0.0.0.0' ||
+            $host === '::1' ||
+            $host === '[::1]' ||
+            str_ends_with($host, '.local') ||
+            str_ends_with($host, '.internal') ||
+            (filter_var($host, FILTER_VALIDATE_IP) !== false && filter_var($host, FILTER_VALIDATE_IP, FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE) === false)
+        ) {
+            return null;
+        }
+
+        return $valid;
     }
 }

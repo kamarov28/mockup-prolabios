@@ -78,7 +78,6 @@ class Ga4DataClient
 
         @chmod($this->credentialsPath, 0600);
 
-        // Reset token cache so fresh credentials take effect immediately
         Cache::forget('ga4_service_access_token');
 
         return [
@@ -110,12 +109,12 @@ class Ga4DataClient
 
     public function isConfigured(): bool
     {
-        return $this->isServiceAccountReady() && ! empty($this->propertyId);
+        return $this->isServiceAccountReady() && ! empty($this->getPropertyId());
     }
 
     /**
      * Get OAuth2 Access Token using Google Service Account JWT (RS256).
-     * Cached for 50 minutes to avoid redundant token exchanges.
+     * Cached for 50 minutes only when a valid token is retrieved.
      */
     public function getAccessToken(): ?string
     {
@@ -123,71 +122,81 @@ class Ga4DataClient
             return null;
         }
 
-        return Cache::remember('ga4_service_access_token', 3000, function () {
-            $raw = file_get_contents($this->credentialsPath);
-            if (! $raw) {
-                return null;
-            }
+        $cached = Cache::get('ga4_service_access_token');
+        if (is_string($cached) && $cached !== '') {
+            return $cached;
+        }
 
-            $creds = json_decode($raw, true);
-            if (! is_array($creds) || empty($creds['client_email']) || empty($creds['private_key'])) {
-                return null;
-            }
+        $raw = @file_get_contents($this->credentialsPath);
+        if (! $raw) {
+            return null;
+        }
 
-            $now = time();
-            $header = ['alg' => 'RS256', 'typ' => 'JWT'];
-            $payload = [
-                'iss' => $creds['client_email'],
-                'scope' => 'https://www.googleapis.com/auth/analytics.readonly',
-                'aud' => 'https://oauth2.googleapis.com/token',
-                'exp' => $now + 3600,
-                'iat' => $now,
-            ];
+        $creds = json_decode($raw, true);
+        if (! is_array($creds) || empty($creds['client_email']) || empty($creds['private_key'])) {
+            return null;
+        }
 
-            $base64UrlHeader = rtrim(strtr(base64_encode(json_encode($header)), '+/', '-_'), '=');
-            $base64UrlPayload = rtrim(strtr(base64_encode(json_encode($payload)), '+/', '-_'), '=');
-            $dataToSign = $base64UrlHeader.'.'.$base64UrlPayload;
+        $now = time();
+        $header = ['alg' => 'RS256', 'typ' => 'JWT'];
+        $payload = [
+            'iss' => $creds['client_email'],
+            'scope' => 'https://www.googleapis.com/auth/analytics.readonly',
+            'aud' => 'https://oauth2.googleapis.com/token',
+            'exp' => $now + 3600,
+            'iat' => $now,
+        ];
 
-            $privateKey = openssl_pkey_get_private($creds['private_key']);
-            if (! $privateKey) {
-                Log::warning('GA4 Service Account: Private key invalid.');
+        $base64UrlHeader = rtrim(strtr(base64_encode((string) json_encode($header)), '+/', '-_'), '=');
+        $base64UrlPayload = rtrim(strtr(base64_encode((string) json_encode($payload)), '+/', '-_'), '=');
+        $dataToSign = $base64UrlHeader.'.'.$base64UrlPayload;
 
-                return null;
-            }
+        $privateKey = openssl_pkey_get_private($creds['private_key']);
+        if (! $privateKey) {
+            Log::warning('GA4 Service Account: Private key invalid.');
 
-            $signature = '';
-            if (! openssl_sign($dataToSign, $signature, $privateKey, OPENSSL_ALGO_SHA256)) {
-                Log::warning('GA4 Service Account: Failed to sign JWT assertion.');
+            return null;
+        }
 
-                return null;
-            }
+        $signature = '';
+        if (! openssl_sign($dataToSign, $signature, $privateKey, OPENSSL_ALGO_SHA256)) {
+            Log::warning('GA4 Service Account: Failed to sign JWT assertion.');
 
-            $jwt = $dataToSign.'.'.rtrim(strtr(base64_encode($signature), '+/', '-_'), '=');
+            return null;
+        }
 
-            $ch = curl_init('https://oauth2.googleapis.com/token');
-            curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-            curl_setopt($ch, CURLOPT_POST, true);
-            curl_setopt($ch, CURLOPT_CONNECTTIMEOUT, 5);
-            curl_setopt($ch, CURLOPT_TIMEOUT, 10);
-            curl_setopt($ch, CURLOPT_IPRESOLVE, CURL_IPRESOLVE_V4);
-            curl_setopt($ch, CURLOPT_POSTFIELDS, http_build_query([
-                'grant_type' => 'urn:ietf:params:oauth:grant-type:jwt-bearer',
-                'assertion' => $jwt,
-            ]));
+        $jwt = $dataToSign.'.'.rtrim(strtr(base64_encode($signature), '+/', '-_'), '=');
 
-            $response = curl_exec($ch);
-            $httpCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
+        $ch = curl_init('https://oauth2.googleapis.com/token');
+        curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+        curl_setopt($ch, CURLOPT_POST, true);
+        curl_setopt($ch, CURLOPT_CONNECTTIMEOUT, 5);
+        curl_setopt($ch, CURLOPT_TIMEOUT, 10);
+        curl_setopt($ch, CURLOPT_IPRESOLVE, CURL_IPRESOLVE_V4);
+        curl_setopt($ch, CURLOPT_POSTFIELDS, http_build_query([
+            'grant_type' => 'urn:ietf:params:oauth:grant-type:jwt-bearer',
+            'assertion' => $jwt,
+        ]));
 
-            if ($response === false || $httpCode !== 200) {
-                Log::warning('GA4 Service Account: Token exchange failed ('.$httpCode.'): '.$response);
+        $response = curl_exec($ch);
+        $httpCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
 
-                return null;
-            }
+        if ($response === false || $httpCode !== 200) {
+            Log::warning('GA4 Service Account: Token exchange failed ('.$httpCode.'): '.$response);
 
-            $tokenData = json_decode($response, true);
+            return null;
+        }
 
-            return $tokenData['access_token'] ?? null;
-        });
+        $tokenData = json_decode((string) $response, true);
+        $token = $tokenData['access_token'] ?? null;
+
+        if (is_string($token) && $token !== '') {
+            Cache::put('ga4_service_access_token', $token, 3000);
+
+            return $token;
+        }
+
+        return null;
     }
 
     /**
@@ -238,7 +247,7 @@ class Ga4DataClient
             ];
         }
 
-        $data = json_decode($response, true);
+        $data = json_decode((string) $response, true);
 
         return [
             'status' => 'success',

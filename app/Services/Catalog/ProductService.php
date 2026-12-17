@@ -7,6 +7,7 @@ use App\Models\Principal;
 use App\Models\Product;
 use App\Models\ProductCategory;
 use App\Models\Sector;
+use App\Services\System\StorageCleaner;
 use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Cache;
@@ -531,8 +532,35 @@ class ProductService
             return 0;
         }
 
+        $productsToDelete = Product::whereIn('id', $ids)
+            ->get(['id', 'image', 'datasheet_url', 'msds_url', 'gallery_images']);
+
+        $filesToCheck = [];
+        foreach ($productsToDelete as $p) {
+            if ($p->image) {
+                $filesToCheck[] = $p->image;
+            }
+            if ($p->datasheet_url) {
+                $filesToCheck[] = $p->datasheet_url;
+            }
+            if ($p->msds_url) {
+                $filesToCheck[] = $p->msds_url;
+            }
+            if (is_array($p->gallery_images)) {
+                foreach ($p->gallery_images as $gImg) {
+                    if (is_string($gImg) && $gImg !== '') {
+                        $filesToCheck[] = $gImg;
+                    }
+                }
+            }
+        }
+
         DB::table('product_sector')->whereIn('product_id', $ids)->delete();
         $count = Product::whereIn('id', $ids)->delete();
+
+        foreach (array_unique($filesToCheck) as $fileUrl) {
+            StorageCleaner::deleteIfUnreferenced($fileUrl);
+        }
 
         $this->clearProductsCache();
         Product::clearCategoriesCache();
