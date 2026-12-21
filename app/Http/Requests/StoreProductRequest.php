@@ -61,7 +61,7 @@ class StoreProductRequest extends FormRequest
             'image_file' => ['nullable', 'image', 'mimes:jpg,jpeg,png,gif,webp', 'max:5120'],
             'image_url' => ['nullable', 'string', 'max:2048', 'regex:/^(\/|https?:\/\/)/i'],
             'gallery_files' => ['nullable', 'array', 'max:10'],
-            'gallery_files.*' => ['nullable', 'file', 'image', 'mimes:jpg,jpeg,png,gif,webp', 'max:5120'],
+            'gallery_files.*' => ['nullable', 'file', 'mimes:jpg,jpeg,png,gif,webp,mp4,webm,mov,m4v,ogv,ogg,avi,mkv,3gp,wmv,flv', 'max:65536'],
         ];
     }
 

@@ -66,7 +66,7 @@ trait HandlesImageUploads
 
                 $mimeType = $file->getMimeType();
                 $allowedMimes = ['image/jpeg', 'image/png', 'image/webp', 'image/gif'];
-                if (! in_array($mimeType, $allowedMimes, true)) {
+                if (! in_array($mimeType, $allowedMimes, true) && ! str_starts_with((string) $mimeType, 'video/')) {
                     throw ValidationException::withMessages([
                         $fileKey => ['Tipe file yang diunggah bukan file gambar yang sah.'],
                     ]);
@@ -172,27 +172,50 @@ trait HandlesImageUploads
                 continue;
             }
 
-            if ($file->getSize() > $maxSizeBytes) {
+            $extension = strtolower($file->getClientOriginalExtension());
+            $videoExtensions = ['mp4', 'webm', 'mov', 'm4v', 'ogv', 'ogg', 'avi', 'mkv', '3gp', 'wmv', 'flv'];
+            $isVideo = in_array($extension, $videoExtensions, true);
+            $effectiveMaxBytes = $isVideo ? 67108864 : $maxSizeBytes; // 64MB video, 5MB gambar
+
+            if ($file->getSize() > $effectiveMaxBytes) {
+                $label = $isVideo ? 'video' : 'gambar';
                 throw ValidationException::withMessages([
-                    $fileKey => ['Salah satu file gambar galeri berukuran terlalu besar (maksimal '.round($maxSizeBytes / 1024 / 1024).'MB).'],
+                    $fileKey => ["Salah satu file {$label} galeri berukuran terlalu besar (maksimal ".round($effectiveMaxBytes / 1024 / 1024).'MB).'],
                 ]);
             }
 
-            $extension = strtolower($file->getClientOriginalExtension());
-            $allowedExtensions = ['jpg', 'jpeg', 'png', 'webp', 'gif'];
-
+            $allowedExtensions = ['jpg', 'jpeg', 'png', 'webp', 'gif', 'mp4', 'webm', 'mov', 'm4v', 'ogv', 'ogg', 'avi', 'mkv', '3gp', 'wmv', 'flv'];
             if ($extension === 'svg' || ! in_array($extension, $allowedExtensions, true)) {
                 throw ValidationException::withMessages([
-                    $fileKey => ['Format gambar galeri tidak valid. Gunakan JPG, JPEG, PNG, WEBP, atau GIF.'],
+                    $fileKey => ['Format file galeri tidak valid. Gunakan gambar (JPG, PNG, WEBP, GIF) atau video.'],
                 ]);
             }
 
             $mimeType = $file->getMimeType();
-            $allowedMimes = ['image/jpeg', 'image/png', 'image/webp', 'image/gif'];
-            if (! in_array($mimeType, $allowedMimes, true)) {
+            $allowedMimes = ['image/jpeg', 'image/png', 'image/webp', 'image/gif', 'video/mp4', 'video/webm'];
+            if (! in_array($mimeType, $allowedMimes, true) && ! str_starts_with((string) $mimeType, 'video/')) {
                 throw ValidationException::withMessages([
-                    $fileKey => ['Salah satu file yang diunggah bukan file gambar yang sah.'],
+                    $fileKey => ['Salah satu file yang diunggah bukan file gambar/video yang sah.'],
                 ]);
+            }
+
+            if ($isVideo) {
+                try {
+                    $filename = time().'_'.Str::random(16).'.'.$extension;
+                    $relativePath = $folder.'/'.$filename;
+                    $storedVideo = Storage::disk('public')->putFileAs($folder, $file, $filename);
+                    $storedPath = ($storedVideo && Storage::disk('public')->exists($relativePath))
+                        ? '/storage/'.$relativePath
+                        : null;
+                    if ($storedPath !== null) {
+                        $stored[] = $storedPath;
+                    }
+                } catch (\Throwable $e) {
+                    Log::error("HandlesImageUploads::handleMultipleImageUploads - Upload video galeri index [{$index}] gagal", [
+                        'message' => $e->getMessage(),
+                    ]);
+                }
+                continue;
             }
 
             try {

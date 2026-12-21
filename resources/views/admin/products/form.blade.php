@@ -320,7 +320,16 @@
               @foreach($product['gallery_images'] as $galleryPath)
                 <div class="col-4 col-sm-3 col-md-2">
                   <div class="position-relative" style="aspect-ratio: 1/1; overflow: hidden; border: 1px solid var(--color-border); border-radius: 8px; background: #FFFFFF; box-shadow: var(--shadow-xs);">
-                    <img src="{{ $galleryPath }}" alt="Galeri" style="width: 100%; height: 100%; object-fit: cover;">
+                    @php
+                      $galExt = strtolower(pathinfo(parse_url($galleryPath, PHP_URL_PATH) ?? '', PATHINFO_EXTENSION));
+                      $isGalVideo = in_array($galExt, ['mp4', 'webm', 'mov', 'm4v', 'ogv', 'ogg', 'avi', 'mkv', '3gp', 'wmv', 'flv'], true);
+                    @endphp
+                    @if($isGalVideo)
+                      <video src="{{ $galleryPath }}" muted playsinline preload="metadata" style="width: 100%; height: 100%; object-fit: cover; background: #000;"></video>
+                      <span class="position-absolute bottom-0 start-0 m-1 px-1 rounded" style="background: rgba(15, 20, 25, 0.78); color: #fff; font-size: 0.62rem; font-weight: 700;">VIDEO</span>
+                    @else
+                      <img src="{{ $galleryPath }}" alt="Galeri" style="width: 100%; height: 100%; object-fit: cover;">
+                    @endif
                     <label class="position-absolute top-0 end-0 m-1 d-flex align-items-center gap-1" style="cursor: pointer; font-size: 0.7rem; background: rgba(17, 24, 39, 0.75); color: #FFFFFF; border-radius: 4px; padding: 2px 6px;" title="Hapus foto ini">
                       <input type="checkbox" name="remove_gallery[]" value="{{ $galleryPath }}" class="form-check-input m-0" style="width: 0.9rem; height: 0.9rem;">
                       <i data-lucide="trash-2" style="color: #FFFFFF;"></i>
@@ -336,7 +345,7 @@
         <x-admin.dropzone 
           id="gallery_dropzone"
           title="+ Klik di sini untuk menambah foto galeri"
-          subtitle="Dapat memilih beberapa file sekaligus (Ctrl/Shift) atau menambah foto satu per satu (Maks. 5MB per file, format JPG, PNG, WEBP)."
+          subtitle="Bisa pilih foto atau video sekaligus (Foto maks. 5MB: JPG/PNG/WEBP · Video maks. 64MB: semua format video)."
         />
 
         {{-- Previews of newly selected files --}}
@@ -353,7 +362,7 @@
         </div>
 
         {{-- Synced hidden file input holding all staged files for form submission --}}
-        <input type="file" id="gallery_files" name="gallery_files[]" accept="image/*" multiple style="display: none;">
+        <input type="file" id="gallery_files" name="gallery_files[]" accept="image/*,video/*,.mp4,.webm,.mov,.m4v,.ogv,.ogg,.avi,.mkv,.3gp,.wmv,.flv" multiple style="display: none;">
       </div>
 
             {{-- Terjemahan Bahasa Inggris (Opsional) --}}
@@ -580,12 +589,18 @@
       var maxAllowed = 10;
       var existingCount = {{ !empty($product['gallery_images']) ? count($product['gallery_images']) : 0 }};
 
+      function isVideoFile(file) {
+        if (file.type && file.type.startsWith('video/')) return true;
+        var ext = (file.name || '').split('.').pop().toLowerCase();
+        return ['mp4', 'webm', 'mov', 'm4v', 'ogv', 'ogg', 'avi', 'mkv', '3gp', 'wmv', 'flv'].indexOf(ext) !== -1;
+      }
+
       function updateUI() {
         var totalStaged = dt.files.length;
         var totalCombined = existingCount + totalStaged;
 
         if (countBadge) {
-          countBadge.textContent = totalStaged + ' foto baru dipilih (Total: ' + totalCombined + '/' + maxAllowed + ')';
+          countBadge.textContent = totalStaged + ' media baru dipilih (Total: ' + totalCombined + '/' + maxAllowed + ')';
           countBadge.style.display = totalStaged > 0 ? 'inline-block' : 'none';
         }
 
@@ -609,10 +624,21 @@
           card.className = 'position-relative';
           card.style.cssText = 'aspect-ratio: 1/1; overflow: hidden; border: 1px solid var(--color-border); border-radius: 8px; background: #FFFFFF; box-shadow: var(--shadow-xs);';
 
-          var img = document.createElement('img');
-          img.src = URL.createObjectURL(file);
-          img.alt = file.name;
-          img.style.cssText = 'width: 100%; height: 100%; object-fit: cover;';
+          var isVid = isVideoFile(file);
+          var mediaEl;
+          if (isVid) {
+            mediaEl = document.createElement('video');
+            mediaEl.src = URL.createObjectURL(file);
+            mediaEl.muted = true;
+            mediaEl.playsInline = true;
+            mediaEl.preload = 'metadata';
+            mediaEl.style.cssText = 'width: 100%; height: 100%; object-fit: cover; background: #000;';
+          } else {
+            mediaEl = document.createElement('img');
+            mediaEl.src = URL.createObjectURL(file);
+            mediaEl.alt = file.name;
+            mediaEl.style.cssText = 'width: 100%; height: 100%; object-fit: cover;';
+          }
 
           var delBtn = document.createElement('button');
           delBtn.type = 'button';
@@ -631,8 +657,14 @@
           sizeBadge.style.cssText = 'background: rgba(17,24,39,0.75); color: #fff; font-size: 0.65rem; font-family: var(--font-mono); font-weight: 600;';
           sizeBadge.textContent = file.size > 1048576 ? (file.size / 1048576).toFixed(1) + 'MB' : Math.round(file.size / 1024) + 'KB';
 
-          card.appendChild(img);
+          card.appendChild(mediaEl);
           card.appendChild(delBtn);
+          if (isVid) {
+            var vidTag = document.createElement('span');
+            vidTag.textContent = 'VIDEO';
+            vidTag.style.cssText = 'position: absolute; top: 4px; left: 4px; background: rgba(15,20,25,0.78); color: #fff; font-size: 0.6rem; font-weight: 700; padding: 1px 5px; border-radius: 4px;';
+            card.appendChild(vidTag);
+          }
           card.appendChild(sizeBadge);
           col.appendChild(card);
           previewContainer.appendChild(col);
@@ -653,13 +685,13 @@
         var currentCombined = existingCount + dt.files.length;
         var availableSlots = maxAllowed - currentCombined;
         if (availableSlots <= 0) {
-          alert('Maksimal ' + maxAllowed + ' foto galeri tercapai.');
+          alert('Maksimal ' + maxAllowed + ' media galeri tercapai.');
           return;
         }
 
         var toAdd = Array.from(files).slice(0, availableSlots);
         toAdd.forEach(function(file) {
-          if (file.type.startsWith('image/')) {
+          if (file.type.startsWith('image/') || isVideoFile(file)) {
             dt.items.add(file);
           }
         });
@@ -670,7 +702,7 @@
 
       var tempPicker = document.createElement('input');
       tempPicker.type = 'file';
-      tempPicker.accept = 'image/*';
+      tempPicker.accept = 'image/*,video/*,.mp4,.webm,.mov,.m4v,.ogv,.ogg,.avi,.mkv,.3gp,.wmv,.flv';
       tempPicker.multiple = true;
       tempPicker.style.display = 'none';
       document.body.appendChild(tempPicker);

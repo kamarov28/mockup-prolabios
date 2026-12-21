@@ -157,14 +157,62 @@
 
             <div class="row g-5">
               <div class="col-md-5">
-                <div class="detail-product-img-wrap" data-bs-toggle="modal" data-bs-target="#imageLightboxModal" title="{{ __('Klik untuk memperbesar gambar') }}">
-                  <img id="main-product-image" src="{{ $mainImage }}" alt="{{ $product['title'] }} &mdash; Instrumen & Reagen Laboratorium" class="detail-product-img" width="500" height="350" fetchpriority="high" decoding="async" data-fallback-src="{{ asset('images/placeholder.svg') }}">
+                @php
+                  $isVideoMedia = function ($path) {
+                    $ext = strtolower(pathinfo(parse_url((string) $path, PHP_URL_PATH) ?? '', PATHINFO_EXTENSION));
+                    return in_array($ext, ['mp4', 'webm', 'mov', 'm4v', 'ogv', 'ogg', 'avi', 'mkv', '3gp', 'wmv', 'flv'], true);
+                  };
+                  $mainIsVideo = $isVideoMedia($mainImage);
+                @endphp
+                <div id="main-product-media-wrap" class="detail-product-img-wrap position-relative {{ $mainIsVideo ? 'is-video-active' : '' }}" data-bs-toggle="modal" data-bs-target="#imageLightboxModal" title="{{ __('Klik untuk memperbesar gambar') }}">
+                  <img id="main-product-image"
+                       src="{{ $mainIsVideo ? asset('images/placeholder.svg') : $mainImage }}"
+                       alt="{{ $product['title'] }} &mdash; Instrumen & Reagen Laboratorium"
+                       class="detail-product-img {{ $mainIsVideo ? 'd-none' : '' }}"
+                       width="500" height="350" fetchpriority="high" decoding="async"
+                       data-fallback-src="{{ asset('images/placeholder.svg') }}">
+                  <div id="main-video-container" class="position-relative {{ $mainIsVideo ? '' : 'd-none' }}" style="width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; line-height: 0;">
+                    <video id="main-product-video"
+                           class="detail-product-img"
+                           @if($mainIsVideo) src="{{ $mainImage }}" @endif
+                           autoplay muted loop playsinline preload="metadata"
+                           style="max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; background: #000; border-radius: 8px; cursor: pointer;"></video>
+                    <button type="button"
+                            id="btn-video-mute-toggle"
+                          aria-label="{{ __('Aktifkan suara') }}"
+                          title="{{ __('Aktifkan / bisukan suara') }}"
+                          data-muted="1"
+                          style="position: absolute; right: 12px; bottom: 12px; z-index: 5; width: 34px; height: 34px; border-radius: 999px; border: none; background: rgba(15, 20, 25, 0.75); backdrop-filter: blur(4px); color: #ffffff; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; transition: background 0.15s ease;">
+                    <svg id="icon-vol-muted" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                      <line x1="23" y1="9" x2="17" y2="15"></line>
+                      <line x1="17" y1="9" x2="23" y2="15"></line>
+                    </svg>
+                    <svg id="icon-vol-unmuted" class="d-none" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                      <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                      <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+                    </svg>
+                    </button>
+                  </div>
                 </div>
                 @if(count($allImages) > 1)
                   <div class="d-flex gap-2 mt-3 flex-wrap product-gallery-thumbs">
                     @foreach($allImages as $imgPath)
-                      <div class="gallery-thumb {{ $loop->first ? 'active' : '' }}" data-img="{{ $imgPath }}" role="button" tabindex="0" aria-label="Foto produk {{ $loop->iteration }}">
-                        <img src="{{ $imgPath }}" alt="Foto produk {{ $loop->iteration }}" width="60" height="60" loading="lazy" decoding="async" data-fallback-src="{{ asset('images/placeholder.svg') }}">
+                      @php $thumbIsVideo = $isVideoMedia($imgPath); @endphp
+                      <div class="gallery-thumb position-relative {{ $loop->first ? 'active' : '' }}"
+                           data-img="{{ $imgPath }}"
+                           data-media-type="{{ $thumbIsVideo ? 'video' : 'image' }}"
+                           role="button" tabindex="0"
+                           aria-label="{{ $thumbIsVideo ? 'Video produk' : 'Foto produk' }} {{ $loop->iteration }}">
+                        @if($thumbIsVideo)
+                          <video src="{{ $imgPath }}" muted playsinline preload="metadata" style="width: 100%; height: 100%; object-fit: cover; display: block; background: #000;"></video>
+                          <span aria-hidden="true" style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: rgba(15, 20, 25, 0.28); color: #fff; pointer-events: none;">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
+                          </span>
+                        @else
+                          <img src="{{ $imgPath }}" alt="Foto produk {{ $loop->iteration }}" width="60" height="60" loading="lazy" decoding="async" data-fallback-src="{{ asset('images/placeholder.svg') }}">
+                        @endif
                       </div>
                     @endforeach
                   </div>
@@ -540,7 +588,33 @@
     </div>
   </section>
 
-  <script @nonce>
+  <style>
+  #btn-video-mute-toggle {
+    background: rgba(15, 20, 25, 0.78) !important;
+    color: #ffffff !important;
+    border: none !important;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25) !important;
+    transform: none !important;
+    transition: background-color 0.15s ease !important;
+  }
+  #btn-video-mute-toggle:hover,
+  #btn-video-mute-toggle:focus {
+    background: rgba(39, 44, 48, 0.92) !important;
+    color: #ffffff !important;
+    transform: none !important;
+    outline: none !important;
+  }
+  .detail-product-img-wrap.is-video-active::after,
+  .detail-product-img-wrap.is-video-active:hover::after {
+    display: none !important;
+    content: none !important;
+    opacity: 0 !important;
+  }
+  .detail-product-img-wrap.is-video-active:hover .detail-product-img {
+    transform: none !important;
+  }
+</style>
+<script @nonce>
     document.getElementById('btn-sticky-add-cart')?.addEventListener('click', function() {
       document.getElementById('beli-produk-form')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
     });
@@ -635,4 +709,124 @@
       });
     })();
   </script>
+<style>
+  #btn-video-mute-toggle {
+    background: rgba(15, 20, 25, 0.78) !important;
+    color: #ffffff !important;
+    border: none !important;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25) !important;
+    transform: none !important;
+    transition: background-color 0.15s ease !important;
+  }
+  #btn-video-mute-toggle:hover,
+  #btn-video-mute-toggle:focus {
+    background: rgba(39, 44, 48, 0.92) !important;
+    color: #ffffff !important;
+    transform: none !important;
+    outline: none !important;
+  }
+  .detail-product-img-wrap.is-video-active::after,
+  .detail-product-img-wrap.is-video-active:hover::after {
+    display: none !important;
+    content: none !important;
+    opacity: 0 !important;
+  }
+  .detail-product-img-wrap.is-video-active:hover .detail-product-img {
+    transform: none !important;
+  }
+</style>
+<script @nonce>
+  document.addEventListener('DOMContentLoaded', () => {
+    const mediaWrap = document.getElementById('main-product-media-wrap');
+    const mainImg = document.getElementById('main-product-image');
+    const videoContainer = document.getElementById('main-video-container');
+    const mainVideo = document.getElementById('main-product-video');
+    const muteBtn = document.getElementById('btn-video-mute-toggle');
+    const iconMuted = document.getElementById('icon-vol-muted');
+    const iconUnmuted = document.getElementById('icon-vol-unmuted');
+    const lightboxImg = document.getElementById('lightbox-product-image');
+
+    if (!mediaWrap || !mainImg || !mainVideo || !muteBtn) return;
+
+    const syncMuteUi = () => {
+      const isMuted = mainVideo.muted;
+      muteBtn.setAttribute('data-muted', isMuted ? '1' : '0');
+      muteBtn.setAttribute('aria-label', isMuted ? 'Aktifkan suara' : 'Bisukan suara');
+      if (iconMuted) iconMuted.classList.toggle('d-none', !isMuted);
+      if (iconUnmuted) iconUnmuted.classList.toggle('d-none', isMuted);
+    };
+
+    const setActiveMedia = (src, type) => {
+      if (type === 'video') {
+        mainImg.classList.add('d-none');
+        mediaWrap.classList.add('is-video-active');
+        if (videoContainer) videoContainer.classList.remove('d-none');
+        mediaWrap.removeAttribute('data-bs-toggle');
+        mediaWrap.removeAttribute('data-bs-target');
+        if (mainVideo.getAttribute('src') !== src) {
+          mainVideo.setAttribute('src', src);
+        }
+        mainVideo.muted = true;
+        mainVideo.play().catch(() => {});
+        syncMuteUi();
+      } else {
+        mainVideo.pause();
+        mediaWrap.classList.remove('is-video-active');
+        if (videoContainer) videoContainer.classList.add('d-none');
+        mainImg.classList.remove('d-none');
+        mainImg.setAttribute('src', src);
+        if (lightboxImg) lightboxImg.setAttribute('src', src);
+        mediaWrap.setAttribute('data-bs-toggle', 'modal');
+        mediaWrap.setAttribute('data-bs-target', '#imageLightboxModal');
+      }
+    };
+
+    // Initial state if main media is video
+    if (videoContainer && !videoContainer.classList.contains('d-none')) {
+      mediaWrap.removeAttribute('data-bs-toggle');
+      mediaWrap.removeAttribute('data-bs-target');
+      syncMuteUi();
+    }
+
+    // X/Twitter-style mute/unmute button
+    muteBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      mainVideo.muted = !mainVideo.muted;
+      if (!mainVideo.muted && mainVideo.paused) {
+        mainVideo.play().catch(() => {});
+      }
+      syncMuteUi();
+    });
+
+    // Click video to toggle play/pause without opening lightbox
+    mainVideo.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (mainVideo.paused) {
+        mainVideo.play().catch(() => {});
+      } else {
+        mainVideo.pause();
+      }
+    });
+
+    // Handle gallery thumbnail clicks (supports both image and video)
+    document.querySelectorAll('.product-gallery-thumbs .gallery-thumb').forEach((thumb) => {
+      const handleSelect = () => {
+        const src = thumb.getAttribute('data-img');
+        const type = thumb.getAttribute('data-media-type') || 'image';
+        if (!src) return;
+        document.querySelectorAll('.product-gallery-thumbs .gallery-thumb').forEach((t) => t.classList.remove('active'));
+        thumb.classList.add('active');
+        setActiveMedia(src, type);
+      };
+      thumb.addEventListener('click', handleSelect, true);
+      thumb.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          handleSelect();
+        }
+      });
+    });
+  });
+</script>
 @endsection
