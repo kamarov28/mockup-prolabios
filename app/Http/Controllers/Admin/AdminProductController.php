@@ -18,6 +18,7 @@ use App\Traits\HandlesImageUploads;
 use App\Traits\PaginatesQuery;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Str;
 use PhpOffice\PhpSpreadsheet\Writer\Xlsx;
 
 class AdminProductController extends Controller
@@ -77,6 +78,11 @@ class AdminProductController extends Controller
             $query->bySector((string) $sector);
         }
 
+        $principal = $request->input('principal');
+        if ($principal) {
+            $query->where('principal_id', $principal);
+        }
+
         $startDate = $request->input('start_date');
         $endDate = $request->input('end_date');
         if ($startDate) {
@@ -108,14 +114,17 @@ class AdminProductController extends Controller
             ->orderBy('sort_order')
             ->orderBy('name')
             ->get(['id', 'name', 'key']);
+        $principals = \App\Models\Principal::orderBy('name')->get(['id', 'name']);
 
         return view('admin.products.index', [
             'products' => $products,
             'sectors' => $sectors,
             'categories' => $categories,
+            'principals' => $principals,
             'search' => $search,
             'category' => $category,
             'sector' => $sector,
+            'principal' => $principal,
             'sort' => $sort,
             'start_date' => $startDate,
             'end_date' => $endDate,
@@ -135,6 +144,9 @@ class AdminProductController extends Controller
         $product = [
             'title' => '',
             'catalog' => '',
+            'group_key' => '',
+            'group_title' => '',
+            'variant_label' => '',
             'category' => '',
             'sub_category' => '',
             'sector' => '',
@@ -147,7 +159,15 @@ class AdminProductController extends Controller
             'is_featured' => false,
         ];
 
-        return view('admin.products.form', compact('sectors', 'product', 'categories', 'principals'));
+        $variantGroups = Product::query()
+            ->whereNotNull('group_key')
+            ->where('group_key', '!=', '')
+            ->selectRaw('group_key, MAX(group_title) as group_title')
+            ->groupBy('group_key')
+            ->orderBy('group_key')
+            ->get();
+
+        return view('admin.products.form', compact('sectors', 'product', 'categories', 'principals', 'variantGroups'));
     }
 
     public function store(StoreProductRequest $request)
@@ -173,6 +193,7 @@ class AdminProductController extends Controller
                     $enTrans['description'] = HtmlSanitizer::clean($enTrans['description']);
                 }
                 $createdProduct->syncTranslations(is_array($enTrans) ? $enTrans : []);
+                $this->syncVariants($createdProduct, $request);
             }
 
             AuditLogger::log('product.create', 'Product', $createdProduct?->id, [
@@ -205,7 +226,16 @@ class AdminProductController extends Controller
             ->orderBy('sort_order')->orderBy('name')->get();
         $principals = Principal::orderBy('name')->get();
 
-        return view('admin.products.form', compact('product', 'sectors', 'categories', 'principals'));
+        $groupKey = $product['group_key'] ?? ($product->group_key ?? null);
+        $childVariants = filled($groupKey)
+            ? Product::query()
+                ->where('group_key', $groupKey)
+                ->where('id', '!=', $id)
+                ->orderBy('id')
+                ->get(['id', 'variant_label', 'catalog', 'price', 'stock'])
+            : collect();
+
+        return view('admin.products.form', compact('product', 'sectors', 'categories', 'principals', 'childVariants'));
     }
 
     public function update(UpdateProductRequest $request, int $id)
@@ -241,6 +271,7 @@ class AdminProductController extends Controller
                 $enTrans['description'] = HtmlSanitizer::clean($enTrans['description']);
             }
             $model->syncTranslations(is_array($enTrans) ? $enTrans : []);
+            $this->syncVariants($model, $request);
         }
 
         AuditLogger::log('product.update', 'Product', $id, [
@@ -430,5 +461,133 @@ class AdminProductController extends Controller
 
             return redirect()->back()->with('error', config('app.debug') ? 'Gagal memproses file Excel: '.$e->getMessage() : 'Gagal memproses file Excel. Pastikan format kolom sesuai template resmi.');
         }
+    }
+
+    private function syncVariants(Product $parent, Request $request): void
+    {
+        if (! $request->boolean('variants_present')) {
+            return;
+        }
+
+        $rawRows = $request->input('variants', []);
+        $rows = [];
+        if (is_array($rawRows)) {
+            foreach ($rawRows as $row) {
+                if (! is_array($row)) {
+                    continue;
+                }
+                $label = trim((string) ($row['label'] ?? ''));
+                $catalog = trim((string) ($row['catalog'] ?? ''));
+                if ($label === '' && $catalog === '') {
+                    continue;
+                }
+                $rows[] = [
+                    'id' => ! empty($row['id']) ? (int) $row['id'] : null,
+                    'label' => $label,
+                    'catalog' => $catalog,
+                    'price' => (float) ($row['price'] ?? 0),
+                    'stock' => (int) ($row['stock'] ?? 0),
+                ];
+            }
+        }
+
+        $existingGroupKey = $parent->group_key;
+
+        if ($rows === []) {
+            if (filled($existingGroupKey)) {
+                Product::query()
+                    ->where('group_key', $existingGroupKey)
+                    ->where('id', '!=', $parent->id)
+                    ->delete();
+                $parent->forceFill([
+                    'group_key' => null,
+                    'group_title' => null,
+                    'variant_label' => null,
+                ])->save();
+            }
+            return;
+        }
+
+        $groupKey = filled($existingGroupKey)
+            ? $existingGroupKey
+            : Str::limit(Str::slug($parent->title ?: 'produk') . '-' . $parent->id, 191, '');
+
+        $groupTitle = filled($request->input('group_title'))
+            ? Str::limit(trim((string) $request->input('group_title')), 255, '')
+            : (filled($parent->group_title) ? $parent->group_title : $parent->title);
+
+        $parentLabel = filled($request->input('variant_label'))
+            ? Str::limit(trim((string) $request->input('variant_label')), 255, '')
+            : $parent->variant_label;
+
+        $parent->forceFill([
+            'group_key' => $groupKey,
+            'group_title' => $groupTitle,
+            'variant_label' => $parentLabel,
+        ])->save();
+
+        $keptIds = [$parent->id];
+        $shared = [
+            'group_key' => $groupKey,
+            'group_title' => $groupTitle,
+            'description' => $parent->description,
+            'datasheet_url' => $parent->datasheet_url,
+            'msds_url' => $parent->msds_url,
+            'category' => $parent->category,
+            'sub_category' => $parent->sub_category,
+            'packaging' => $parent->packaging,
+            'function' => $parent->function,
+            'reference_method' => $parent->reference_method,
+            'sector' => $parent->sector,
+            'principal_id' => $parent->principal_id,
+            'image' => $parent->image,
+            'gallery_images' => $parent->gallery_images,
+            'is_featured' => (bool) $parent->is_featured,
+        ];
+
+        $sectorIds = method_exists($parent, 'sectors')
+            ? $parent->sectors()->pluck('sectors.id')->all()
+            : [];
+
+        foreach ($rows as $row) {
+            $suffix = $row['label'] !== '' ? $row['label'] : $row['catalog'];
+            $variantTitle = Str::limit(trim($groupTitle . ' - ' . $suffix), 255, '');
+
+            $data = array_merge($shared, [
+                'title' => $variantTitle,
+                'catalog' => $row['catalog'],
+                'variant_label' => $row['label'] !== '' ? $row['label'] : null,
+                'price' => $row['price'],
+                'stock' => $row['stock'],
+            ]);
+
+            if ($row['id']) {
+                $child = Product::query()
+                    ->where('id', $row['id'])
+                    ->where('group_key', $groupKey)
+                    ->where('id', '!=', $parent->id)
+                    ->first();
+
+                if ($child) {
+                    $child->forceFill($data)->save();
+                    if ($sectorIds !== [] && method_exists($child, 'sectors')) {
+                        $child->sectors()->sync($sectorIds);
+                    }
+                    $keptIds[] = $child->id;
+                    continue;
+                }
+            }
+
+            $newChild = Product::create($data);
+            if ($sectorIds !== [] && method_exists($newChild, 'sectors')) {
+                $newChild->sectors()->sync($sectorIds);
+            }
+            $keptIds[] = $newChild->id;
+        }
+
+        Product::query()
+            ->where('group_key', $groupKey)
+            ->whereNotIn('id', $keptIds)
+            ->delete();
     }
 }

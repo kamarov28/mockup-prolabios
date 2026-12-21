@@ -30,7 +30,7 @@
   <div class="admin-card-body p-3" style="border-bottom: 1px solid var(--color-border); background: #FFFFFF;">
     <form action="{{ route('admin.products') }}" method="GET">
       <div class="row g-2 align-items-center">
-        <div class="col-md-4">
+        <div class="col-md-3">
           <x-admin.search-input name="s" id="local-search-input" :value="$search" placeholder="Cari nama atau nomor katalog..." :clear-url="route('admin.products', request()->except('s'))" />
         </div>
         <div class="col-md-2">
@@ -50,12 +50,18 @@
           </select>
         </div>
         <div class="col-md-2">
-          <button type="submit" class="admin-btn admin-btn-primary w-100 justify-content-center" style="height: 38px;">
+          <select name="principal" class="form-select" style="height: 38px; font-size: 0.85rem;" aria-label="Filter Prinsipal" data-auto-submit>
+            <option value="">Semua Prinsipal</option>
+            @foreach($principals as $pr)
+              <option value="{{ $pr->id }}" {{ (string) ($principal ?? '') === (string) $pr->id ? 'selected' : '' }}>{{ $pr->name }}</option>
+            @endforeach
+          </select>
+        </div>
+        <div class="col-md-3 d-flex gap-2">
+          <button type="submit" class="admin-btn admin-btn-primary flex-grow-1 justify-content-center" style="height: 38px;">
             <i data-lucide="search"></i> Cari
           </button>
-        </div>
-        <div class="col-md-2">
-          <button type="button" class="admin-btn admin-btn-outline w-100 justify-content-center"
+          <button type="button" class="admin-btn admin-btn-outline flex-grow-1 justify-content-center"
                   data-bs-toggle="collapse" data-bs-target="#advancedProductFilterBlock"
                   aria-expanded="{{ ($sort !== 'newest' || $start_date || $end_date) ? 'true' : 'false' }}"
                   aria-controls="advancedProductFilterBlock" style="height: 38px; font-size: 0.82rem;">

@@ -60,6 +60,9 @@ class ProductFormService
 
         return [
             'catalog' => $request->input('catalog') ?: '',
+            'group_key' => filled($request->input('group_key')) ? Str::limit(trim((string) $request->input('group_key')), 191, '') : null,
+            'group_title' => filled($request->input('group_title')) ? Str::limit(trim((string) $request->input('group_title')), 255, '') : null,
+            'variant_label' => filled($request->input('variant_label')) ? Str::limit(trim((string) $request->input('variant_label')), 255, '') : null,
             'title' => $title,
             'description' => $request->input('description') ?: '',
             'datasheet_url' => $datasheetUrl,

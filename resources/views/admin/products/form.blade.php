@@ -89,6 +89,134 @@
             </div>
           </div>
         </div>
+        <div class="col-12">
+          <div class="p-3 rounded" style="background: #F8FAFC; border: 1px solid var(--color-border);">
+            <input type="hidden" name="variants_present" value="1">
+            <div class="d-flex align-items-start justify-content-between gap-2 mb-2">
+              <div>
+                <div class="fw-bold" style="color: var(--color-text-main); font-size: 0.88rem;">
+                  <i data-lucide="layers" class="me-1" style="width: 15px; height: 15px;"></i>
+                  Varian Produk (Opsional)
+                </div>
+                <div class="text-muted small" style="font-size: 0.78rem;">
+                  Foto, video galeri, deskripsi, kategori, sektor, prinsipal, dan dokumen PDF otomatis disalin dari produk utama ini. Setiap varian cukup diatur <strong>Label Varian</strong>, <strong>No. Katalog</strong>, <strong>Harga</strong>, dan <strong>Stok</strong>-nya.
+                </div>
+              </div>
+              <button type="button" id="btn_add_variant_row" class="admin-btn admin-btn-outline btn-sm text-nowrap" style="height: 32px; font-size: 0.78rem;">
+                + Tambah Varian
+              </button>
+            </div>
+
+            <div class="row g-2 mb-3">
+              <div class="col-md-6">
+                <label for="group_title" class="admin-form-label mb-1" style="font-size: 0.78rem;">Nama Grup Induk (Opsional)</label>
+                <input type="text" class="form-control form-control-sm" id="group_title" name="group_title"
+                       value="{{ old('group_title', $product['group_title'] ?? '') }}"
+                       placeholder="Kosongkan untuk pakai Nama Produk di atas">
+              </div>
+              <div class="col-md-6">
+                <label for="variant_label" class="admin-form-label mb-1" style="font-size: 0.78rem;">Label Varian Utama (Produk Ini)</label>
+                <input type="text" class="form-control form-control-sm" id="variant_label" name="variant_label"
+                       value="{{ old('variant_label', $product['variant_label'] ?? '') }}"
+                       placeholder="Contoh: 0.001–10 EU/ml">
+              </div>
+            </div>
+
+            @php
+              $initialVariants = old('variants');
+              if (!is_array($initialVariants)) {
+                  $initialVariants = isset($childVariants)
+                      ? $childVariants->map(fn ($v) => [
+                          'id' => $v->id,
+                          'label' => $v->variant_label ?? '',
+                          'catalog' => $v->catalog ?? '',
+                          'price' => $v->price ?? 0,
+                          'stock' => $v->stock ?? 0,
+                      ])->values()->all()
+                      : [];
+              }
+            @endphp
+
+            <div id="variants_empty_hint" class="text-muted small py-2 {{ count($initialVariants) > 0 ? 'd-none' : '' }}" style="font-size: 0.78rem;">
+              Belum ada varian tambahan. Klik <strong>+ Tambah Varian</strong> untuk menambahkan.
+            </div>
+
+            <div class="table-responsive {{ count($initialVariants) > 0 ? '' : 'd-none' }}" id="variants_table_wrap">
+              <table class="table table-sm align-middle mb-0" style="background: #fff; border: 1px solid var(--color-border); border-radius: 6px;">
+                <thead style="background: #F1F5F9; font-size: 0.75rem;">
+                  <tr>
+                    <th style="width: 30%;">Label Varian</th>
+                    <th style="width: 22%;">No. Katalog</th>
+                    <th style="width: 24%;">Harga (Rp)</th>
+                    <th style="width: 14%;">Stok</th>
+                    <th style="width: 10%;" class="text-center">Hapus</th>
+                  </tr>
+                </thead>
+                <tbody id="variants_repeater_body">
+                  @foreach($initialVariants as $vi => $vRow)
+                    <tr class="variant-row">
+                      <td>
+                        <input type="hidden" name="variants[{{ $vi }}][id]" value="{{ $vRow['id'] ?? '' }}">
+                        <input type="text" class="form-control form-control-sm" name="variants[{{ $vi }}][label]" value="{{ $vRow['label'] ?? '' }}" placeholder="Contoh: 400 tests/kit">
+                      </td>
+                      <td>
+                        <input type="text" class="form-control form-control-sm" name="variants[{{ $vi }}][catalog]" value="{{ $vRow['catalog'] ?? '' }}" placeholder="Contoh: KT0852">
+                      </td>
+                      <td>
+                        <input type="number" min="0" step="1" class="form-control form-control-sm" name="variants[{{ $vi }}][price]" value="{{ $vRow['price'] ?? 0 }}" placeholder="0">
+                      </td>
+                      <td>
+                        <input type="number" min="0" step="1" class="form-control form-control-sm" name="variants[{{ $vi }}][stock]" value="{{ $vRow['stock'] ?? 0 }}" placeholder="0">
+                      </td>
+                      <td class="text-center">
+                        <button type="button" class="btn btn-sm btn-outline-danger btn-remove-variant" title="Hapus varian" style="padding: 2px 8px;">&times;</button>
+                      </td>
+                    </tr>
+                  @endforeach
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+        <script @nonce>
+          document.addEventListener('DOMContentLoaded', function () {
+            var addBtn = document.getElementById('btn_add_variant_row');
+            var tbody = document.getElementById('variants_repeater_body');
+            var tableWrap = document.getElementById('variants_table_wrap');
+            var emptyHint = document.getElementById('variants_empty_hint');
+            if (!addBtn || !tbody) return;
+
+            var nextIdx = tbody.querySelectorAll('.variant-row').length;
+
+            function refreshState() {
+              var hasRows = tbody.querySelectorAll('.variant-row').length > 0;
+              if (tableWrap) tableWrap.classList.toggle('d-none', !hasRows);
+              if (emptyHint) emptyHint.classList.toggle('d-none', hasRows);
+            }
+
+            addBtn.addEventListener('click', function () {
+              var i = nextIdx++;
+              var tr = document.createElement('tr');
+              tr.className = 'variant-row';
+              tr.innerHTML =
+                '<td><input type="hidden" name="variants[' + i + '][id]" value="">' +
+                '<input type="text" class="form-control form-control-sm" name="variants[' + i + '][label]" placeholder="Contoh: 400 tests/kit"></td>' +
+                '<td><input type="text" class="form-control form-control-sm" name="variants[' + i + '][catalog]" placeholder="Contoh: KT0852"></td>' +
+                '<td><input type="number" min="0" step="1" class="form-control form-control-sm" name="variants[' + i + '][price]" value="0" placeholder="0"></td>' +
+                '<td><input type="number" min="0" step="1" class="form-control form-control-sm" name="variants[' + i + '][stock]" value="0" placeholder="0"></td>' +
+                '<td class="text-center"><button type="button" class="btn btn-sm btn-outline-danger btn-remove-variant" title="Hapus varian" style="padding: 2px 8px;">&times;</button></td>';
+              tbody.appendChild(tr);
+              refreshState();
+            });
+
+            tbody.addEventListener('click', function (e) {
+              if (e.target && e.target.classList.contains('btn-remove-variant')) {
+                e.target.closest('.variant-row').remove();
+                refreshState();
+              }
+            });
+          });
+        </script>
         <div class="col-md-6">
           <div class="admin-form-group mb-0">
             <label class="admin-form-label">Dokumen Spesifikasi Teknis (Datasheet PDF)</label>
