@@ -14,7 +14,7 @@ class AdminController extends Controller
     // ----------------------------------------------------
     public function showLogin(HomepageService $homepage)
     {
-        if (Auth::check()) {
+        if (Auth::check() && Auth::user()?->isAdmin()) {
             return redirect()->route('admin.dashboard');
         }
 

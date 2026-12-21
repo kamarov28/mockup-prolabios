@@ -49,6 +49,9 @@ class Product extends Model
         'catalog',
         'title',
         'slug',
+        'group_key',
+        'group_title',
+        'variant_label',
         'description',
         'datasheet_url',
         'msds_url',
@@ -139,6 +142,19 @@ class Product extends Model
     {
         return $this->belongsToMany(Sector::class, 'product_sector', 'product_id', 'sector_id')
             ->withTimestamps();
+    }
+
+    public function variants(): HasMany
+    {
+        return $this->hasMany(self::class, 'group_key', 'group_key')
+            ->whereNotNull('group_key')
+            ->orderBy('catalog')
+            ->orderBy('id');
+    }
+
+    public function getDisplayTitleAttribute(): string
+    {
+        return ! empty($this->group_title) ? $this->group_title : $this->title;
     }
 
     public function rfqItems(): HasMany

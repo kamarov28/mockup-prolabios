@@ -44,7 +44,7 @@ class Sector extends Model
 
     public function subscribers(): BelongsToMany
     {
-        return $this->belongsToMany(NewsletterSubscriber::class, 'newsletter_subscriber_sector', 'sector_id', 'newsletter_subscriber_id')
+        return $this->belongsToMany(NewsletterSubscriber::class, 'newsletter_subscriber_sector', 'sector_id', 'subscriber_id')
             ->withTimestamps();
     }
 

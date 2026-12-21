@@ -30,6 +30,9 @@ class ProductService
             'catalog',
             'title',
             'slug',
+            'group_key',
+            'group_title',
+            'variant_label',
             'category',
             'sub_category',
             'sector',
@@ -207,7 +210,7 @@ class ProductService
     {
         $v = self::getProductsCacheVersion();
         $page = max(1, (int) request()->input('page', 1));
-        $cacheKey = 'products_paginated_v2_'.$v.'_'.$this->buildFiltersCacheHash($filters).'_'.$perPage.'_p'.$page;
+        $cacheKey = 'products_paginated_v3_'.$v.'_'.$this->buildFiltersCacheHash($filters).'_'.$perPage.'_p'.$page;
 
         $cached = Cache::get($cacheKey);
         if (is_array($cached) && isset($cached['total'], $cached['items']) && is_array($cached['items'])) {
@@ -231,6 +234,19 @@ class ProductService
             ->orderBy('id');
 
         $this->applyProductFilters($query, $filters);
+
+        // Tampilkan 1 kartu perwakilan per group_key saat browsing biasa (lewati saat search spesifik)
+        if (empty($filters['search'])) {
+            $query->where(function ($q) {
+                $q->whereNull('group_key')
+                    ->orWhereIn('id', function ($sub) {
+                        $sub->selectRaw('MIN(id)')
+                            ->from('products')
+                            ->whereNotNull('group_key')
+                            ->groupBy('group_key');
+                    });
+            });
+        }
 
         $paginator = $query->paginate($perPage, $this->listColumns(), 'page', $page)->withQueryString();
 
@@ -583,6 +599,9 @@ class ProductService
             $rows[] = [
                 'catalog' => $p['catalog'] ?? null,
                 'title' => $p['title'],
+                'group_key' => $p['group_key'] ?? null,
+                'group_title' => $p['group_title'] ?? null,
+                'variant_label' => $p['variant_label'] ?? null,
                 'description' => HtmlSanitizer::clean($p['description'] ?? null),
                 'datasheet_url' => $p['datasheet_url'] ?? null,
                 'msds_url' => $p['msds_url'] ?? null,
@@ -611,7 +630,7 @@ class ProductService
                 Product::upsert(
                     $rowChunk,
                     ['title'],
-                    ['catalog', 'description', 'datasheet_url', 'msds_url', 'category', 'sub_category', 'packaging', 'function', 'reference_method', 'sector', 'principal_id', 'image', 'price', 'stock', 'is_featured', 'updated_at']
+                    ['catalog', 'group_key', 'group_title', 'variant_label', 'description', 'datasheet_url', 'msds_url', 'category', 'sub_category', 'packaging', 'function', 'reference_method', 'sector', 'principal_id', 'image', 'price', 'stock', 'is_featured', 'updated_at']
                 );
 
                 $titles = array_column($rowChunk, 'title');

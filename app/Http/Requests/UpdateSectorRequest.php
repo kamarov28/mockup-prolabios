@@ -9,7 +9,7 @@ class UpdateSectorRequest extends FormRequest
 {
     public function authorize(): bool
     {
-        return Auth::check();
+        return Auth::check() && (bool) Auth::user()?->canManageCatalog();
     }
 
     public function rules(): array

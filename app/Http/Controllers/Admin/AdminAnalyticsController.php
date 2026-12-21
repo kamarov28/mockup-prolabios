@@ -70,8 +70,6 @@ class AdminAnalyticsController extends Controller
             return redirect()->route('admin.analytics.index')->with('error', 'GA4 Property ID harus berupa angka numerik.');
         }
 
-        $homeData = $homepage->getHomepageDataFresh();
-        $homeData['ga4_property_id'] = $clean;
         $homepage->saveHomepageData(['ga4_property_id' => $clean]);
 
         AuditLogger::log('analytics.property_update', 'Analytics', null, [

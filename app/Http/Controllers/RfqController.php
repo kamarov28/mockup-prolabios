@@ -91,7 +91,7 @@ class RfqController extends Controller
 
                 // Use fresh DB price when available; fall back to session-cached value
                 $origPrice = $product ? (float) ($product->price ?? 0) : (float) ($item['price'] ?? 0);
-                $qty = max(1, min(99999, (int) ($item['quantity'] ?? 1)));
+                $qty = max(1, min(CartService::MAX_ITEM_QUANTITY, (int) ($item['quantity'] ?? 1)));
 
                 RfqItem::create([
                     'rfq_id' => $rfq->id,

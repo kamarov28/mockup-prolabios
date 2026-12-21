@@ -40,10 +40,12 @@ class ContactMail extends Mailable
             );
         }
 
-        // Fallback to a generic no-reply address
+        // Fallback to a generic no-reply address (queue-safe without HTTP request context)
+        $host = parse_url((string) config('app.url'), PHP_URL_HOST) ?: 'prolabios.co.id';
+
         return new Envelope(
             subject: $subject,
-            replyTo: [new Address('no-reply@'.request()->getHost())]
+            replyTo: [new Address('no-reply@'.$host)]
         );
     }
 

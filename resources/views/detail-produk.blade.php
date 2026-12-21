@@ -81,11 +81,20 @@
               $allImages = array_values(array_unique(array_merge([$mainImage], $galleryImages)));
               $stock = (int) ($product['stock'] ?? 0);
               $price = (float) ($product['price'] ?? 0);
+              $variants = !empty($product->group_key)
+                ? \App\Models\Product::query()
+                    ->where('group_key', $product->group_key)
+                    ->orderBy('catalog')
+                    ->orderBy('id')
+                    ->get(['id', 'catalog', 'title', 'slug', 'variant_label', 'group_title', 'price', 'stock'])
+                : collect();
+              $hasVariants = $variants->count() > 1;
+              $displayTitle = ($hasVariants && !empty($product->group_title)) ? $product->group_title : $product['title'];
             @endphp
 
             <div class="d-flex align-items-start justify-content-between flex-wrap gap-4 detail-header-divider">
               <div class="flex-grow-1 detail-header-copy">
-                <h1 class="profil-section-title detail-product-title">{{ $product['title'] }}</h1>
+                <h1 class="profil-section-title detail-product-title">{{ $displayTitle }}</h1>
                 <div class="d-flex flex-wrap gap-2 align-items-center mt-2">
                   @if(!empty($product['catalog']))
                     <span class="product-cat-code">CAT. {{ $product['catalog'] }}</span>
@@ -160,6 +169,58 @@
                     @endforeach
                   </div>
                 @endif
+                @if($hasVariants)
+                  <div class="mt-4 card border-0 shadow-none" style="border: 1px solid #E2E8F0 !important; border-radius: 16px; overflow: hidden; background: var(--nb-card);">
+                    <div class="px-3 py-2 d-flex align-items-center justify-content-between" style="background: #F8FAFC; border-bottom: 1px solid #E2E8F0;">
+                      <span class="fw-bold small text-uppercase d-inline-flex align-items-center gap-2" style="color: var(--nb-ink); font-size: 0.74rem; letter-spacing: 0.04em;">
+                        <i data-lucide="layers" style="width: 14px; height: 14px; color: var(--nb-primary);"></i>
+                        {{ __('Pilih Varian') }} ({{ $variants->count() }})
+                      </span>
+                      <span class="small text-muted" id="variant-selected-count" style="font-size: 0.74rem;">1 dipilih</span>
+                    </div>
+                    <div class="table-responsive" style="max-height: 360px; overflow-y: auto;">
+                      <table class="table table-hover align-middle mb-0" id="variant-select-table" style="font-size: 0.84rem;">
+                        <thead style="position: sticky; top: 0; background: #FFFFFF; z-index: 1; box-shadow: 0 1px 0 #E2E8F0;">
+                          <tr>
+                            <th scope="col" class="ps-3 py-2 text-muted fw-semibold" style="font-size: 0.74rem; width: 34%;">{{ __('No. Katalog') }}</th>
+                            <th scope="col" class="py-2 text-muted fw-semibold" style="font-size: 0.74rem;">{{ __('Varian') }}</th>
+                            <th scope="col" class="pe-3 py-2 text-center" style="width: 48px;">
+                              <input type="checkbox" class="form-check-input m-0" id="variant-check-all" title="{{ __('Pilih semua varian') }}" aria-label="{{ __('Pilih semua varian') }}">
+                            </th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          @foreach($variants as $var)
+                            @php
+                              $isCurrent = ((int) $var->id === (int) $product->id);
+                              $varLabel = !empty($var->variant_label) ? $var->variant_label : $var->title;
+                            @endphp
+                            <tr class="variant-row {{ $isCurrent ? 'table-active' : '' }}" style="cursor: pointer;">
+                              <td class="ps-3 py-2 text-nowrap">
+                                @if(!empty($var->catalog))
+                                  <span class="product-cat-code" style="font-size: 0.74rem;">{{ $var->catalog }}</span>
+                                @else
+                                  <span class="text-muted small">&mdash;</span>
+                                @endif
+                              </td>
+                              <td class="py-2" style="color: var(--nb-ink); font-weight: 500;">
+                                {{ $varLabel }}
+                              </td>
+                              <td class="pe-3 py-2 text-center">
+                                <input type="checkbox"
+                                       class="form-check-input m-0 variant-checkbox"
+                                       value="{{ $var->id }}"
+                                       data-title="{{ $var->title }}"
+                                       {{ $isCurrent ? 'checked' : '' }}
+                                       aria-label="Pilih varian {{ $varLabel }}">
+                              </td>
+                            </tr>
+                          @endforeach
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                @endif
               </div>
 
               <div class="col-md-7">
@@ -192,15 +253,15 @@
 
                     @php
                       $catDisplay = $product->categoryRelation?->name
-                        ?? (!empty($product['category']) ? ucwords(str_replace('-', ' ', (string) $product['category'])) : '&mdash;');
+                        ?? (!empty($product['category']) ? ucwords(str_replace('-', ' ', (string) $product['category'])) : '—');
                       $subCatDisplay = $product->subCategoryRelation?->name
-                        ?? (!empty($product['sub_category']) ? ucwords(str_replace('-', ' ', (string) $product['sub_category'])) : '&mdash;');
+                        ?? (!empty($product['sub_category']) ? ucwords(str_replace('-', ' ', (string) $product['sub_category'])) : '—');
                       $sectorDisplay = (isset($product->sectors) && $product->sectors->isNotEmpty())
                         ? $product->sectors->pluck('name')->implode(', ')
-                        : (!empty($product['sector']) ? ucwords(str_replace('-', ' ', (string) $product['sector'])) : '&mdash;');
-                      $packagingDisplay = !empty($product['packaging']) ? $product['packaging'] : ($product->packaging ?? '&mdash;');
-                      $functionDisplay = !empty($product['function']) ? $product['function'] : ($product->function ?? '&mdash;');
-                      $refMethodDisplay = !empty($product['reference_method']) ? $product['reference_method'] : ($product->reference_method ?? '&mdash;');
+                        : (!empty($product['sector']) ? ucwords(str_replace('-', ' ', (string) $product['sector'])) : '—');
+                      $packagingDisplay = !empty($product['packaging']) ? $product['packaging'] : ($product->packaging ?? '—');
+                      $functionDisplay = !empty($product['function']) ? $product['function'] : ($product->function ?? '—');
+                      $refMethodDisplay = !empty($product['reference_method']) ? $product['reference_method'] : ($product->reference_method ?? '—');
                     @endphp
 
                     {{-- Spesifikasi Teknis Produk (2 Kolom, 6 Baris) --}}
@@ -483,5 +544,95 @@
     document.getElementById('btn-sticky-add-cart')?.addEventListener('click', function() {
       document.getElementById('beli-produk-form')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
     });
+
+    (function () {
+      const table = document.getElementById('variant-select-table');
+      const form = document.getElementById('beli-produk-form');
+      if (!table || !form) return;
+
+      const checkAll = document.getElementById('variant-check-all');
+      const countLabel = document.getElementById('variant-selected-count');
+      const checkboxes = Array.from(table.querySelectorAll('.variant-checkbox'));
+      const submitBtn = form.querySelector('button[type="submit"]');
+
+      const updateCount = () => {
+        const checked = checkboxes.filter((cb) => cb.checked);
+        if (countLabel) countLabel.textContent = checked.length + ' dipilih';
+        if (checkAll) {
+          checkAll.checked = checked.length > 0 && checked.length === checkboxes.length;
+          checkAll.indeterminate = checked.length > 0 && checked.length < checkboxes.length;
+        }
+        checkboxes.forEach((cb) => {
+          cb.closest('tr')?.classList.toggle('table-active', cb.checked);
+        });
+      };
+
+      table.querySelectorAll('.variant-row').forEach((row) => {
+        row.addEventListener('click', (e) => {
+          if (e.target.closest('input[type="checkbox"]')) return;
+          const cb = row.querySelector('.variant-checkbox');
+          if (!cb) return;
+          cb.checked = !cb.checked;
+          updateCount();
+        });
+      });
+
+      checkboxes.forEach((cb) => cb.addEventListener('change', updateCount));
+
+      checkAll?.addEventListener('change', () => {
+        checkboxes.forEach((cb) => { cb.checked = checkAll.checked; });
+        updateCount();
+      });
+
+      updateCount();
+
+      form.addEventListener('submit', async (e) => {
+        const selected = checkboxes.filter((cb) => cb.checked);
+        if (selected.length === 0) {
+          e.preventDefault();
+          alert('Pilih minimal 1 varian terlebih dahulu.');
+          return;
+        }
+
+        const qtyInput = document.getElementById('qty-input');
+        const qty = Math.max(1, parseInt(qtyInput?.value || '1', 10) || 1);
+        const token = form.querySelector('input[name="_token"]')?.value || '';
+
+        if (selected.length === 1) {
+          form.querySelector('input[name="id"]').value = selected[0].value;
+          form.querySelector('input[name="title"]').value = selected[0].dataset.title || '';
+          return;
+        }
+
+        e.preventDefault();
+        if (submitBtn) {
+          submitBtn.disabled = true;
+          submitBtn.dataset.origHtml = submitBtn.innerHTML;
+          submitBtn.innerHTML = '<span>Menambahkan ' + selected.length + ' varian...</span>';
+        }
+
+        try {
+          for (const cb of selected) {
+            const fd = new FormData();
+            fd.append('_token', token);
+            fd.append('id', cb.value);
+            fd.append('title', cb.dataset.title || '');
+            fd.append('quantity', String(qty));
+            await fetch(form.action, {
+              method: 'POST',
+              body: fd,
+              credentials: 'same-origin',
+            });
+          }
+          window.location.href = '{{ route("cart.index") }}';
+        } catch (err) {
+          if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.innerHTML = submitBtn.dataset.origHtml || 'Tambah ke Keranjang';
+          }
+          alert('Gagal menambahkan varian ke keranjang. Silakan coba lagi.');
+        }
+      });
+    })();
   </script>
 @endsection

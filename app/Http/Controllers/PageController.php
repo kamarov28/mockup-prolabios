@@ -66,7 +66,7 @@ class PageController extends Controller
     }
 
     /**
-     * Canonical buy / RFQ add redirect: /produk/{slug}/beli â†’ /produk/{slug}
+     * Canonical buy / RFQ add redirect: /produk/{slug}/beli -> /produk/{slug}
      */
     public function beliProduk(string $slug)
     {
@@ -82,7 +82,7 @@ class PageController extends Controller
     }
 
     /**
-     * Legacy /produk/detail?id=123 â†’ permanent redirect to /produk/{slug}
+     * Legacy /produk/detail?id=123 -> permanent redirect to /produk/{slug}
      */
     public function detailProdukLegacy(Request $request)
     {
@@ -100,7 +100,7 @@ class PageController extends Controller
     }
 
     /**
-     * Legacy /produk/beli?id=123 â†’ permanent redirect to /produk/{slug}
+     * Legacy /produk/beli?id=123 -> permanent redirect to /produk/{slug}
      */
     public function beliProdukLegacy(Request $request)
     {

@@ -11,7 +11,7 @@ class UpdateRfqRequest extends FormRequest
 {
     public function authorize(): bool
     {
-        return Auth::check();
+        return Auth::check() && (bool) Auth::user()?->canManageRfqs();
     }
 
     public function rules(): array

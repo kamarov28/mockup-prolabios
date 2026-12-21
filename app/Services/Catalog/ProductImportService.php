@@ -221,99 +221,6 @@ class ProductImportService
                 $seenCatalogsInBatch[$normCatalog] = true;
             }
 
-            $catKey = $categoryLookup[strtolower($rawCategory)] ?? null;
-            $parentCat = null;
-
-            if (! $catKey) {
-                $catSlug = Str::slug($rawCategory);
-                if ($catSlug === '') {
-                    $catSlug = 'kategori-'.time();
-                }
-
-                $parentCat = ProductCategory::whereNull('parent_id')
-                    ->where(function ($q) use ($rawCategory, $catSlug) {
-                        $q->where('key', $catSlug)
-                            ->orWhereRaw('LOWER(name) = ?', [strtolower($rawCategory)]);
-                    })->first();
-
-                if (! $parentCat) {
-                    $uniqueKey = $catSlug;
-                    $counter = 1;
-                    while (ProductCategory::where('key', $uniqueKey)->exists()) {
-                        $uniqueKey = $catSlug.'-'.$counter++;
-                    }
-
-                    $parentCat = ProductCategory::create([
-                        'key' => $uniqueKey,
-                        'name' => $rawCategory,
-                        'parent_id' => null,
-                        'sort_order' => (ProductCategory::whereNull('parent_id')->max('sort_order') ?? 0) + 1,
-                    ]);
-                }
-
-                $catKey = $parentCat->key;
-                $categoryLookup[strtolower($rawCategory)] = $catKey;
-                $categoryLookup[strtolower($parentCat->name)] = $catKey;
-                $categoryLookup[strtolower($parentCat->key)] = $catKey;
-            } else {
-                $parentCat = ProductCategory::whereNull('parent_id')->where('key', $catKey)->first();
-            }
-
-            $subCategory = trim((string) ($row[$colMap['sub_category'] ?? 'D'] ?? ''));
-            $subCategoryKey = null;
-
-            if ($subCategory !== '') {
-                $subSlug = Str::slug($subCategory);
-                if ($subSlug === '') {
-                    $subSlug = 'sub-'.time();
-                }
-
-                $childCat = null;
-                if ($parentCat) {
-                    $childCat = ProductCategory::where('parent_id', $parentCat->id)
-                        ->where(function ($q) use ($subCategory, $subSlug) {
-                            $q->where('key', $subSlug)
-                                ->orWhereRaw('LOWER(name) = ?', [strtolower($subCategory)]);
-                        })->first();
-
-                    if (! $childCat) {
-                        $uniqueSubKey = $subSlug;
-                        $counter = 1;
-                        while (ProductCategory::where('key', $uniqueSubKey)->exists()) {
-                            $uniqueSubKey = $subSlug.'-'.$counter++;
-                        }
-
-                        $childCat = ProductCategory::create([
-                            'key' => $uniqueSubKey,
-                            'name' => $subCategory,
-                            'parent_id' => $parentCat->id,
-                            'sort_order' => (ProductCategory::where('parent_id', $parentCat->id)->max('sort_order') ?? 0) + 1,
-                        ]);
-                    }
-                }
-
-                $subCategoryKey = $childCat ? $childCat->key : $subSlug;
-            }
-
-            // Parse harga (dukung float/numeric asli Excel maupun string berformat Rp / titik ribuan)
-            $rawPriceVal = isset($colMap['price']) ? ($row[$colMap['price']] ?? 0) : (! $hasMappedHeaders ? ($row['E'] ?? 0) : 0);
-            if (is_int($rawPriceVal) || is_float($rawPriceVal)) {
-                $price = max(0.0, (float) $rawPriceVal);
-            } else {
-                $rawPrice = trim((string) $rawPriceVal);
-                if (is_numeric($rawPrice)) {
-                    $price = max(0.0, (float) $rawPrice);
-                } else {
-                    $rawPrice = preg_replace('/[.,]00$/', '', $rawPrice);
-                    $cleanPrice = preg_replace('/[^\d]/', '', $rawPrice);
-                    $price = $cleanPrice !== '' ? (float) $cleanPrice : 0.0;
-                }
-            }
-
-            $rawStock = isset($colMap['stock']) ? (string) ($row[$colMap['stock']] ?? '0') : (! $hasMappedHeaders ? (string) ($row['F'] ?? '0') : '0');
-            $cleanStock = preg_replace('/[^\d]/', '', $rawStock);
-            $stock = $cleanStock !== '' ? (int) $cleanStock : 0;
-
             $rawPrincipal = isset($colMap['principal']) ? trim((string) ($row[$colMap['principal']] ?? '')) : (! $hasMappedHeaders ? trim((string) ($row['G'] ?? '')) : '');
             $principalId = null;
             if ($rawPrincipal !== '') {
@@ -361,6 +268,93 @@ class ProductImportService
                     }
                 }
             }
+
+            $catSlug = Str::slug($rawCategory) ?: ('kategori-'.time());
+            $parentCat = ProductCategory::whereNull('parent_id')
+                ->when(
+                    $principalId !== null,
+                    fn ($q) => $q->where('principal_id', $principalId),
+                    fn ($q) => $q->whereNull('principal_id')
+                )
+                ->where(function ($q) use ($rawCategory, $catSlug) {
+                    $q->where('key', $catSlug)
+                        ->orWhereRaw('LOWER(name) = ?', [strtolower($rawCategory)]);
+                })->first();
+
+            if (! $parentCat) {
+                $uniqueKey = $catSlug;
+                $counter = 1;
+                while (ProductCategory::where('key', $uniqueKey)->exists()) {
+                    $uniqueKey = $catSlug.'-'.$counter++;
+                }
+
+                $parentCat = ProductCategory::create([
+                    'principal_id' => $principalId,
+                    'key' => $uniqueKey,
+                    'name' => $rawCategory,
+                    'parent_id' => null,
+                    'sort_order' => (ProductCategory::whereNull('parent_id')->where('principal_id', $principalId)->max('sort_order') ?? 0) + 1,
+                ]);
+            }
+
+            $catKey = $parentCat->key;
+
+            $subCategory = trim((string) ($row[$colMap['sub_category'] ?? 'D'] ?? ''));
+            $subCategoryKey = null;
+
+            if ($subCategory !== '') {
+                $subSlug = Str::slug($subCategory);
+                if ($subSlug === '') {
+                    $subSlug = 'sub-'.time();
+                }
+
+                $childCat = null;
+                if ($parentCat) {
+                    $childCat = ProductCategory::where('parent_id', $parentCat->id)
+                        ->where(function ($q) use ($subCategory, $subSlug) {
+                            $q->where('key', $subSlug)
+                                ->orWhereRaw('LOWER(name) = ?', [strtolower($subCategory)]);
+                        })->first();
+
+                    if (! $childCat) {
+                        $uniqueSubKey = $subSlug;
+                        $counter = 1;
+                        while (ProductCategory::where('key', $uniqueSubKey)->exists()) {
+                            $uniqueSubKey = $subSlug.'-'.$counter++;
+                        }
+
+                        $childCat = ProductCategory::create([
+                            'principal_id' => $principalId,
+                            'key' => $uniqueSubKey,
+                            'name' => $subCategory,
+                            'parent_id' => $parentCat->id,
+                            'sort_order' => (ProductCategory::where('parent_id', $parentCat->id)->max('sort_order') ?? 0) + 1,
+                        ]);
+                    }
+                }
+
+                $subCategoryKey = $childCat ? $childCat->key : $subSlug;
+            }
+
+            // Parse harga (dukung float/numeric asli Excel maupun string berformat Rp / titik ribuan)
+            $rawPriceVal = isset($colMap['price']) ? ($row[$colMap['price']] ?? 0) : (! $hasMappedHeaders ? ($row['E'] ?? 0) : 0);
+            if (is_int($rawPriceVal) || is_float($rawPriceVal)) {
+                $price = max(0.0, (float) $rawPriceVal);
+            } else {
+                $rawPrice = trim((string) $rawPriceVal);
+                if (is_numeric($rawPrice)) {
+                    $price = max(0.0, (float) $rawPrice);
+                } else {
+                    $rawPrice = preg_replace('/[.,]00$/', '', $rawPrice);
+                    $cleanPrice = preg_replace('/[^\d]/', '', $rawPrice);
+                    $price = $cleanPrice !== '' ? (float) $cleanPrice : 0.0;
+                }
+            }
+
+            $rawStock = isset($colMap['stock']) ? (string) ($row[$colMap['stock']] ?? '0') : (! $hasMappedHeaders ? (string) ($row['F'] ?? '0') : '0');
+            $cleanStock = preg_replace('/[^\d]/', '', $rawStock);
+            $stock = $cleanStock !== '' ? (int) $cleanStock : 0;
+
 
             $rawSector = isset($colMap['sector']) ? trim((string) ($row[$colMap['sector']] ?? '')) : (! $hasMappedHeaders ? trim((string) ($row['H'] ?? '')) : '');
             $matchedSectorIds = [];
@@ -464,6 +458,15 @@ class ProductImportService
         $savedCount = count($productsToStore);
         if ($savedCount > 0) {
             $this->productService->upsertProducts($productsToStore);
+
+            $scopes = array_map(
+                fn (array $p) => [
+                    'principal_id' => $p['principal_id'] ?? null,
+                    'category' => (string) $p['category'],
+                ],
+                $productsToStore
+            );
+            $this->syncVariantGroupsForScopes($scopes);
         }
 
         return [
@@ -472,6 +475,151 @@ class ProductImportService
             'skipped' => $skipped,
             'errors' => $errors,
         ];
+    }
+
+    /**
+     * Auto-detect & gabungkan varian produk dalam principal_id + category yang sama
+     * (mencakup produk yang baru diimport DAN produk lama yang sudah ada di DB).
+     *
+     * @param  array<int, array{principal_id: ?int, category: string}>  $scopes
+     */
+    protected function syncVariantGroupsForScopes(array $scopes): int
+    {
+        $uniqueScopes = [];
+        foreach ($scopes as $scope) {
+            $key = ($scope['principal_id'] ?? 'null').'|'.$scope['category'];
+            $uniqueScopes[$key] = $scope;
+        }
+
+        $groupedCount = 0;
+
+        foreach ($uniqueScopes as $scope) {
+            $products = Product::query()
+                ->where('category', $scope['category'])
+                ->when(
+                    $scope['principal_id'] !== null,
+                    fn ($q) => $q->where('principal_id', $scope['principal_id']),
+                    fn ($q) => $q->whereNull('principal_id')
+                )
+                ->orderBy('id')
+                ->get(['id', 'title', 'group_key', 'group_title', 'variant_label']);
+
+            if ($products->count() < 2) {
+                continue;
+            }
+
+            $items = [];
+            foreach ($products as $p) {
+                $cleanTitle = $this->normalizeTitleForGrouping((string) $p->title);
+                $tokens = array_values(array_filter(explode(' ', $cleanTitle)));
+                $items[] = [
+                    'model' => $p,
+                    'tokens' => $tokens,
+                    'token_count' => count($tokens),
+                ];
+            }
+
+            $assigned = [];
+            $n = count($items);
+
+            for ($i = 0; $i < $n; $i++) {
+                if (isset($assigned[$i])) {
+                    continue;
+                }
+
+                $cluster = [$i];
+                $bestPrefix = null;
+
+                for ($j = $i + 1; $j < $n; $j++) {
+                    if (isset($assigned[$j])) {
+                        continue;
+                    }
+
+                    $prefixLen = $this->commonTokenPrefixLength($items[$i]['tokens'], $items[$j]['tokens']);
+                    $minLen = min($items[$i]['token_count'], $items[$j]['token_count']);
+
+                    // Minimal 3 kata awal sama & minimal 60% dari judul terpendek cocok
+                    if ($prefixLen >= 3 && ($minLen === 0 ? false : ($prefixLen / $minLen) >= 0.6)) {
+                        $cluster[] = $j;
+                        if ($bestPrefix === null || $prefixLen < $bestPrefix) {
+                            $bestPrefix = $prefixLen;
+                        }
+                    }
+                }
+
+                if (count($cluster) < 2 || $bestPrefix === null) {
+                    continue;
+                }
+
+                // Ambil group_title dari teks asli baris pertama tanpa simbol ™/® di nama induk
+                $rawFirstWords = preg_split('/\s+/', trim((string) $items[$cluster[0]]['model']->title)) ?: [];
+                $groupTitleTokens = array_slice($rawFirstWords, 0, $bestPrefix);
+                $groupTitle = rtrim(implode(' ', $groupTitleTokens), " ,:-;/");
+                $groupTitle = trim((string) preg_replace('/[™®]/u', '', $groupTitle));
+                $groupTitle = trim((string) preg_replace('/\s+/', ' ', $groupTitle));
+
+                $prefixSlug = Str::slug($groupTitle);
+                if ($prefixSlug === '') {
+                    continue;
+                }
+
+                $groupKey = ($scope['principal_id'] ?? 'global').':'.Str::slug($scope['category']).':'.$prefixSlug;
+
+                foreach ($cluster as $idx) {
+                    $assigned[$idx] = true;
+                    $model = $items[$idx]['model'];
+                    $rawWords = preg_split('/\s+/', trim((string) $model->title)) ?: [];
+                    $diffWords = array_slice($rawWords, $bestPrefix);
+                    $variantLabel = ltrim(implode(' ', $diffWords), " ,:-;/");
+
+                    if ($variantLabel === '') {
+                        $variantLabel = (string) $model->title;
+                    }
+
+                    $model->forceFill([
+                        'group_key' => Str::limit($groupKey, 191, ''),
+                        'group_title' => Str::limit($groupTitle, 255, ''),
+                        'variant_label' => Str::limit($variantLabel, 255, ''),
+                    ])->saveQuietly();
+                }
+
+                $groupedCount++;
+            }
+        }
+
+        if ($groupedCount > 0) {
+            $this->productService->clearProductsCache();
+        }
+
+        return $groupedCount;
+    }
+
+    protected function normalizeTitleForGrouping(string $title): string
+    {
+        $clean = str_replace(['™', '®', '©'], '', $title);
+        $clean = strtolower($clean);
+        $clean = (string) preg_replace('/[^\p{L}\p{N}\s.\/\-]/u', ' ', $clean);
+        $clean = (string) preg_replace('/\s+/', ' ', $clean);
+
+        return trim($clean);
+    }
+
+    /**
+     * @param  array<int, string>  $a
+     * @param  array<int, string>  $b
+     */
+    protected function commonTokenPrefixLength(array $a, array $b): int
+    {
+        $limit = min(count($a), count($b));
+        $len = 0;
+        for ($i = 0; $i < $limit; $i++) {
+            if ($a[$i] !== $b[$i]) {
+                break;
+            }
+            $len++;
+        }
+
+        return $len;
     }
 
     protected function sanitizeAssetUrl(string $val): ?string

@@ -229,10 +229,10 @@
         });
 
         @if(session('success'))
-          if (window.adminToast) window.adminif (window.adminToast) window.adminToast.fire({ icon: 'success', title: @js(session('success')) });
+          if (window.adminToast) window.adminToast.fire({ icon: 'success', title: @js(session('success')) });
         @endif
         @if(session('error'))
-          if (window.adminToast) window.adminif (window.adminToast) window.adminToast.fire({ icon: 'error', title: @js(session('error')) });
+          if (window.adminToast) window.adminToast.fire({ icon: 'error', title: @js(session('error')) });
         @endif
       }
 
@@ -385,9 +385,9 @@
         const url = copyBtn.getAttribute('data-url');
         if (url) {
           navigator.clipboard.writeText(url).then(() => {
-            if (window.adminToast) window.adminif (window.adminToast) window.adminToast.fire({ icon: 'success', title: 'Tautan disalin!' });
+            if (window.adminToast) window.adminToast.fire({ icon: 'success', title: 'Tautan disalin!' });
           }).catch(() => {
-            if (window.adminToast) window.adminif (window.adminToast) window.adminToast.fire({ icon: 'error', title: 'Gagal menyalin.' });
+            if (window.adminToast) window.adminToast.fire({ icon: 'error', title: 'Gagal menyalin.' });
           });
         }
       }
@@ -506,6 +506,50 @@
         slider.scrollLeft = scrollLeft - walk;
       });
     });
+    // -- Global Lucide Auto-Render (AJAX / Dynamic DOM / Back-Forward Cache) --
+    (function () {
+      if (window.__lucideObserverInstalled) return;
+      window.__lucideObserverInstalled = true;
+
+      let scheduled = false;
+      const renderLucide = () => {
+        scheduled = false;
+        if (typeof lucide === 'undefined' || typeof lucide.createIcons !== 'function') return;
+        if (document.querySelector('i[data-lucide]')) {
+          lucide.createIcons();
+        }
+      };
+
+      const scheduleRender = () => {
+        if (scheduled) return;
+        scheduled = true;
+        requestAnimationFrame(renderLucide);
+      };
+
+      document.addEventListener('DOMContentLoaded', renderLucide);
+      window.addEventListener('load', renderLucide);
+      window.addEventListener('pageshow', renderLucide);
+
+      const observer = new MutationObserver((mutations) => {
+        for (const m of mutations) {
+          for (const node of m.addedNodes) {
+            if (node.nodeType === 1 && (node.matches?.('i[data-lucide]') || node.querySelector?.('i[data-lucide]'))) {
+              scheduleRender();
+              return;
+            }
+          }
+        }
+      });
+
+      const startObserve = () => {
+        if (document.body) {
+          observer.observe(document.body, { childList: true, subtree: true });
+        }
+      };
+
+      if (document.body) startObserve();
+      else document.addEventListener('DOMContentLoaded', startObserve);
+    })();
   </script>
 
   @yield('admin_scripts')

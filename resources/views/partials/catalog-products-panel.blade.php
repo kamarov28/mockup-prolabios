@@ -48,7 +48,7 @@
                          data-fallback-src="{{ asset('images/placeholder.svg') }}">
                     <div>
                       <a href="{{ $cardUrl }}" class="catalog-table-title text-decoration-none d-block mb-1">
-                        {{ $prod['title'] }}
+                        {{ $prod->display_title ?? $prod['title'] }}
                       </a>
                       <div class="d-flex align-items-center gap-2 flex-wrap text-muted small" style="font-size: 0.78rem;">
                         @if(!empty($prod->principal))

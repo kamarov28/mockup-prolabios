@@ -16,7 +16,7 @@
     $vtTarget = !empty($vt) ? 'data-vt-target="' . e($vt) . '"' : '';
 
     // Format title into continuous clean string (replace line breaks with spaces)
-    $rawTitle = (string)($p['title'] ?? '');
+    $rawTitle = (string)($p->display_title ?? $p['title'] ?? '');
     $cleanTitle = trim(preg_replace('/\s+/', ' ', $rawTitle));
     $firstLineTitle = trim(preg_split('/\r\n|\r|\n/', $rawTitle)[0] ?? $cleanTitle);
 @endphp

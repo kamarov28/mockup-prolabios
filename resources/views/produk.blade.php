@@ -174,37 +174,22 @@
           $profilePhotos = $selectedPrincipal->profile_images_list;
         @endphp
 
-        {{-- Profil Lengkap Prinsipal (Logo + 3 Foto Profil di Kiri, Deskripsi Panjang di Kanan) --}}
+        {{-- Profil Lengkap Prinsipal (Logo di Kiri, Deskripsi & Galeri Horizontal Scroll di Kanan) --}}
         <div class="card border-0 p-4 p-md-5 mb-5" style="background: var(--nb-card); border: var(--nb-border) !important; border-radius: 28px 10px 28px 10px;">
           <div class="row g-4 g-lg-5 align-items-start">
-            {{-- Kolom Kiri: Logo + Susunan Foto Profil Prinsipal --}}
+            {{-- Kolom Kiri: Logo Prinsipal --}}
             <div class="col-12 col-lg-4">
-              <div class="p-4 rounded-4 mb-3 d-flex align-items-center justify-content-center"
-                   style="background: #FFFFFF; border: 1px solid rgba(30,30,30,0.1); min-height: 120px;">
+              <div class="p-4 rounded-4 d-flex align-items-center justify-content-center"
+                   style="background: #FFFFFF; border: 1px solid rgba(30,30,30,0.1); min-height: 140px;">
                 <img src="{{ $prLogo }}"
                      alt="{{ $selectedPrincipal->name }}"
                      class="img-fluid"
-                     style="max-height: 85px; object-fit: contain;"
+                     style="max-height: 92px; object-fit: contain;"
                      data-fallback-src="{{ asset('images/placeholder.svg') }}">
               </div>
-
-              @if(count($profilePhotos) > 0)
-                <div class="d-flex flex-column gap-3">
-                  @foreach($profilePhotos as $idx => $photoUrl)
-                    <div class="overflow-hidden rounded-3" style="border: 1px solid rgba(30,30,30,0.1); background: var(--nb-bg-soft);">
-                      <img src="{{ $photoUrl }}"
-                           alt="Profil {{ $selectedPrincipal->name }} #{{ $idx + 1 }}"
-                           class="w-100 d-block"
-                           style="height: 175px; object-fit: cover;"
-                           loading="lazy"
-                           data-fallback-src="{{ asset('images/placeholder.svg') }}">
-                    </div>
-                  @endforeach
-                </div>
-              @endif
             </div>
 
-            {{-- Kolom Kanan: Identitas & Deskripsi Panjang Prinsipal --}}
+            {{-- Kolom Kanan: Identitas, Deskripsi & Galeri Foto Horizontal --}}
             <div class="col-12 col-lg-8">
               <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
                 <span class="badge rounded-pill px-3 py-1" style="background: rgba(185, 28, 28, 0.1); color: var(--nb-primary); font-size: 0.76rem; font-weight: 700;">
@@ -228,8 +213,30 @@
                   {{ $selectedPrincipal->name }} merupakan prinsipal mitra resmi PT Prolabios Mitra Analitika untuk penyediaan instrumen, reagen, dan solusi pengujian laboratorium bersertifikasi.
                 </p>
               @endif
+
             </div>
           </div>
+
+          @if(count($profilePhotos) > 0)
+            <div class="principal-photo-strip-wrap mt-4 pt-4 border-top" style="border-color: rgba(30,30,30,0.08) !important;">
+              <button type="button" class="strip-nav-btn strip-nav-prev" aria-label="Geser ke kiri">
+                &#8249;
+              </button>
+              <div class="principal-photo-strip" role="region" aria-label="Galeri {{ $selectedPrincipal->name }}">
+                @foreach($profilePhotos as $idx => $photoUrl)
+                  <div class="principal-photo-item">
+                    <img src="{{ $photoUrl }}"
+                         alt="Profil {{ $selectedPrincipal->name }} #{{ $idx + 1 }}"
+                         loading="lazy"
+                         data-fallback-src="{{ asset('images/placeholder.svg') }}">
+                  </div>
+                @endforeach
+              </div>
+              <button type="button" class="strip-nav-btn strip-nav-next" aria-label="Geser ke kanan">
+                &#8250;
+              </button>
+            </div>
+          @endif
         </div>
 
         {{-- Grid Kategori Utama Prinsipal (Frame 42 Bawah) --}}
@@ -254,7 +261,7 @@
                    style="background: var(--nb-card); border: var(--nb-border) !important; border-radius: 24px 8px 24px 8px;">
                   <div>
                     @if(!empty($cat->image))
-                      <div class="overflow-hidden rounded-3 mb-3" style="height: 140px; background: var(--nb-bg-soft); border: 1px solid rgba(30,30,30,0.08);">
+                      <div class="overflow-hidden rounded-3 mb-3" style="aspect-ratio: 4 / 3; width: 100%; background: var(--nb-bg-soft); border: 1px solid rgba(30,30,30,0.08);">
                         <img src="{{ $cat->image }}" alt="{{ $cat->name }}" class="w-100 h-100" style="object-fit: cover;" loading="lazy" data-fallback-src="{{ asset('images/placeholder.svg') }}">
                       </div>
                     @else
@@ -325,7 +332,7 @@
                  style="background: var(--nb-card); border: var(--nb-border) !important; border-radius: 24px 8px 24px 8px;">
                 <div>
                   @if(!empty($sub->image))
-                    <div class="overflow-hidden rounded-3 mb-3" style="height: 140px; background: var(--nb-bg-soft); border: 1px solid rgba(30,30,30,0.08);">
+                    <div class="overflow-hidden rounded-3 mb-3" style="aspect-ratio: 4 / 3; width: 100%; background: var(--nb-bg-soft); border: 1px solid rgba(30,30,30,0.08);">
                       <img src="{{ $sub->image }}" alt="{{ $sub->name }}" class="w-100 h-100" style="object-fit: cover;" loading="lazy" data-fallback-src="{{ asset('images/placeholder.svg') }}">
                     </div>
                   @else
@@ -439,5 +446,253 @@
     .principal-drill-card:hover .drill-cta-arrow {
       transform: translateX(5px);
     }
+    .principal-photo-strip-wrap {
+      position: relative;
+      width: 100%;
+      min-width: 0;
+    }
+    .principal-photo-strip {
+      display: flex;
+      flex-wrap: nowrap;
+      gap: 1rem;
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+      overflow-x: auto;
+      overflow-y: hidden;
+      padding-bottom: 0.85rem;
+      scroll-snap-type: none;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: auto;
+      scrollbar-color: rgba(185, 28, 28, 0.45) rgba(30, 30, 30, 0.08);
+      cursor: grab;
+      user-select: none;
+    }
+    .principal-photo-strip.is-dragging {
+      cursor: grabbing;
+      scroll-snap-type: none;
+    }
+    .principal-photo-strip img {
+      -webkit-user-drag: none;
+      pointer-events: none;
+    }
+    .principal-photo-strip::-webkit-scrollbar {
+      height: 8px;
+    }
+    .principal-photo-strip::-webkit-scrollbar-track {
+      background: rgba(30, 30, 30, 0.08);
+      border-radius: 999px;
+    }
+    .principal-photo-strip::-webkit-scrollbar-thumb {
+      background: rgba(185, 28, 28, 0.45);
+      border-radius: 999px;
+    }
+    .principal-photo-strip::-webkit-scrollbar-thumb:hover {
+      background: rgba(185, 28, 28, 0.75);
+    }
+    .principal-photo-item {
+      flex: 0 0 clamp(280px, 38%, 420px);
+      min-width: 280px;
+      height: 320px;
+      scroll-snap-align: start;
+      overflow: hidden;
+      border-radius: 14px;
+      border: 1px solid rgba(30, 30, 30, 0.1);
+      background: var(--nb-bg-soft);
+    }
+    .strip-nav-btn {
+      position: absolute;
+      top: calc(50% + 0.4rem);
+      transform: translateY(-50%);
+      z-index: 3;
+      width: 40px;
+      height: 40px;
+      padding: 0 0 2px 0;
+      border-radius: 50%;
+      border: 1px solid rgba(30, 30, 30, 0.12);
+      background: rgba(255, 255, 255, 0.95);
+      color: var(--nb-ink);
+      font-size: 1.5rem;
+      line-height: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+      transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease, transform 0.14s ease, opacity 0.2s ease;
+    }
+    .strip-nav-btn:hover {
+      background: var(--nb-primary);
+      color: #fff;
+      border-color: var(--nb-primary);
+      transform: translateY(-50%) scale(1.06);
+    }
+    .strip-nav-btn:active {
+      transform: translateY(-50%) scale(0.94);
+    }
+    .strip-nav-btn.is-hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+    .strip-nav-btn:active {
+      transform: translateY(-50%) scale(0.94);
+    }
+    .strip-nav-btn.is-hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+    .strip-nav-prev { left: 10px; }
+    .strip-nav-next { right: 10px; }
+    .principal-photo-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    @media (max-width: 576px) {
+      .principal-photo-item {
+        flex: 0 0 85%;
+        height: 260px;
+      }
+    }
   </style>
+
+  <script @nonce>
+    document.addEventListener('DOMContentLoaded', () => {
+      document.querySelectorAll('.principal-photo-strip-wrap').forEach((wrap) => {
+        const strip = wrap.querySelector('.principal-photo-strip');
+        const prevBtn = wrap.querySelector('.strip-nav-prev');
+        const nextBtn = wrap.querySelector('.strip-nav-next');
+        if (!strip) return;
+
+        let isDown = false;
+        let startX = 0;
+        let scrollStart = 0;
+        let lastX = 0;
+        let lastTime = 0;
+        let velocity = 0;
+        let rafId = null;
+        let targetScroll = null;
+
+        const updateNavVisibility = () => {
+          const maxScroll = strip.scrollWidth - strip.clientWidth;
+          if (prevBtn) prevBtn.classList.toggle('is-hidden', strip.scrollLeft <= 2);
+          if (nextBtn) nextBtn.classList.toggle('is-hidden', strip.scrollLeft >= maxScroll - 2);
+        };
+
+        const stopMomentum = () => {
+          if (rafId !== null) {
+            cancelAnimationFrame(rafId);
+            rafId = null;
+          }
+          targetScroll = null;
+        };
+
+        const animateScrollTo = (to, duration = 380) => {
+          stopMomentum();
+          const maxScroll = Math.max(0, strip.scrollWidth - strip.clientWidth);
+          const clamped = Math.max(0, Math.min(maxScroll, to));
+          const start = strip.scrollLeft;
+          const change = clamped - start;
+          if (Math.abs(change) < 1) return;
+
+          targetScroll = clamped;
+          const startTime = performance.now();
+          const easeOutCubic = (t) => 1 - Math.pow(1 - t, 3);
+
+          const step = (now) => {
+            const elapsed = now - startTime;
+            const progress = Math.min(1, elapsed / duration);
+            strip.scrollLeft = start + change * easeOutCubic(progress);
+            if (progress < 1) {
+              rafId = requestAnimationFrame(step);
+            } else {
+              rafId = null;
+              targetScroll = null;
+            }
+          };
+
+          rafId = requestAnimationFrame(step);
+        };
+
+        const getStepWidth = () => {
+          const firstItem = strip.querySelector('.principal-photo-item');
+          if (!firstItem) return 380;
+          const gap = parseFloat(getComputedStyle(strip).columnGap || getComputedStyle(strip).gap || 16);
+          return firstItem.getBoundingClientRect().width + gap;
+        };
+
+        const runMomentum = () => {
+          if (Math.abs(velocity) < 0.4) {
+            velocity = 0;
+            rafId = null;
+            return;
+          }
+          strip.scrollLeft -= velocity;
+          velocity *= 0.93;
+          rafId = requestAnimationFrame(runMomentum);
+        };
+
+        if (prevBtn) {
+          prevBtn.addEventListener('click', () => {
+            const base = targetScroll !== null ? targetScroll : strip.scrollLeft;
+            animateScrollTo(base - getStepWidth());
+          });
+        }
+
+        if (nextBtn) {
+          nextBtn.addEventListener('click', () => {
+            const base = targetScroll !== null ? targetScroll : strip.scrollLeft;
+            animateScrollTo(base + getStepWidth());
+          });
+        }
+
+        strip.addEventListener('scroll', updateNavVisibility, { passive: true });
+        window.addEventListener('resize', updateNavVisibility);
+        updateNavVisibility();
+
+        strip.addEventListener('mousedown', (e) => {
+          if (e.button !== 0) return;
+          stopMomentum();
+          isDown = true;
+          strip.classList.add('is-dragging');
+          const x = e.pageX - strip.getBoundingClientRect().left;
+          startX = x;
+          lastX = x;
+          lastTime = performance.now();
+          scrollStart = strip.scrollLeft;
+          velocity = 0;
+        });
+
+        const stopDrag = () => {
+          if (!isDown) return;
+          isDown = false;
+          strip.classList.remove('is-dragging');
+          if (performance.now() - lastTime > 100) {
+            velocity = 0;
+          }
+          if (Math.abs(velocity) >= 0.4) {
+            rafId = requestAnimationFrame(runMomentum);
+          }
+        };
+
+        strip.addEventListener('mouseleave', stopDrag);
+        strip.addEventListener('mouseup', stopDrag);
+        window.addEventListener('mouseup', stopDrag);
+
+        strip.addEventListener('mousemove', (e) => {
+          if (!isDown) return;
+          e.preventDefault();
+          const x = e.pageX - strip.getBoundingClientRect().left;
+          const now = performance.now();
+          const dt = Math.max(8, now - lastTime);
+          const dx = x - lastX;
+          velocity = (dx / dt) * 16;
+          lastX = x;
+          lastTime = now;
+          strip.scrollLeft = scrollStart - (x - startX);
+        });
+      });
+    });
+  </script>
 @endsection
