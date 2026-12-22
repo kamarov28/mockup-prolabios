@@ -360,18 +360,50 @@ class ProductService
     public function getFeaturedProducts(int $limit = 4): Collection
     {
         $v = self::getProductsCacheVersion();
-        $cacheKey = "featured_products_v3_{$v}_{$limit}";
+        $cacheKey = "featured_products_v4_{$v}_{$limit}";
 
         $cached = Cache::get($cacheKey);
         if (is_array($cached)) {
             return $this->hydrateProducts($cached);
         }
 
-        // Tier 1: Manually highlighted products (is_featured = true)
-        $featured = Product::query()
+        $applyGroupFilter = function ($query, array $excludeIds = [], array $excludeGroupKeys = []) {
+            if (! empty($excludeIds)) {
+                $query->whereNotIn('id', $excludeIds);
+            }
+
+            if (! empty($excludeGroupKeys)) {
+                $query->where(function ($q) use ($excludeGroupKeys) {
+                    $q->whereNull('group_key')
+                        ->orWhere('group_key', '')
+                        ->orWhereNotIn('group_key', $excludeGroupKeys);
+                });
+            }
+
+            $groupSub = (clone $query)
+                ->reorder()
+                ->select([])
+                ->whereNotNull('group_key')
+                ->where('group_key', '!=', '')
+                ->selectRaw('MIN(id)')
+                ->groupBy('group_key');
+
+            $query->where(function ($q) use ($groupSub) {
+                $q->whereNull('group_key')
+                    ->orWhere('group_key', '')
+                    ->orWhereIn('id', $groupSub);
+            });
+
+            return $query;
+        };
+
+        // Tier 1: Manually highlighted products (is_featured = true), 1 card per group_key
+        $tier1Query = Product::query()
             ->with('principal')
             ->select($this->listColumns())
-            ->where('is_featured', true)
+            ->where('is_featured', true);
+
+        $featured = $applyGroupFilter($tier1Query)
             ->orderByDesc('id')
             ->limit($limit)
             ->get();
@@ -380,12 +412,14 @@ class ProductService
         if ($featured->count() < $limit) {
             $needed = $limit - $featured->count();
             $excludeIds = $featured->pluck('id')->all();
+            $excludeGroupKeys = $featured->pluck('group_key')->filter()->unique()->values()->all();
 
-            $trending = Product::query()
+            $tier2Query = Product::query()
                 ->with('principal')
                 ->select($this->listColumns())
-                ->when(! empty($excludeIds), fn ($q) => $q->whereNotIn('id', $excludeIds))
-                ->where('search_hits', '>', 0)
+                ->where('search_hits', '>', 0);
+
+            $trending = $applyGroupFilter($tier2Query, $excludeIds, $excludeGroupKeys)
                 ->orderByDesc('search_hits')
                 ->orderByDesc('id')
                 ->limit($needed)
@@ -398,11 +432,13 @@ class ProductService
         if ($featured->count() < $limit) {
             $needed = $limit - $featured->count();
             $excludeIds = $featured->pluck('id')->all();
+            $excludeGroupKeys = $featured->pluck('group_key')->filter()->unique()->values()->all();
 
-            $fallback = Product::query()
+            $tier3Query = Product::query()
                 ->with('principal')
-                ->select($this->listColumns())
-                ->when(! empty($excludeIds), fn ($q) => $q->whereNotIn('id', $excludeIds))
+                ->select($this->listColumns());
+
+            $fallback = $applyGroupFilter($tier3Query, $excludeIds, $excludeGroupKeys)
                 ->orderByDesc('id')
                 ->limit($needed)
                 ->get();
