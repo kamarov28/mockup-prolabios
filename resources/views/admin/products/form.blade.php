@@ -1,3 +1,13 @@
+@if($errors->any())
+  <div class="alert alert-danger mb-4" role="alert" style="border-radius: 8px;">
+    <strong class="d-block mb-1">Gagal menyimpan produk. Periksa kembali data berikut:</strong>
+    <ul class="mb-0 ps-3 small">
+      @foreach($errors->all() as $err)
+        <li>{{ $err }}</li>
+      @endforeach
+    </ul>
+  </div>
+@endif
 @extends('admin.layout')
 
 @php
