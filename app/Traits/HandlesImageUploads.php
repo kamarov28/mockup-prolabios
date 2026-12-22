@@ -207,12 +207,20 @@ trait HandlesImageUploads
                     $storedPath = ($storedVideo && Storage::disk('public')->exists($relativePath))
                         ? '/storage/'.$relativePath
                         : null;
-                    if ($storedPath !== null) {
-                        $stored[] = $storedPath;
+                    if ($storedPath === null) {
+                        throw ValidationException::withMessages([
+                            $fileKey => ['Video galeri gagal disimpan ke server. Periksa izin folder storage/app/public.'],
+                        ]);
                     }
+                    $stored[] = $storedPath;
+                } catch (ValidationException $e) {
+                    throw $e;
                 } catch (\Throwable $e) {
                     Log::error("HandlesImageUploads::handleMultipleImageUploads - Upload video galeri index [{$index}] gagal", [
                         'message' => $e->getMessage(),
+                    ]);
+                    throw ValidationException::withMessages([
+                        $fileKey => ['Gagal menyimpan video galeri: '.$e->getMessage()],
                     ]);
                 }
                 continue;
