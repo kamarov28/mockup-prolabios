@@ -140,10 +140,30 @@
                     <i data-lucide="package" style="font-size: 0.95rem;"></i>
                   </div>
                 </td>
-                <td class="cell-code">{{ $p['catalog'] ?: '—' }}</td>
+                @php
+                  $gk = $p['group_key'] ?? null;
+                  $vMeta = ($gk && isset($variantMeta[$gk])) ? $variantMeta[$gk] : null;
+                  $vCount = $vMeta ? (int) $vMeta->total : ($gk ? (int) ($variantCounts[$gk] ?? 1) : 1);
+                  $rawGroupTitle = $vMeta && !empty($vMeta->group_title) ? $vMeta->group_title : ($p['group_title'] ?? null);
+                  $cleanGroupTitle = $rawGroupTitle
+                      ? trim(preg_replace('/[,\s–-]+sensitivity\s*$/i', '', $rawGroupTitle))
+                      : $p['title'];
+                @endphp
+                <td class="cell-code">
+                  @if($vCount > 1)
+                    <span class="badge border-0" style="background-color: #F1F5F9; color: #475569; font-size: 0.7rem; padding: 3px 7px; font-weight: 600;">Multi varian</span>
+                  @else
+                    {{ $p['catalog'] ?: '—' }}
+                  @endif
+                </td>
                 <td>
                   <div class="cell-title d-flex align-items-center gap-2 flex-wrap">
-                    <span>{{ $p['title'] }}</span>
+                    <span>{{ $vCount > 1 ? $cleanGroupTitle : $p['title'] }}</span>
+                    @if($vCount > 1)
+                      <span class="badge border-0" style="background-color: #EEF2FF; color: #3730A3; font-size: 0.68rem; padding: 2px 6px; font-weight: 600;" title="Klik Edit untuk mengelola semua varian grup ini">
+                        +{{ $vCount - 1 }} varian
+                      </span>
+                    @endif
                     @if(!empty($p['is_featured']))
                       <span class="badge border-0" style="background-color: #FEF3C7; color: #92400E; font-size: 0.68rem; padding: 2px 6px; font-weight: 600;" title="Produk Unggulan di Beranda">
                         <i data-lucide="star" style="width: 11px; height: 11px; display: inline-block; vertical-align: -1px; fill: #D97706; color: #D97706;"></i> Unggulan

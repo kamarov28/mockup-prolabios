@@ -38,6 +38,9 @@ class AdminProductController extends Controller
         'id',
         'catalog',
         'title',
+        'group_key',
+        'group_title',
+        'variant_label',
         'category',
         'sector',
         'image',
@@ -66,6 +69,21 @@ class AdminProductController extends Controller
         if ($search) {
             $query->search((string) $search);
         }
+
+        // Tetap gabungkan 1 baris per group_key baik saat browsing maupun search
+        $groupSub = (clone $query)
+            ->reorder()
+            ->select([])
+            ->whereNotNull('group_key')
+            ->where('group_key', '!=', '')
+            ->selectRaw('MIN(id)')
+            ->groupBy('group_key');
+
+        $query->where(function ($q) use ($groupSub) {
+            $q->whereNull('group_key')
+                ->orWhere('group_key', '')
+                ->orWhereIn('id', $groupSub);
+        });
 
         $category = $request->input('category');
         if ($category) {
@@ -109,6 +127,25 @@ class AdminProductController extends Controller
         ['items' => $products, 'currentPage' => $currentPage, 'totalPages' => $totalPages]
             = $this->paginateQuery($query, $request, self::PRODUCTS_PER_PAGE);
 
+        $groupKeys = collect($products)
+            ->map(fn ($item) => is_array($item) ? ($item['group_key'] ?? null) : ($item->group_key ?? null))
+            ->filter()
+            ->unique()
+            ->values()
+            ->all();
+
+        $variantMeta = $groupKeys !== []
+            ? Product::query()
+                ->whereIn('group_key', $groupKeys)
+                ->selectRaw('group_key, COUNT(*) as total, MIN(price) as min_price, MAX(price) as max_price, MAX(group_title) as group_title')
+                ->groupBy('group_key')
+                ->get()
+                ->keyBy('group_key')
+                ->all()
+            : [];
+
+        $variantCounts = array_map(fn ($m) => (int) $m->total, $variantMeta);
+
         $sectors = $this->sectors->getSectors();
         $categories = ProductCategory::whereNull('parent_id')
             ->orderBy('sort_order')
@@ -121,6 +158,8 @@ class AdminProductController extends Controller
             'sectors' => $sectors,
             'categories' => $categories,
             'principals' => $principals,
+            'variantCounts' => $variantCounts,
+            'variantMeta' => $variantMeta,
             'search' => $search,
             'category' => $category,
             'sector' => $sector,
