@@ -8,7 +8,7 @@
 <x-admin.page-header
   label="Katalog"
   title="Input Massal Produk"
-  description="Setiap kartu mewakili satu produk lengkap (harga, stok, kategori, prinsipal, sektor, datasheet, dan deskripsi rich text). Kolom <span style='color: var(--color-accent);'>*</span> wajib diisi."
+  description="Setiap kartu mewakili satu produk lengkap (harga, kategori, prinsipal, sektor, datasheet, dan deskripsi rich text). Kolom <span style='color: var(--color-accent);'>*</span> wajib diisi."
   back-url="{{ route('admin.products') }}"
   back-text="Kembali"
 />
@@ -110,19 +110,15 @@
             <input type="text" name="catalog[__INDEX__]" class="form-control" placeholder="Contoh: 610152">
           </div>
 
-          {{-- Row 2: Harga, Stok & Prinsipal --}}
-          <div class="col-md-4">
+          {{-- Row 2: Harga & Prinsipal --}}
+          <div class="col-md-6">
             <label class="admin-form-label">Harga Produk (Rp)</label>
             <div class="input-group">
               <span class="input-group-text">Rp</span>
               <input type="text" inputmode="numeric" name="price[__INDEX__]" class="form-control bulk-price-input" placeholder="Contoh: 1.500.000">
             </div>
           </div>
-          <div class="col-md-4">
-            <label class="admin-form-label">Stok (Unit)</label>
-            <input type="number" min="0" name="stock[__INDEX__]" class="form-control" value="0" placeholder="0">
-          </div>
-          <div class="col-md-4">
+          <div class="col-md-6">
             <label class="admin-form-label">Prinsipal / Manufaktur</label>
             <select name="principal_id[__INDEX__]" class="form-select">
               <option value="">-- Tanpa Prinsipal Khusus --</option>

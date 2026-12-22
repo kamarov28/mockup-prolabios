@@ -42,7 +42,7 @@
             <input type="text" class="form-control" id="catalog" name="catalog" value="{{ old('catalog', $product['catalog'] ?? '') }}" placeholder="Contoh: 610152">
           </div>
         </div>
-        <div class="col-md-4">
+        <div class="col-md-6">
           <div class="admin-form-group mb-0">
             <label for="price" class="admin-form-label">Harga Produk (Rp)</label>
             <div class="input-group">
@@ -51,13 +51,7 @@
             </div>
           </div>
         </div>
-        <div class="col-md-4">
-          <div class="admin-form-group mb-0">
-            <label for="stock" class="admin-form-label">Stok (Unit)</label>
-            <input type="number" min="0" class="form-control" id="stock" name="stock" value="{{ old('stock', $product['stock'] ?? 0) }}" placeholder="Contoh: 50">
-          </div>
-        </div>
-        <div class="col-md-4">
+        <div class="col-md-6">
           <div class="admin-form-group mb-0">
             <label for="principal_id" class="admin-form-label">Prinsipal / Manufaktur Asal</label>
             <select class="form-select" id="principal_id" name="principal_id">
@@ -99,7 +93,7 @@
                   Varian Produk (Opsional)
                 </div>
                 <div class="text-muted small" style="font-size: 0.78rem;">
-                  Foto, video galeri, deskripsi, kategori, sektor, prinsipal, dan dokumen PDF otomatis disalin dari produk utama ini. Setiap varian cukup diatur <strong>Label Varian</strong>, <strong>No. Katalog</strong>, <strong>Harga</strong>, dan <strong>Stok</strong>-nya.
+                  Foto, video galeri, deskripsi, kategori, sektor, prinsipal, dan dokumen PDF otomatis disalin dari produk utama ini. Setiap varian cukup diatur <strong>Label Varian</strong>, <strong>No. Katalog</strong>, dan <strong>Harga</strong>-nya.
                 </div>
               </div>
               <button type="button" id="btn_add_variant_row" class="admin-btn admin-btn-outline btn-sm text-nowrap" style="height: 32px; font-size: 0.78rem;">
