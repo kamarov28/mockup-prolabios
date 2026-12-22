@@ -36,6 +36,7 @@ class AdminProductController extends Controller
     /** Columns needed for admin list only (skip heavy description / gallery). */
     private const INDEX_COLUMNS = [
         'id',
+        'slug',
         'catalog',
         'title',
         'group_key',

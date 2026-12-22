@@ -190,10 +190,15 @@
                       </button>
                     </form>
                     @endcan
-                    <a href="{{ url('/produk/detail') }}?id={{ $p['id'] }}" target="_blank" class="admin-action-link view" title="Lihat di Web">
+                    @php
+                      $productPublicUrl = ! empty($p['slug'])
+                          ? route('produk.detail', ['slug' => $p['slug']])
+                          : url('/produk/detail') . '?id=' . $p['id'];
+                    @endphp
+                    <a href="{{ $productPublicUrl }}" target="_blank" class="admin-action-link view" title="Lihat di Web">
                       <i data-lucide="eye"></i>
                     </a>
-                    <button type="button" class="admin-action-link btn-copy-link" data-url="{{ url('/produk/detail') }}?id={{ $p['id'] }}" title="Salin link">
+                    <button type="button" class="admin-action-link btn-copy-link" data-url="{{ $productPublicUrl }}" title="Salin link">
                       <i data-lucide="clipboard"></i>
                     </button>
                     @can('manage-catalog')
