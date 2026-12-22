@@ -1487,8 +1487,33 @@ document.addEventListener('DOMContentLoaded', function() {
     var file = e.target.files && e.target.files[0];
     var item = e.target.closest('.product-gallery-item');
     if (!file || !item) return;
+
+    var isVid = (file.type || '').startsWith('video/') || isVideoUrl(file.name);
+    var maxBytes = isVid ? (64 * 1024 * 1024) : (5 * 1024 * 1024);
+    var maxLabel = isVid ? '64 MB' : '5 MB';
+    var fileMb = (file.size / (1024 * 1024)).toFixed(2);
+
+    if (file.size > maxBytes) {
+      var msg = (isVid ? 'Ukuran video' : 'Ukuran gambar') + ' (' + fileMb + ' MB) melebihi batas maksimal ' + maxLabel + '. Silakan kompres atau pilih file lain.';
+      if (typeof Swal !== 'undefined') {
+        Swal.fire({
+          icon: 'warning',
+          title: 'File Terlalu Besar',
+          text: msg,
+          confirmButtonColor: '#b91c1c'
+        });
+      } else {
+        alert(msg);
+      }
+      e.target.value = '';
+      var origUrl = item.querySelector('.product-gallery-url');
+      var fallback = origUrl ? (origUrl.value || '').trim() : '';
+      setPreview(item, fallback, isVideoUrl(fallback));
+      return;
+    }
+
     var objUrl = URL.createObjectURL(file);
-    setPreview(item, objUrl, (file.type || '').startsWith('video/') || isVideoUrl(file.name));
+    setPreview(item, objUrl, isVid);
   });
 
   document.addEventListener('input', function(e) {
