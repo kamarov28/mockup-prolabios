@@ -63,7 +63,6 @@ class UpdateProductRequest extends FormRequest
             'variants.*.label' => ['nullable', 'string', 'max:255'],
             'variants.*.catalog' => ['nullable', 'string', 'max:255'],
             'variants.*.price' => ['nullable', 'numeric', 'min:0'],
-            'variants.*.stock' => ['nullable', 'integer', 'min:0'],
             'principal_id' => ['nullable', 'integer', 'exists:principals,id'],
             'datasheet_file' => ['nullable', 'file', 'mimes:pdf', 'max:10240'],
             'datasheet_url' => ['nullable', 'string', 'max:500', 'regex:/^(\/|https?:\/\/)/i'],
@@ -74,7 +73,6 @@ class UpdateProductRequest extends FormRequest
             'sectors.*' => ['string'],
             'description' => ['nullable', 'string'],
             'price' => ['nullable', 'numeric', 'min:0'],
-            'stock' => ['nullable', 'integer', 'min:0'],
             'is_featured' => ['nullable', 'boolean'],
             'image_file' => ['nullable', 'image', 'mimes:jpg,jpeg,png,gif,webp', 'max:5120'],
             'image_url' => ['nullable', 'string', 'max:2000', 'regex:/^(\/|https?:\/\/)/i'],
@@ -95,7 +93,6 @@ class UpdateProductRequest extends FormRequest
             'sector' => 'Sektor',
             'description' => 'Deskripsi',
             'price' => 'Harga',
-            'stock' => 'Stok',
             'image_file' => 'Berkas Gambar',
             'image_url' => 'URL Gambar',
         ];

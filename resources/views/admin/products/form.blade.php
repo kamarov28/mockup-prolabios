@@ -131,7 +131,6 @@
                           'label' => $v->variant_label ?? '',
                           'catalog' => $v->catalog ?? '',
                           'price' => $v->price ?? 0,
-                          'stock' => $v->stock ?? 0,
                       ])->values()->all()
                       : [];
               }
@@ -148,7 +147,6 @@
                     <th style="width: 30%;">Label Varian</th>
                     <th style="width: 22%;">No. Katalog</th>
                     <th style="width: 24%;">Harga (Rp)</th>
-                    <th style="width: 14%;">Stok</th>
                     <th style="width: 10%;" class="text-center">Hapus</th>
                   </tr>
                 </thead>
@@ -164,9 +162,6 @@
                       </td>
                       <td>
                         <input type="number" min="0" step="1" class="form-control form-control-sm" name="variants[{{ $vi }}][price]" value="{{ $vRow['price'] ?? 0 }}" placeholder="0">
-                      </td>
-                      <td>
-                        <input type="number" min="0" step="1" class="form-control form-control-sm" name="variants[{{ $vi }}][stock]" value="{{ $vRow['stock'] ?? 0 }}" placeholder="0">
                       </td>
                       <td class="text-center">
                         <button type="button" class="btn btn-sm btn-outline-danger btn-remove-variant" title="Hapus varian" style="padding: 2px 8px;">&times;</button>
@@ -203,7 +198,6 @@
                 '<input type="text" class="form-control form-control-sm" name="variants[' + i + '][label]" placeholder="Contoh: 400 tests/kit"></td>' +
                 '<td><input type="text" class="form-control form-control-sm" name="variants[' + i + '][catalog]" placeholder="Contoh: KT0852"></td>' +
                 '<td><input type="number" min="0" step="1" class="form-control form-control-sm" name="variants[' + i + '][price]" value="0" placeholder="0"></td>' +
-                '<td><input type="number" min="0" step="1" class="form-control form-control-sm" name="variants[' + i + '][stock]" value="0" placeholder="0"></td>' +
                 '<td class="text-center"><button type="button" class="btn btn-sm btn-outline-danger btn-remove-variant" title="Hapus varian" style="padding: 2px 8px;">&times;</button></td>';
               tbody.appendChild(tr);
               refreshState();

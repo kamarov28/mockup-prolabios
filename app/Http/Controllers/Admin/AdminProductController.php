@@ -45,7 +45,6 @@ class AdminProductController extends Controller
         'sector',
         'image',
         'price',
-        'stock',
         'is_featured',
         'search_hits',
         'created_at',
@@ -271,7 +270,7 @@ class AdminProductController extends Controller
                 ->where('group_key', $groupKey)
                 ->where('id', '!=', $id)
                 ->orderBy('id')
-                ->get(['id', 'variant_label', 'catalog', 'price', 'stock'])
+                ->get(['id', 'variant_label', 'catalog', 'price'])
             : collect();
 
         return view('admin.products.form', compact('product', 'sectors', 'categories', 'principals', 'childVariants'));
@@ -525,7 +524,6 @@ class AdminProductController extends Controller
                     'label' => $label,
                     'catalog' => $catalog,
                     'price' => (float) ($row['price'] ?? 0),
-                    'stock' => (int) ($row['stock'] ?? 0),
                 ];
             }
         }
@@ -597,7 +595,6 @@ class AdminProductController extends Controller
                 'catalog' => $row['catalog'],
                 'variant_label' => $row['label'] !== '' ? $row['label'] : null,
                 'price' => $row['price'],
-                'stock' => $row['stock'],
             ]);
 
             if ($row['id']) {

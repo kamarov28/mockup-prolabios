@@ -79,14 +79,13 @@
               $galleryImages = !empty($product['gallery_images']) ? $product['gallery_images'] : [];
               $mainImage = !empty($product['image']) ? $product['image'] : asset('images/placeholder.svg');
               $allImages = array_values(array_unique(array_merge([$mainImage], $galleryImages)));
-              $stock = (int) ($product['stock'] ?? 0);
-              $price = (float) ($product['price'] ?? 0);
+                        $price = (float) ($product['price'] ?? 0);
               $variants = !empty($product->group_key)
                 ? \App\Models\Product::query()
                     ->where('group_key', $product->group_key)
                     ->orderBy('catalog')
                     ->orderBy('id')
-                    ->get(['id', 'catalog', 'title', 'slug', 'variant_label', 'group_title', 'price', 'stock'])
+                    ->get(['id', 'catalog', 'title', 'slug', 'variant_label', 'group_title', 'price'])
                 : collect();
               $hasVariants = $variants->count() > 1;
               $displayTitle = ($hasVariants && !empty($product->group_title)) ? $product->group_title : $product['title'];
@@ -400,7 +399,7 @@
                           <button type="button" class="nb-stepper-btn" data-step="-1" data-step-action="stepQty" aria-label="{{ __('Kurangi jumlah unit') }}">
                             <i data-lucide="minus"></i>
                           </button>
-                          <input type="number" id="qty-input" name="quantity" min="1" max="9999" value="1" class="nb-stepper-input hide-spinner" data-stock="{{ $stock }}">
+                          <input type="number" id="qty-input" name="quantity" min="1" max="9999" value="1" class="nb-stepper-input hide-spinner">
                           <button type="button" class="nb-stepper-btn" data-step="1" data-step-action="stepQty" aria-label="{{ __('Tambah jumlah unit') }}">
                             <i data-lucide="plus"></i>
                           </button>
@@ -522,7 +521,7 @@
                 'price' => (!empty($product['price']) && $product['price'] > 0) ? (float) $product['price'] : 0,
                 'priceValidUntil' => date('Y-12-31', strtotime('+1 year')),
                 'itemCondition' => 'https://schema.org/NewCondition',
-                'availability' => ((!isset($product['stock']) || (int) $product['stock'] > 0) ? 'https://schema.org/InStock' : 'https://schema.org/PreOrder'),
+                'availability' => 'https://schema.org/InStock',
                 'seller' => [
                   '@type' => 'Organization',
                   'name' => 'PT. Prolabios Mitra Analitika',

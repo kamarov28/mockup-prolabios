@@ -199,7 +199,7 @@
                 @php
                   $lineTotal = $item->original_price * $item->quantity;
                   $totalEst += $lineTotal;
-                  $stockVal = $item->product ? (int)$item->product->stock : 0;
+                  
                   $isIndent = $item->product ? ($item->quantity > $stockVal) : true;
                 @endphp
                 <tr>

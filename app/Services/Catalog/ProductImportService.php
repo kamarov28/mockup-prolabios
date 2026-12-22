@@ -451,7 +451,6 @@ class ProductImportService
                 'description' => HtmlSanitizer::clean($description),
                 'image' => $safeImage ?? '/images/placeholder.svg',
                 'price' => $price,
-                'stock' => $stock,
             ];
         }
 

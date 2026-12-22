@@ -33,7 +33,6 @@ use Illuminate\Support\Str;
  * @property string|null $image
  * @property array<string>|null $gallery_images
  * @property float $price
- * @property int $stock
  * @property bool $is_featured
  * @property int $search_hits
  * @property Carbon|null $created_at
@@ -65,7 +64,6 @@ class Product extends Model
         'image',
         'gallery_images',
         'price',
-        'stock',
         'is_featured',
         'search_hits',
     ];
@@ -74,8 +72,7 @@ class Product extends Model
     {
         return [
             'price' => 'float',
-            'stock' => 'integer',
-            'is_featured' => 'boolean',
+                'is_featured' => 'boolean',
             'search_hits' => 'integer',
             'gallery_images' => 'array',
             'created_at' => 'datetime',
@@ -103,12 +100,12 @@ class Product extends Model
 
     public static function stockBadgeClass(?int $stock): string
     {
-        return ($stock ?? 0) > 0 ? 'admin-badge-success' : 'admin-badge-danger';
+        return 'admin-badge-success';
     }
 
     public function getStockBadgeClassAttribute(): string
     {
-        return self::stockBadgeClass($this->stock);
+        return 'admin-badge-success';
     }
 
     // ----------------------------------------------------
@@ -172,7 +169,7 @@ class Product extends Model
 
     public function scopeInStock(Builder $query): Builder
     {
-        return $query->where('stock', '>', 0);
+        return $query;
     }
 
     public function scopeByCategory(Builder $query, string $category): Builder
@@ -292,7 +289,7 @@ class Product extends Model
 
     public function isAvailable(): bool
     {
-        return (int) $this->stock > 0;
+        return true;
     }
 
     public function getFormattedPriceAttribute(): string

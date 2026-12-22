@@ -65,8 +65,7 @@ class CartService
                     'catalog' => $item['catalog'] ?? '',
                     'image' => $item['image'] ?? '',
                     'price' => (float) ($item['price'] ?? 0),
-                    'stock' => (int) ($item['stock'] ?? 0),
-                    'quantity' => $qty,
+                        'quantity' => $qty,
                 ];
             }
         }
@@ -253,7 +252,6 @@ class CartService
             'catalog' => $product->catalog ?? '',
             'image' => $product->image ?? '',
             'price' => max(0.0, (float) ($product->price ?? 0)),
-            'stock' => (int) ($product->stock ?? 0),
             'quantity' => $quantity,
         ];
     }

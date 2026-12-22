@@ -77,7 +77,6 @@ class ProductFormService
             'image' => $image,
             'gallery_images' => $galleryImages,
             'price' => (float) $request->input('price', 0),
-            'stock' => (int) $request->input('stock', 0),
             'is_featured' => (bool) $request->input('is_featured', false),
         ];
     }
@@ -155,7 +154,6 @@ class ProductFormService
             'description' => (string) $request->input("description.{$rowKey}", ''),
             'image' => $this->handleImageUpload($request, "image_file.{$rowKey}", "image_url.{$rowKey}", '/images/placeholder.svg', 'uploads', 5242880, true),
             'price' => max(0, (float) $cleanPrice),
-            'stock' => max(0, (int) $request->input("stock.{$rowKey}", 0)),
             'is_featured' => $request->boolean("is_featured.{$rowKey}"),
         ];
     }

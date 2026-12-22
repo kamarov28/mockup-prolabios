@@ -39,8 +39,7 @@ class ProductService
             'principal_id',
             'image',
             'price',
-            'stock',
-            'is_featured',
+                'is_featured',
             'search_hits',
             'created_at',
             'updated_at',
@@ -486,7 +485,6 @@ class ProductService
             'image' => $product['image'] ?? null,
             'gallery_images' => ! empty($product['gallery_images']) ? array_values($product['gallery_images']) : null,
             'price' => $product['price'] ?? 0,
-            'stock' => $product['stock'] ?? 0,
             'is_featured' => ! empty($product['is_featured']),
         ]);
 
@@ -519,7 +517,6 @@ class ProductService
             'image' => $updatedProduct['image'] ?? null,
             'gallery_images' => ! empty($updatedProduct['gallery_images']) ? array_values($updatedProduct['gallery_images']) : null,
             'price' => $updatedProduct['price'] ?? 0,
-            'stock' => $updatedProduct['stock'] ?? 0,
             'is_featured' => ! empty($updatedProduct['is_featured']),
         ]);
 
@@ -614,7 +611,6 @@ class ProductService
                 'principal_id' => $p['principal_id'] ?? null,
                 'image' => $p['image'] ?? null,
                 'price' => $p['price'] ?? 0,
-                'stock' => $p['stock'] ?? 0,
                 'is_featured' => ! empty($p['is_featured']),
                 'created_at' => $now,
                 'updated_at' => $now,
@@ -630,7 +626,7 @@ class ProductService
                 Product::upsert(
                     $rowChunk,
                     ['title'],
-                    ['catalog', 'group_key', 'group_title', 'variant_label', 'description', 'datasheet_url', 'msds_url', 'category', 'sub_category', 'packaging', 'function', 'reference_method', 'sector', 'principal_id', 'image', 'price', 'stock', 'is_featured', 'updated_at']
+                    ['catalog', 'group_key', 'group_title', 'variant_label', 'description', 'datasheet_url', 'msds_url', 'category', 'sub_category', 'packaging', 'function', 'reference_method', 'sector', 'principal_id', 'image', 'price', 'is_featured', 'updated_at']
                 );
 
                 $titles = array_column($rowChunk, 'title');

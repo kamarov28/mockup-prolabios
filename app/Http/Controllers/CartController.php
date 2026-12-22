@@ -141,8 +141,7 @@ class CartController extends Controller
     private function toPublicCart(array $cart): array
     {
         return array_map(function (array $row): array {
-            unset($row['stock']);
-
+    
             return $row;
         }, $cart);
     }
