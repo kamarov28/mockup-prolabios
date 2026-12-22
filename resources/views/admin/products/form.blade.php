@@ -240,7 +240,13 @@
         .then(function(res) { return res.json().then(function(data) { return { ok: res.ok, data: data }; }); })
         .then(function(result) {
           if (result.ok && result.data.success) {
-            if (card) card.remove();
+            if (card) {
+              card.remove();
+              document.querySelectorAll('#product-gallery-container .product-gallery-item').forEach(function(item, idx) {
+                var badge = item.querySelector('.product-gallery-badge');
+                if (badge) badge.textContent = 'Media #' + (idx + 1);
+              });
+            }
             var titleEl = document.querySelector('.gallery-saved-count');
             if (titleEl && typeof result.data.remaining !== 'undefined') {
               titleEl.textContent = result.data.remaining;
@@ -272,7 +278,7 @@
 
         var url = btn.getAttribute('data-url');
         var path = btn.getAttribute('data-path');
-        var card = btn.closest('.col-4, .col-sm-3, .col-md-2');
+        var card = btn.closest('.product-gallery-item, .col-md-6, .col-lg-3, .col-4, .col-sm-3, .col-md-2');
         if (!url || !path) return;
 
         if (typeof Swal !== 'undefined') {
@@ -695,7 +701,13 @@
         .then(function(res) { return res.json().then(function(data) { return { ok: res.ok, data: data }; }); })
         .then(function(result) {
           if (result.ok && result.data.success) {
-            if (card) card.remove();
+            if (card) {
+              card.remove();
+              document.querySelectorAll('#product-gallery-container .product-gallery-item').forEach(function(item, idx) {
+                var badge = item.querySelector('.product-gallery-badge');
+                if (badge) badge.textContent = 'Media #' + (idx + 1);
+              });
+            }
             var titleEl = document.querySelector('.gallery-saved-count');
             if (titleEl && typeof result.data.remaining !== 'undefined') {
               titleEl.textContent = result.data.remaining;
@@ -727,7 +739,7 @@
 
         var url = btn.getAttribute('data-url');
         var path = btn.getAttribute('data-path');
-        var card = btn.closest('.col-4, .col-sm-3, .col-md-2');
+        var card = btn.closest('.product-gallery-item, .col-md-6, .col-lg-3, .col-4, .col-sm-3, .col-md-2');
         if (!url || !path) return;
 
         if (typeof Swal !== 'undefined') {
@@ -788,7 +800,13 @@
         .then(function(res) { return res.json().then(function(data) { return { ok: res.ok, data: data }; }); })
         .then(function(result) {
           if (result.ok && result.data.success) {
-            if (card) card.remove();
+            if (card) {
+              card.remove();
+              document.querySelectorAll('#product-gallery-container .product-gallery-item').forEach(function(item, idx) {
+                var badge = item.querySelector('.product-gallery-badge');
+                if (badge) badge.textContent = 'Media #' + (idx + 1);
+              });
+            }
             var titleEl = document.querySelector('.gallery-saved-count');
             if (titleEl && typeof result.data.remaining !== 'undefined') {
               titleEl.textContent = result.data.remaining;
@@ -820,7 +838,7 @@
 
         var url = btn.getAttribute('data-url');
         var path = btn.getAttribute('data-path');
-        var card = btn.closest('.col-4, .col-sm-3, .col-md-2');
+        var card = btn.closest('.product-gallery-item, .col-md-6, .col-lg-3, .col-4, .col-sm-3, .col-md-2');
         if (!url || !path) return;
 
         if (typeof Swal !== 'undefined') {
@@ -1210,7 +1228,13 @@
         .then(function(res) { return res.json().then(function(data) { return { ok: res.ok, data: data }; }); })
         .then(function(result) {
           if (result.ok && result.data.success) {
-            if (card) card.remove();
+            if (card) {
+              card.remove();
+              document.querySelectorAll('#product-gallery-container .product-gallery-item').forEach(function(item, idx) {
+                var badge = item.querySelector('.product-gallery-badge');
+                if (badge) badge.textContent = 'Media #' + (idx + 1);
+              });
+            }
             var titleEl = document.querySelector('.gallery-saved-count');
             if (titleEl && typeof result.data.remaining !== 'undefined') {
               titleEl.textContent = result.data.remaining;
@@ -1242,7 +1266,7 @@
 
         var url = btn.getAttribute('data-url');
         var path = btn.getAttribute('data-path');
-        var card = btn.closest('.col-4, .col-sm-3, .col-md-2');
+        var card = btn.closest('.product-gallery-item, .col-md-6, .col-lg-3, .col-4, .col-sm-3, .col-md-2');
         if (!url || !path) return;
 
         if (typeof Swal !== 'undefined') {
