@@ -52,7 +52,7 @@ class PageController extends Controller
         if (! $product && is_numeric($slug)) {
             $product = $this->products->getProductById((int) $slug);
             if ($product && ! empty($product->slug)) {
-                return redirect()->route('produk.detail', ['slug' => $product->slug], 301);
+                return redirect()->route('produk.detail', ['slug' => $product->slug], 302);
             }
         }
 
@@ -89,7 +89,7 @@ class PageController extends Controller
         $product = $this->resolveLegacyProduct($request);
 
         if ($product && ! empty($product->slug)) {
-            return redirect()->route('produk.detail', ['slug' => $product->slug], 301);
+            return redirect()->route('produk.detail', ['slug' => $product->slug], 302);
         }
 
         if (! $product) {
@@ -107,7 +107,7 @@ class PageController extends Controller
         $product = $this->resolveLegacyProduct($request);
 
         if ($product && ! empty($product->slug)) {
-            return redirect()->route('produk.detail', ['slug' => $product->slug], 301);
+            return redirect()->route('produk.detail', ['slug' => $product->slug], 302);
         }
 
         return redirect()->route('produk.index', [], 301);
