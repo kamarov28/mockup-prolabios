@@ -1266,7 +1266,7 @@
       });
     })();
 </script>
-<script>
+<script @nonce>
 document.addEventListener('DOMContentLoaded', function() {
   if (window.product_gallery_cards_v2) return;
   window.product_gallery_cards_v2 = true;
