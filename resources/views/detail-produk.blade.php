@@ -483,11 +483,33 @@
                 ->with(['principal', 'categoryRelation', 'subCategoryRelation', 'sectors'])
                 ->where('id', '!=', $product['id'] ?? $product->id ?? 0);
 
-              if (!empty($product['category'])) {
-                $relatedQuery->where('category', $product['category']);
-              } elseif (!empty($product->principal_id)) {
+              if (!empty($product->principal_id)) {
                 $relatedQuery->where('principal_id', $product->principal_id);
+              } elseif (!empty($product['category'])) {
+                $relatedQuery->where('category', $product['category']);
               }
+
+              if (!empty($product->group_key)) {
+                $relatedQuery->where(function ($q) use ($product) {
+                  $q->whereNull('group_key')
+                    ->orWhere('group_key', '')
+                    ->orWhere('group_key', '!=', $product->group_key);
+                });
+              }
+
+              $groupSub = (clone $relatedQuery)
+                ->reorder()
+                ->select([])
+                ->whereNotNull('group_key')
+                ->where('group_key', '!=', '')
+                ->selectRaw('MIN(id)')
+                ->groupBy('group_key');
+
+              $relatedQuery->where(function ($q) use ($groupSub) {
+                $q->whereNull('group_key')
+                  ->orWhere('group_key', '')
+                  ->orWhereIn('id', $groupSub);
+              });
 
               $relatedItems = $relatedQuery->orderBy('title')->limit(3)->get();
             @endphp
@@ -497,7 +519,7 @@
                 <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-4">
                   <div>
                     <h2 class="profil-section-title mb-1" style="font-size: 1.4rem !important;">
-                      {{ __('Produk Terkait dalam Kategori Ini') }}
+                      {{ !empty(\->principal) ? __('Produk Terkait dari Principal Ini') : __('Produk Terkait dalam Kategori Ini') }}
                     </h2>
                     <span class="text-muted small d-block">
                       {{ __('Instrumen dan reagen sejenis yang sering dipesan bersamaan.') }}
