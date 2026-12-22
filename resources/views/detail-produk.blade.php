@@ -161,15 +161,46 @@
                     $ext = strtolower(pathinfo(parse_url((string) $path, PHP_URL_PATH) ?? '', PATHINFO_EXTENSION));
                     return in_array($ext, ['mp4', 'webm', 'mov', 'm4v', 'ogv', 'ogg', 'avi', 'mkv', '3gp', 'wmv', 'flv'], true);
                   };
+                  $getEmbedUrl = function ($url) {
+                    $url = trim((string) $url);
+                    if ($url === '') return null;
+                    if (preg_match('/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{6,})/i', $url, $m)) {
+                      return 'https://www.youtube.com/embed/' . $m[1];
+                    }
+                    if (preg_match('/drive\.google\.com\/file\/d\/([A-Za-z0-9_-]+)/i', $url, $m)) {
+                      return 'https://drive.google.com/file/d/' . $m[1] . '/preview';
+                    }
+                    if (preg_match('/drive\.google\.com\/(?:open|uc)\?.*?\bid=([A-Za-z0-9_-]+)/i', $url, $m)) {
+                      return 'https://drive.google.com/file/d/' . $m[1] . '/preview';
+                    }
+                    if (preg_match('/vimeo\.com\/(?:video\/)?(\d+)/i', $url, $m)) {
+                      return 'https://player.vimeo.com/video/' . $m[1];
+                    }
+                    if (preg_match('/tiktok\.com\/@[^\/]+\/video\/(\d+)/i', $url, $m)) {
+                      return 'https://www.tiktok.com/embed/v2/' . $m[1];
+                    }
+                    if (preg_match('/instagram\.com\/(p|reel|tv)\/([A-Za-z0-9_-]+)/i', $url, $m)) {
+                      return 'https://www.instagram.com/' . $m[1] . '/' . $m[2] . '/embed';
+                    }
+                    if (preg_match('/(?:facebook\.com|fb\.watch)/i', $url)) {
+                      return 'https://www.facebook.com/plugins/video.php?href=' . urlencode($url) . '&show_text=0';
+                    }
+                    return null;
+                  };
                   $mainIsVideo = $isVideoMedia($mainImage);
+                  $mainEmbedUrl = !$mainIsVideo ? $getEmbedUrl($mainImage) : null;
+                  $mainHasMedia = $mainIsVideo || !empty($mainEmbedUrl);
                 @endphp
-                <div id="main-product-media-wrap" class="detail-product-img-wrap position-relative {{ $mainIsVideo ? 'is-video-active' : '' }}" data-bs-toggle="modal" data-bs-target="#imageLightboxModal" title="{{ __('Klik untuk memperbesar gambar') }}">
+                <div id="main-product-media-wrap" class="detail-product-img-wrap position-relative {{ $mainHasMedia ? 'is-video-active' : '' }}" data-bs-toggle="modal" data-bs-target="#imageLightboxModal" title="{{ __('Klik untuk memperbesar gambar') }}">
                   <img id="main-product-image"
-                       src="{{ $mainIsVideo ? asset('images/placeholder.svg') : $mainImage }}"
+                       src="{{ $mainHasMedia ? asset('images/placeholder.svg') : $mainImage }}"
                        alt="{{ $product['title'] }} &mdash; Instrumen & Reagen Laboratorium"
-                       class="detail-product-img {{ $mainIsVideo ? 'd-none' : '' }}"
+                       class="detail-product-img {{ $mainHasMedia ? 'd-none' : '' }}"
                        width="500" height="350" fetchpriority="high" decoding="async"
                        data-fallback-src="{{ asset('images/placeholder.svg') }}">
+                  <div id="main-embed-container" class="position-relative {{ $mainEmbedUrl ? '' : 'd-none' }}" style="width: 100%; aspect-ratio: 16/9; background: #000; border-radius: 8px; overflow: hidden;">
+                    <iframe id="main-product-embed" src="{{ $mainEmbedUrl ?: '' }}" class="w-100 h-100 border-0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+                  </div>
                   <div id="main-video-container" class="position-relative {{ $mainIsVideo ? '' : 'd-none' }}" style="width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; line-height: 0;">
                     <video id="main-product-video"
                            class="detail-product-img"
@@ -198,13 +229,22 @@
                 @if(count($allImages) > 1)
                   <div class="d-flex gap-2 mt-3 flex-wrap product-gallery-thumbs">
                     @foreach($allImages as $imgPath)
-                      @php $thumbIsVideo = $isVideoMedia($imgPath); @endphp
+                      @php
+                        $thumbIsVideo = $isVideoMedia($imgPath);
+                        $thumbEmbedUrl = !$thumbIsVideo ? $getEmbedUrl($imgPath) : null;
+                        $thumbType = $thumbEmbedUrl ? 'embed' : ($thumbIsVideo ? 'video' : 'image');
+                      @endphp
                       <div class="gallery-thumb position-relative {{ $loop->first ? 'active' : '' }}"
                            data-img="{{ $imgPath }}"
-                           data-media-type="{{ $thumbIsVideo ? 'video' : 'image' }}"
+                           data-embed-url="{{ $thumbEmbedUrl ?: '' }}"
+                           data-media-type="{{ $thumbType }}"
                            role="button" tabindex="0"
-                           aria-label="{{ $thumbIsVideo ? 'Video produk' : 'Foto produk' }} {{ $loop->iteration }}">
-                        @if($thumbIsVideo)
+                           aria-label="{{ $thumbType !== 'image' ? 'Video produk' : 'Foto produk' }} {{ $loop->iteration }}">
+                        @if($thumbEmbedUrl)
+                          <div style="width: 100%; height: 100%; background: #111827; display: flex; align-items: center; justify-content: center; color: #fff;">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
+                          </div>
+                        @elseif($thumbIsVideo)
                           <video src="{{ $imgPath }}" muted playsinline preload="metadata" style="width: 100%; height: 100%; object-fit: cover; display: block; background: #000;"></video>
                           <span aria-hidden="true" style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: rgba(15, 20, 25, 0.28); color: #fff; pointer-events: none;">
                             <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
@@ -813,6 +853,24 @@
         if (!src) return;
         document.querySelectorAll('.product-gallery-thumbs .gallery-thumb').forEach((t) => t.classList.remove('active'));
         thumb.classList.add('active');
+        const embedWrap = document.getElementById('main-embed-container');
+        const embedFrame = document.getElementById('main-product-embed');
+        const mainImgEl = document.getElementById('main-product-image');
+        const mainVidWrap = document.getElementById('main-video-container');
+        const mainVidEl = document.getElementById('main-product-video');
+        const mediaWrap = document.getElementById('main-product-media-wrap');
+        if (type === 'embed') {
+          const embedUrl = thumb.getAttribute('data-embed-url') || src;
+          if (mainImgEl) mainImgEl.classList.add('d-none');
+          if (mainVidWrap) mainVidWrap.classList.add('d-none');
+          if (mainVidEl && typeof mainVidEl.pause === 'function') mainVidEl.pause();
+          if (embedWrap) embedWrap.classList.remove('d-none');
+          if (embedFrame) embedFrame.src = embedUrl;
+          if (mediaWrap) mediaWrap.classList.add('is-video-active');
+          return;
+        }
+        if (embedWrap) embedWrap.classList.add('d-none');
+        if (embedFrame) embedFrame.src = '';
         setActiveMedia(src, type);
       };
       thumb.addEventListener('click', handleSelect, true);

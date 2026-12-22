@@ -524,6 +524,38 @@
               $ext = strtolower(pathinfo(parse_url((string) $url, PHP_URL_PATH) ?? '', PATHINFO_EXTENSION));
               return in_array($ext, ['mp4', 'webm', 'mov', 'm4v', 'ogv', 'ogg', 'avi', 'mkv', '3gp', 'wmv', 'flv'], true);
           };
+          $getGalEmbedUrl = function ($url) {
+              $url = trim((string) $url);
+              if ($url === '') return null;
+              // YouTube (watch, youtu.be, shorts, embed)
+              if (preg_match('/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{6,})/i', $url, $m)) {
+                  return 'https://www.youtube.com/embed/' . $m[1];
+              }
+              // Google Drive (/file/d/ID or ?id=ID)
+              if (preg_match('/drive\.google\.com\/file\/d\/([A-Za-z0-9_-]+)/i', $url, $m)) {
+                  return 'https://drive.google.com/file/d/' . $m[1] . '/preview';
+              }
+              if (preg_match('/drive\.google\.com\/(?:open|uc)\?.*?\bid=([A-Za-z0-9_-]+)/i', $url, $m)) {
+                  return 'https://drive.google.com/file/d/' . $m[1] . '/preview';
+              }
+              // Vimeo
+              if (preg_match('/vimeo\.com\/(?:video\/)?(\d+)/i', $url, $m)) {
+                  return 'https://player.vimeo.com/video/' . $m[1];
+              }
+              // TikTok
+              if (preg_match('/tiktok\.com\/@[^\/]+\/video\/(\d+)/i', $url, $m)) {
+                  return 'https://www.tiktok.com/embed/v2/' . $m[1];
+              }
+              // Instagram (post / reel)
+              if (preg_match('/instagram\.com\/(p|reel|tv)\/([A-Za-z0-9_-]+)/i', $url, $m)) {
+                  return 'https://www.instagram.com/' . $m[1] . '/' . $m[2] . '/embed';
+              }
+              // Facebook video
+              if (preg_match('/(?:facebook\.com|fb\.watch)/i', $url)) {
+                  return 'https://www.facebook.com/plugins/video.php?href=' . urlencode($url) . '&show_text=0';
+              }
+              return null;
+          };
         @endphp
 
         <div class="d-flex align-items-center justify-content-between flex-wrap gap-2">
@@ -549,14 +581,17 @@
         <div class="collapse show mt-3 pt-3" id="productGalleryCollapse" style="border-top: 1px solid var(--color-border);">
           <div class="row g-3" id="product-gallery-container">
             @foreach($productGalleryList as $galIdx => $galleryPath)
-              @php $hasVid = $isGalVideoMedia($galleryPath); @endphp
+              @php
+                $hasVid = $isGalVideoMedia($galleryPath);
+                $embedUrl = !$hasVid ? $getGalEmbedUrl($galleryPath) : null;
+              @endphp
               <div class="col-md-6 col-lg-3 product-gallery-item" data-existing="1" data-path="{{ $galleryPath }}">
                 <div class="p-3 h-100 d-flex flex-column justify-content-between" style="background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 8px;">
                   <div>
                     <div class="d-flex align-items-center justify-content-between mb-2 gap-1">
                       <span class="admin-badge admin-badge-accent product-gallery-badge">Media #{{ $galIdx + 1 }}</span>
                       <div class="d-flex align-items-center gap-1">
-                        <span class="admin-badge admin-badge-success product-gallery-status">{{ $hasVid ? 'Video' : 'Terisi' }}</span>
+                        <span class="admin-badge admin-badge-success product-gallery-status">{{ ($hasVid || $embedUrl) ? 'Video' : 'Terisi' }}</span>
                         <button type="button"
                           class="admin-action-link delete btn-delete-gallery-item"
                           data-path="{{ $galleryPath }}"
@@ -568,7 +603,9 @@
                       </div>
                     </div>
                     <div class="overflow-hidden mb-3 product-gallery-preview-box" style="aspect-ratio: 16/9; background: #111827; border: 1px solid var(--color-border); border-radius: 6px; position: relative;">
-                      @if($hasVid)
+                      @if($embedUrl)
+                        <iframe src="{{ $embedUrl }}" class="w-100 h-100 product-gallery-preview border-0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+                      @elseif($hasVid)
                         <video src="{{ $galleryPath }}" class="w-100 h-100 product-gallery-preview" style="object-fit: cover;" muted loop playsinline preload="metadata"></video>
                       @else
                         <img src="{{ $galleryPath }}" alt="Media {{ $galIdx + 1 }}" class="w-100 h-100 product-gallery-preview" style="object-fit: cover;">
@@ -1302,6 +1339,34 @@ document.addEventListener('DOMContentLoaded', function() {
     return /\.(mp4|webm|mov|m4v|ogv|ogg|avi|mkv|3gp|wmv|flv)$/.test(clean);
   }
 
+  function getEmbedUrl(url) {
+    var u = String(url || '').trim();
+    if (!u) return null;
+    var m;
+    if ((m = u.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{6,})/i))) {
+      return 'https://www.youtube.com/embed/' + m[1];
+    }
+    if ((m = u.match(/drive\.google\.com\/file\/d\/([A-Za-z0-9_-]+)/i))) {
+      return 'https://drive.google.com/file/d/' + m[1] + '/preview';
+    }
+    if ((m = u.match(/drive\.google\.com\/(?:open|uc)\?.*?\bid=([A-Za-z0-9_-]+)/i))) {
+      return 'https://drive.google.com/file/d/' + m[1] + '/preview';
+    }
+    if ((m = u.match(/vimeo\.com\/(?:video\/)?(\d+)/i))) {
+      return 'https://player.vimeo.com/video/' + m[1];
+    }
+    if ((m = u.match(/tiktok\.com\/@[^\/]+\/video\/(\d+)/i))) {
+      return 'https://www.tiktok.com/embed/v2/' + m[1];
+    }
+    if ((m = u.match(/instagram\.com\/(p|reel|tv)\/([A-Za-z0-9_-]+)/i))) {
+      return 'https://www.instagram.com/' + m[1] + '/' + m[2] + '/embed';
+    }
+    if (/(?:facebook\.com|fb\.watch)/i.test(u)) {
+      return 'https://www.facebook.com/plugins/video.php?href=' + encodeURIComponent(u) + '&show_text=0';
+    }
+    return null;
+  }
+
   function refreshBadges(container) {
     var items = container.querySelectorAll('.product-gallery-item');
     items.forEach(function(item, idx) {
@@ -1324,7 +1389,14 @@ document.addEventListener('DOMContentLoaded', function() {
       }
       return;
     }
-    if (isVid) {
+    var embedSrc = !isVid ? getEmbedUrl(src) : null;
+    if (embedSrc) {
+      box.innerHTML = '<iframe src="' + embedSrc + '" class="w-100 h-100 product-gallery-preview border-0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>';
+      if (status) {
+        status.className = 'admin-badge admin-badge-success product-gallery-status';
+        status.textContent = 'Video';
+      }
+    } else if (isVid) {
       box.innerHTML = '<video src="' + src + '" class="w-100 h-100 product-gallery-preview" style="object-fit: cover;" muted loop playsinline preload="metadata"></video>';
       if (status) {
         status.className = 'admin-badge admin-badge-success product-gallery-status';
