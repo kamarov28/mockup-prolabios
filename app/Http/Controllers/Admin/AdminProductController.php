@@ -627,4 +627,38 @@ class AdminProductController extends Controller
             ->whereNotIn('id', $keptIds)
             ->delete();
     }
+
+    public function destroyGalleryItem(Request $request, int $id)
+    {
+        $product = Product::findOrFail($id);
+        $target = (string) $request->input('path', '');
+
+        if ($target === '') {
+            return response()->json(['success' => false, 'message' => 'Path media tidak valid.'], 422);
+        }
+
+        $gallery = is_array($product->gallery_images) ? $product->gallery_images : [];
+        $updated = array_values(array_filter($gallery, fn ($v) => is_string($v) && $v !== '' && $v !== $target));
+
+        if (count($updated) === count($gallery)) {
+            return response()->json(['success' => false, 'message' => 'Item tidak ditemukan di galeri.'], 404);
+        }
+
+        $product->gallery_images = $updated;
+        $product->save();
+
+        // Hapus file fisik jika berasal dari /storage/uploads/
+        if (str_starts_with($target, '/storage/')) {
+            $relPath = ltrim(substr($target, strlen('/storage/')), '/');
+            if (\Illuminate\Support\Facades\Storage::disk('public')->exists($relPath)) {
+                \Illuminate\Support\Facades\Storage::disk('public')->delete($relPath);
+            }
+        }
+
+        return response()->json([
+            'success' => true,
+            'message' => 'Media galeri berhasil dihapus.',
+            'remaining' => count($updated),
+        ]);
+    }
 }

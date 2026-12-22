@@ -65,6 +65,7 @@ class StoreProductRequest extends FormRequest
             'image_url' => ['nullable', 'string', 'max:2048', 'regex:/^(\/|https?:\/\/)/i'],
             'gallery_files' => ['nullable', 'array', 'max:10'],
             'gallery_files.*' => ['nullable', 'file', 'mimes:jpg,jpeg,png,gif,webp,mp4,webm,mov,m4v,ogv,ogg,avi,mkv,3gp,wmv,flv', 'max:65536'],
+            'gallery_urls' => ['nullable', 'string', 'max:5000'],
         ];
     }
 

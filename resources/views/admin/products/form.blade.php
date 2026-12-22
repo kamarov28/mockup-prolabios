@@ -204,7 +204,56 @@
               }
             });
           });
-        </script>
+            // Instant delete gallery item (tanpa tunggu tombol Simpan)
+    (function() {
+      if (window.gallery_instant_delete_bound) return;
+      window.gallery_instant_delete_bound = true;
+
+      document.addEventListener('click', function(e) {
+        var btn = e.target.closest('.btn-delete-gallery-item');
+        if (!btn) return;
+        e.preventDefault();
+
+        var url = btn.getAttribute('data-url');
+        var path = btn.getAttribute('data-path');
+        var card = btn.closest('.col-4, .col-sm-3, .col-md-2');
+        if (!url || !path) return;
+        if (!confirm('Hapus media ini dari galeri sekarang?')) return;
+
+        btn.disabled = true;
+        var tokenMeta = document.querySelector('meta[name="csrf-token"]');
+        var tokenInput = document.querySelector('input[name="_token"]');
+        var csrf = tokenMeta ? tokenMeta.getAttribute('content') : (tokenInput ? tokenInput.value : '');
+
+        fetch(url, {
+          method: 'DELETE',
+          headers: {
+            'Content-Type': 'application/json',
+            'X-CSRF-TOKEN': csrf,
+            'Accept': 'application/json'
+          },
+          body: JSON.stringify({ path: path })
+        })
+        .then(function(res) { return res.json().then(function(data) { return { ok: res.ok, data: data }; }); })
+        .then(function(result) {
+          if (result.ok && result.data.success) {
+            if (card) card.remove();
+            var titleEl = document.querySelector('.gallery-saved-count');
+            if (titleEl && typeof result.data.remaining !== 'undefined') {
+              titleEl.textContent = result.data.remaining;
+            }
+          } else {
+            alert((result.data && result.data.message) ? result.data.message : 'Gagal menghapus media.');
+            btn.disabled = false;
+          }
+        })
+        .catch(function() {
+          alert('Terjadi kesalahan jaringan saat menghapus media.');
+          btn.disabled = false;
+        });
+      });
+    })();
+  </script>
         <div class="col-md-6">
           <div class="admin-form-group mb-0">
             <label class="admin-form-label">Dokumen Spesifikasi Teknis (Datasheet PDF)</label>
@@ -428,9 +477,9 @@
           <div class="mb-3 p-3" style="border: 1px solid var(--color-border); border-radius: 8px; background: var(--color-surface-subtle);">
             <div class="d-flex justify-content-between align-items-center mb-2">
               <span class="small fw-bold" style="color: var(--color-text-main);">
-                <i data-lucide="images" class="me-1"></i>Foto Galeri Tersimpan ({{ count($product['gallery_images']) }})
+                <i data-lucide="images" class="me-1"></i>Foto Galeri Tersimpan (<span class="gallery-saved-count">{{ count($product['gallery_images']) }}</span>)
               </span>
-              <span class="small text-muted">Centang untuk menghapus foto saat disimpan</span>
+              <span class="small text-muted">Klik ikon sampah untuk menghapus langsung</span>
             </div>
             <div class="row g-2">
               @foreach($product['gallery_images'] as $galleryPath)
@@ -446,10 +495,14 @@
                     @else
                       <img src="{{ $galleryPath }}" alt="Galeri" style="width: 100%; height: 100%; object-fit: cover;">
                     @endif
-                    <label class="position-absolute top-0 end-0 m-1 d-flex align-items-center gap-1" style="cursor: pointer; font-size: 0.7rem; background: rgba(17, 24, 39, 0.75); color: #FFFFFF; border-radius: 4px; padding: 2px 6px;" title="Hapus foto ini">
-                      <input type="checkbox" name="remove_gallery[]" value="{{ $galleryPath }}" class="form-check-input m-0" style="width: 0.9rem; height: 0.9rem;">
-                      <i data-lucide="trash-2" style="color: #FFFFFF;"></i>
-                    </label>
+                    <button type="button"
+                      class="btn-delete-gallery-item position-absolute top-0 end-0 m-1 d-flex align-items-center justify-content-center border-0"
+                      data-path="{{ $galleryPath }}"
+                      data-url="{{ !empty($product['id']) ? route('admin.products.gallery.destroy', $product['id']) : '' }}"
+                      style="cursor: pointer; width: 28px; height: 28px; background: rgba(220, 38, 38, 0.9); color: #FFFFFF; border-radius: 6px; padding: 0;"
+                      title="Hapus media ini sekarang">
+                      <i data-lucide="trash-2" style="width: 14px; height: 14px; color: #FFFFFF;"></i>
+                    </button>
                   </div>
                 </div>
               @endforeach
@@ -478,7 +531,13 @@
         </div>
 
         {{-- Synced hidden file input holding all staged files for form submission --}}
-        <input type="file" id="gallery_files" name="gallery_files[]" accept="image/*,video/*,.mp4,.webm,.mov,.m4v,.ogv,.ogg,.avi,.mkv,.3gp,.wmv,.flv" multiple style="display: none;">
+                <input type="file" id="gallery_files" name="gallery_files[]" accept="image/*,video/*,.mp4,.webm,.mov,.m4v,.ogv,.ogg,.avi,.mkv,.3gp,.wmv,.flv" multiple style="display: none;">
+
+        <div class="mt-3">
+          <label for="gallery_urls" class="admin-form-label mb-1">Atau Masukkan URL Gambar / Video</label>
+          <textarea class="form-control" id="gallery_urls" name="gallery_urls" rows="2" placeholder="Contoh: https://domain.com/video.mp4 atau /storage/uploads/nama-file.mp4 (satu URL per baris)">{{ old('gallery_urls') }}</textarea>
+          <div class="form-text">Mendukung link gambar maupun video langsung (satu URL per baris, atau pisahkan dengan koma).</div>
+        </div>
       </div>
 
             {{-- Terjemahan Bahasa Inggris (Opsional) --}}
@@ -551,8 +610,106 @@
 @endsection
 
 @section('admin_scripts')
-  <script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js" @nonce></script>
-  <script src="https://cdn.jsdelivr.net/npm/summernote@0.9.0/dist/summernote-lite.min.js" @nonce></script>
+  <script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js" @nonce>    // Instant delete gallery item (tanpa tunggu tombol Simpan)
+    (function() {
+      if (window.gallery_instant_delete_bound) return;
+      window.gallery_instant_delete_bound = true;
+
+      document.addEventListener('click', function(e) {
+        var btn = e.target.closest('.btn-delete-gallery-item');
+        if (!btn) return;
+        e.preventDefault();
+
+        var url = btn.getAttribute('data-url');
+        var path = btn.getAttribute('data-path');
+        var card = btn.closest('.col-4, .col-sm-3, .col-md-2');
+        if (!url || !path) return;
+        if (!confirm('Hapus media ini dari galeri sekarang?')) return;
+
+        btn.disabled = true;
+        var tokenMeta = document.querySelector('meta[name="csrf-token"]');
+        var tokenInput = document.querySelector('input[name="_token"]');
+        var csrf = tokenMeta ? tokenMeta.getAttribute('content') : (tokenInput ? tokenInput.value : '');
+
+        fetch(url, {
+          method: 'DELETE',
+          headers: {
+            'Content-Type': 'application/json',
+            'X-CSRF-TOKEN': csrf,
+            'Accept': 'application/json'
+          },
+          body: JSON.stringify({ path: path })
+        })
+        .then(function(res) { return res.json().then(function(data) { return { ok: res.ok, data: data }; }); })
+        .then(function(result) {
+          if (result.ok && result.data.success) {
+            if (card) card.remove();
+            var titleEl = document.querySelector('.gallery-saved-count');
+            if (titleEl && typeof result.data.remaining !== 'undefined') {
+              titleEl.textContent = result.data.remaining;
+            }
+          } else {
+            alert((result.data && result.data.message) ? result.data.message : 'Gagal menghapus media.');
+            btn.disabled = false;
+          }
+        })
+        .catch(function() {
+          alert('Terjadi kesalahan jaringan saat menghapus media.');
+          btn.disabled = false;
+        });
+      });
+    })();
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/summernote@0.9.0/dist/summernote-lite.min.js" @nonce>    // Instant delete gallery item (tanpa tunggu tombol Simpan)
+    (function() {
+      if (window.gallery_instant_delete_bound) return;
+      window.gallery_instant_delete_bound = true;
+
+      document.addEventListener('click', function(e) {
+        var btn = e.target.closest('.btn-delete-gallery-item');
+        if (!btn) return;
+        e.preventDefault();
+
+        var url = btn.getAttribute('data-url');
+        var path = btn.getAttribute('data-path');
+        var card = btn.closest('.col-4, .col-sm-3, .col-md-2');
+        if (!url || !path) return;
+        if (!confirm('Hapus media ini dari galeri sekarang?')) return;
+
+        btn.disabled = true;
+        var tokenMeta = document.querySelector('meta[name="csrf-token"]');
+        var tokenInput = document.querySelector('input[name="_token"]');
+        var csrf = tokenMeta ? tokenMeta.getAttribute('content') : (tokenInput ? tokenInput.value : '');
+
+        fetch(url, {
+          method: 'DELETE',
+          headers: {
+            'Content-Type': 'application/json',
+            'X-CSRF-TOKEN': csrf,
+            'Accept': 'application/json'
+          },
+          body: JSON.stringify({ path: path })
+        })
+        .then(function(res) { return res.json().then(function(data) { return { ok: res.ok, data: data }; }); })
+        .then(function(result) {
+          if (result.ok && result.data.success) {
+            if (card) card.remove();
+            var titleEl = document.querySelector('.gallery-saved-count');
+            if (titleEl && typeof result.data.remaining !== 'undefined') {
+              titleEl.textContent = result.data.remaining;
+            }
+          } else {
+            alert((result.data && result.data.message) ? result.data.message : 'Gagal menghapus media.');
+            btn.disabled = false;
+          }
+        })
+        .catch(function() {
+          alert('Terjadi kesalahan jaringan saat menghapus media.');
+          btn.disabled = false;
+        });
+      });
+    })();
+  </script>
 
   <script @nonce>
     function previewLocalImage(input) {
@@ -883,5 +1040,54 @@
         }
       });
     });
+      // Instant delete gallery item (tanpa tunggu tombol Simpan)
+    (function() {
+      if (window.gallery_instant_delete_bound) return;
+      window.gallery_instant_delete_bound = true;
+
+      document.addEventListener('click', function(e) {
+        var btn = e.target.closest('.btn-delete-gallery-item');
+        if (!btn) return;
+        e.preventDefault();
+
+        var url = btn.getAttribute('data-url');
+        var path = btn.getAttribute('data-path');
+        var card = btn.closest('.col-4, .col-sm-3, .col-md-2');
+        if (!url || !path) return;
+        if (!confirm('Hapus media ini dari galeri sekarang?')) return;
+
+        btn.disabled = true;
+        var tokenMeta = document.querySelector('meta[name="csrf-token"]');
+        var tokenInput = document.querySelector('input[name="_token"]');
+        var csrf = tokenMeta ? tokenMeta.getAttribute('content') : (tokenInput ? tokenInput.value : '');
+
+        fetch(url, {
+          method: 'DELETE',
+          headers: {
+            'Content-Type': 'application/json',
+            'X-CSRF-TOKEN': csrf,
+            'Accept': 'application/json'
+          },
+          body: JSON.stringify({ path: path })
+        })
+        .then(function(res) { return res.json().then(function(data) { return { ok: res.ok, data: data }; }); })
+        .then(function(result) {
+          if (result.ok && result.data.success) {
+            if (card) card.remove();
+            var titleEl = document.querySelector('.gallery-saved-count');
+            if (titleEl && typeof result.data.remaining !== 'undefined') {
+              titleEl.textContent = result.data.remaining;
+            }
+          } else {
+            alert((result.data && result.data.message) ? result.data.message : 'Gagal menghapus media.');
+            btn.disabled = false;
+          }
+        })
+        .catch(function() {
+          alert('Terjadi kesalahan jaringan saat menghapus media.');
+          btn.disabled = false;
+        });
+      });
+    })();
   </script>
 @endsection

@@ -36,8 +36,19 @@ class ProductFormService
             true
         );
 
+        $rawUrls = (string) $request->input('gallery_urls', '');
+        $urlItems = [];
+        if (trim($rawUrls) !== '') {
+            foreach (preg_split('/[\r\n,]+/', $rawUrls) as $line) {
+                $u = trim($line);
+                if ($u !== '' && preg_match('/^(\/|https?:\/\/)/i', $u)) {
+                    $urlItems[] = $u;
+                }
+            }
+        }
+
         return array_values(
-            array_slice(array_merge($gallery, $newGalleryImages), 0, self::MAX_GALLERY_IMAGES)
+            array_slice(array_merge($gallery, $newGalleryImages, $urlItems), 0, self::MAX_GALLERY_IMAGES)
         );
     }
 
