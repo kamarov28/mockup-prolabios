@@ -466,85 +466,44 @@
               @endphp
 
               <div class="p-3 rounded" style="background: var(--color-surface-2); border: 1px solid var(--color-border);">
-                <div class="row g-2">
-                  @foreach($sectors as $sec)
-                    @php
-                      $normId = strtolower(trim(str_replace([' ', '_'], '-', (string) ($sec['id'] ?? ''))));
-                      $normName = strtolower(trim(str_replace([' ', '_'], '-', (string) ($sec['name'] ?? ''))));
-                      $isChecked = in_array($normId, $normalizedCurrentSectors, true) 
-                                || in_array($normName, $normalizedCurrentSectors, true);
-                    @endphp
-                    <div class="col-6 col-sm-4 col-md-3">
-                      <div class="form-check m-0 d-flex align-items-center gap-2">
-                        <input class="form-check-input sector-checkbox" 
-                               type="checkbox" 
-                               name="sectors[]" 
-                               value="{{ $sec['id'] }}" 
-                               id="sec_{{ $sec['id'] }}" 
-                               {{ $isChecked ? 'checked' : '' }}>
-                        <label class="form-check-label small mb-0" for="sec_{{ $sec['id'] }}" style="cursor: pointer; user-select: none; color: var(--color-text-secondary);">
-                          {{ $sec['name'] }}
-                        </label>
-                      </div>
+                <div class="row g-3">
+              @foreach($product['gallery_images'] as $galIdx => $galleryPath)
+                @php
+                  $galExt = strtolower(pathinfo(parse_url($galleryPath, PHP_URL_PATH) ?? '', PATHINFO_EXTENSION));
+                  $isGalVideo = in_array($galExt, ['mp4', 'webm', 'mov', 'm4v', 'ogv', 'ogg', 'avi', 'mkv', '3gp', 'wmv', 'flv'], true);
+                @endphp
+                <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+                  <div class="p-2 h-100" style="border: 1px solid var(--color-border); border-radius: 10px; background: #FFFFFF; box-shadow: var(--shadow-xs);">
+                    <div class="d-flex align-items-center justify-content-between mb-2">
+                      <span class="badge {{ $isGalVideo ? 'bg-success-subtle text-success' : 'bg-danger-subtle text-danger' }}" style="font-size: 0.7rem;">
+                        {{ $isGalVideo ? 'Video' : 'Gambar' }}
+                      </span>
+                      <button type="button"
+                        class="btn-delete-gallery-item btn btn-sm btn-outline-danger py-0 px-1"
+                        data-path="{{ $galleryPath }}"
+                        data-url="{{ !empty($product['id']) ? route('admin.products.gallery.destroy', $product['id']) : '' }}"
+                        title="Hapus media ini sekarang">
+                        <i data-lucide="trash-2" style="width: 14px; height: 14px;"></i>
+                      </button>
                     </div>
-                  @endforeach
-                </div>
-              </div>
-            </div>
-          </div>
 
-        </div>
-      </x-admin.section-box>
+                    <div class="mb-2" style="aspect-ratio: 16/9; overflow: hidden; border-radius: 8px; border: 1px solid var(--color-border); background: #0f172a;">
+                      @if($isGalVideo)
+                        <video src="{{ $galleryPath }}" muted playsinline preload="metadata" style="width: 100%; height: 100%; object-fit: cover;"></video>
+                      @else
+                        <img src="{{ $galleryPath }}" alt="Galeri" style="width: 100%; height: 100%; object-fit: cover;">
+                      @endif
+                    </div>
 
-      <div class="pt-3" style="border-top: 1px solid var(--color-border);">
-        <x-admin.image-upload
-          label="Gambar Utama / Cover"
-          helpText="Thumbnail katalog, kartu, dan PDF penawaran."
-          nameFile="image_file"
-          nameUrl="image_url"
-          :valueUrl="old('image_url', $product['image'] ?? '')"
-          previewId="image-preview"
-          placeholderImage="https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?auto=format&fit=crop&w=400&q=80"
-        />
-      </div>
+                    <div class="mb-2">
+                      <label for="gallery_replace_file_{{ $galIdx }}" class="form-label small fw-bold mb-1" style="color: var(--color-text-main);">Upload Gambar / Video</label>
+                      <input type="file" id="gallery_replace_file_{{ $galIdx }}" class="form-control form-control-sm" accept="image/*,video/mp4,video/quicktime,video/webm,video/ogg,.mp4,.mov,.webm,.m4v" onchange="if (this.files && this.files[0] && window.stageGalleryReplaceFile) window.stageGalleryReplaceFile(this.files[0], '{{ $galleryPath }}', this);">
+                    </div>
 
-      <div class="admin-form-group mb-0">
-        <div class="d-flex justify-content-between align-items-center mb-1">
-          <label class="admin-form-label mb-0">Galeri Foto Tambahan</label>
-          <span id="gallery_count_badge" class="badge admin-badge-accent" style="display: none; font-size: 0.75rem;">0 foto dipilih</span>
-        </div>
-        <p class="form-text mb-3">Maksimal 10 foto (di luar cover utama). Bisa pilih banyak foto sekaligus atau tambah satu per satu.</p>
-
-        @if(!empty($product['gallery_images']))
-          <div class="mb-3 p-3" style="border: 1px solid var(--color-border); border-radius: 8px; background: var(--color-surface-subtle);">
-            <div class="d-flex justify-content-between align-items-center mb-2">
-              <span class="small fw-bold" style="color: var(--color-text-main);">
-                <i data-lucide="images" class="me-1"></i>Foto Galeri Tersimpan (<span class="gallery-saved-count">{{ count($product['gallery_images']) }}</span>)
-              </span>
-              <span class="small text-muted">Klik ikon sampah untuk menghapus langsung</span>
-            </div>
-            <div class="row g-2">
-              @foreach($product['gallery_images'] as $galleryPath)
-                <div class="col-4 col-sm-3 col-md-2">
-                  <div class="position-relative" style="aspect-ratio: 1/1; overflow: hidden; border: 1px solid var(--color-border); border-radius: 8px; background: #FFFFFF; box-shadow: var(--shadow-xs);">
-                    @php
-                      $galExt = strtolower(pathinfo(parse_url($galleryPath, PHP_URL_PATH) ?? '', PATHINFO_EXTENSION));
-                      $isGalVideo = in_array($galExt, ['mp4', 'webm', 'mov', 'm4v', 'ogv', 'ogg', 'avi', 'mkv', '3gp', 'wmv', 'flv'], true);
-                    @endphp
-                    @if($isGalVideo)
-                      <video src="{{ $galleryPath }}" muted playsinline preload="metadata" style="width: 100%; height: 100%; object-fit: cover; background: #000;"></video>
-                      <span class="position-absolute bottom-0 start-0 m-1 px-1 rounded" style="background: rgba(15, 20, 25, 0.78); color: #fff; font-size: 0.62rem; font-weight: 700;">VIDEO</span>
-                    @else
-                      <img src="{{ $galleryPath }}" alt="Galeri" style="width: 100%; height: 100%; object-fit: cover;">
-                    @endif
-                    <button type="button"
-                      class="btn-delete-gallery-item position-absolute top-0 end-0 m-1 d-flex align-items-center justify-content-center border-0"
-                      data-path="{{ $galleryPath }}"
-                      data-url="{{ !empty($product['id']) ? route('admin.products.gallery.destroy', $product['id']) : '' }}"
-                      style="cursor: pointer; width: 28px; height: 28px; background: rgba(220, 38, 38, 0.9); color: #FFFFFF; border-radius: 6px; padding: 0;"
-                      title="Hapus media ini sekarang">
-                      <i data-lucide="trash-2" style="width: 14px; height: 14px; color: #FFFFFF;"></i>
-                    </button>
+                    <div>
+                      <label for="gallery_replace_url_{{ $galIdx }}" class="form-label small fw-bold mb-1" style="color: var(--color-text-main);">Atau URL Gambar / Video</label>
+                      <input type="text" id="gallery_replace_url_{{ $galIdx }}" class="form-control form-control-sm gallery-item-url-input" data-original-path="{{ $galleryPath }}" value="{{ $galleryPath }}" placeholder="https://... (.jpg, .png, .mp4, .mov)">
+                    </div>
                   </div>
                 </div>
               @endforeach
@@ -552,7 +511,7 @@
           </div>
         @endif
 
-        {{-- Dropzone component --}}
+        {{-- Dropzone component --}}        {{-- Dropzone component --}}
         <x-admin.dropzone 
           id="gallery_dropzone"
           title="+ Klik di sini untuk menambah foto galeri"
