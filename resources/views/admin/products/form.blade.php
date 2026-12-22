@@ -295,7 +295,168 @@
         }
       });
     })();
-</script>
+
+    // Sistem kartu Galeri Produk (sama dengan Background Carousel Hero)
+    (function() {
+      if (window.product_gallery_cards_bound) return;
+      window.product_gallery_cards_bound = true;
+
+      var container = document.getElementById('product-gallery-container');
+      var addBtn = document.getElementById('btn-add-product-media');
+      var countLabel = document.getElementById('product-gallery-count-label');
+      var galleryFilesInput = document.getElementById('gallery_files');
+      var galleryUrlsInput = document.getElementById('gallery_urls');
+      var maxItems = 10;
+
+      if (!container) return;
+
+      function isVideoUrl(url) {
+        var clean = String(url || '').split('?')[0].split('#')[0].toLowerCase();
+        return /\.(mp4|webm|mov|m4v|ogv|ogg|avi|mkv|3gp|wmv|flv)$/.test(clean);
+      }
+
+      function refreshBadges() {
+        var items = container.querySelectorAll('.product-gallery-item');
+        items.forEach(function(item, idx) {
+          var badge = item.querySelector('.product-gallery-badge');
+          if (badge) badge.textContent = 'Media #' + (idx + 1);
+        });
+        if (countLabel) countLabel.textContent = items.length;
+      }
+
+      function setPreview(item, src, isVid) {
+        var box = item.querySelector('.product-gallery-preview-box');
+        var status = item.querySelector('.product-gallery-status');
+        if (!box) return;
+        if (!src) {
+          box.innerHTML = '<img src="{{ asset("images/placeholder.svg") }}" alt="Preview" class="w-100 h-100 product-gallery-preview" style="object-fit: cover;">';
+          if (status) {
+            status.className = 'admin-badge admin-badge-muted product-gallery-status';
+            status.textContent = 'Kosong';
+          }
+          return;
+        }
+        if (isVid) {
+          box.innerHTML = '<video src="' + src + '" class="w-100 h-100 product-gallery-preview" style="object-fit: cover;" muted loop playsinline preload="metadata"></video>';
+          if (status) {
+            status.className = 'admin-badge admin-badge-success product-gallery-status';
+            status.textContent = 'Video';
+          }
+        } else {
+          box.innerHTML = '<img src="' + src + '" alt="Preview" class="w-100 h-100 product-gallery-preview" style="object-fit: cover;">';
+          if (status) {
+            status.className = 'admin-badge admin-badge-success product-gallery-status';
+            status.textContent = 'Terisi';
+          }
+        }
+      }
+
+      if (addBtn) {
+        addBtn.addEventListener('click', function() {
+          var count = container.querySelectorAll('.product-gallery-item').length;
+          if (count >= maxItems) {
+            if (typeof Swal !== 'undefined') {
+              Swal.fire({ icon: 'warning', title: 'Batas Tercapai', text: 'Maksimal ' + maxItems + ' media galeri per produk.', confirmButtonColor: '#b91c1c' });
+            } else {
+              alert('Maksimal ' + maxItems + ' media galeri per produk.');
+            }
+            return;
+          }
+          var uid = Date.now() + '_' + count;
+          var col = document.createElement('div');
+          col.className = 'col-md-6 col-lg-3 product-gallery-item';
+          col.setAttribute('data-existing', '0');
+          col.innerHTML = ''
+            + '<div class="p-3 h-100 d-flex flex-column justify-content-between" style="background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 8px;">'
+            + '  <div>'
+            + '    <div class="d-flex align-items-center justify-content-between mb-2 gap-1">'
+            + '      <span class="admin-badge admin-badge-accent product-gallery-badge">Media #' + (count + 1) + '</span>'
+            + '      <div class="d-flex align-items-center gap-1">'
+            + '        <span class="admin-badge admin-badge-muted product-gallery-status">Kosong</span>'
+            + '        <button type="button" class="admin-action-link delete btn-remove-new-gallery-item" title="Hapus Media" style="width: 28px; height: 28px; display: inline-flex; align-items: center; justify-content: center; border-radius: 6px;">'
+            + '          <i data-lucide="trash-2" style="width: 14px; height: 14px;"></i>'
+            + '        </button>'
+            + '      </div>'
+            + '    </div>'
+            + '    <div class="overflow-hidden mb-3 product-gallery-preview-box" style="aspect-ratio: 16/9; background: #111827; border: 1px solid var(--color-border); border-radius: 6px; position: relative;">'
+            + '      <img src="{{ asset("images/placeholder.svg") }}" alt="Preview" class="w-100 h-100 product-gallery-preview" style="object-fit: cover;">'
+            + '    </div>'
+            + '    <div class="mb-2">'
+            + '      <label for="product_media_file_' + uid + '" class="form-label small fw-bold mb-1" style="color: var(--color-text-main);">Upload Gambar / Video</label>'
+            + '      <input type="file" id="product_media_file_' + uid + '" class="form-control form-control-sm product-gallery-file" accept="image/*,video/mp4,video/quicktime,video/webm,video/ogg,.mp4,.mov,.webm,.m4v,.avi,.mkv">'
+            + '    </div>'
+            + '    <div>'
+            + '      <label for="product_media_url_' + uid + '" class="form-label small fw-bold mb-1" style="color: var(--color-text-main);">Atau URL Gambar / Video</label>'
+            + '      <input type="text" id="product_media_url_' + uid + '" class="form-control form-control-sm product-gallery-url" value="" placeholder="https://... (.jpg, .png, .mp4, .mov)">'
+            + '    </div>'
+            + '  </div>'
+            + '</div>';
+          container.appendChild(col);
+          refreshBadges();
+          if (typeof lucide !== 'undefined' && lucide.createIcons) {
+            lucide.createIcons();
+          }
+        });
+      }
+
+      container.addEventListener('click', function(e) {
+        var rmBtn = e.target.closest('.btn-remove-new-gallery-item');
+        if (!rmBtn) return;
+        var card = rmBtn.closest('.product-gallery-item');
+        if (card) {
+          card.remove();
+          refreshBadges();
+        }
+      });
+
+      container.addEventListener('change', function(e) {
+        if (!e.target.classList.contains('product-gallery-file')) return;
+        var file = e.target.files && e.target.files[0];
+        var item = e.target.closest('.product-gallery-item');
+        if (!file || !item) return;
+        var objUrl = URL.createObjectURL(file);
+        setPreview(item, objUrl, (file.type || '').startsWith('video/') || isVideoUrl(file.name));
+      });
+
+      container.addEventListener('input', function(e) {
+        if (!e.target.classList.contains('product-gallery-url')) return;
+        var item = e.target.closest('.product-gallery-item');
+        var val = (e.target.value || '').trim();
+        if (!item) return;
+        setPreview(item, val, isVideoUrl(val));
+      });
+
+      var formEl = container.closest('form');
+      if (formEl) {
+        formEl.addEventListener('submit', function() {
+          if (galleryFilesInput && typeof DataTransfer !== 'undefined') {
+            var dt = new DataTransfer();
+            container.querySelectorAll('.product-gallery-file').forEach(function(inp) {
+              if (inp.files && inp.files[0]) {
+                dt.items.add(inp.files[0]);
+              }
+            });
+            galleryFilesInput.files = dt.files;
+          }
+          if (galleryUrlsInput) {
+            var newUrls = [];
+            container.querySelectorAll('.product-gallery-item').forEach(function(item) {
+              var fileInp = item.querySelector('.product-gallery-file');
+              if (fileInp && fileInp.files && fileInp.files[0]) return;
+              var urlInp = item.querySelector('.product-gallery-url');
+              if (!urlInp) return;
+              var orig = (urlInp.getAttribute('data-original-path') || '').trim();
+              var val = (urlInp.value || '').trim();
+              if (val !== '' && val !== orig) {
+                newUrls.push(val);
+              }
+            });
+            galleryUrlsInput.value = newUrls.join(',');
+          }
+        });
+      }
+    })();
+  </script>
         <div class="col-md-6">
           <div class="admin-form-group mb-0">
             <label class="admin-form-label">Dokumen Spesifikasi Teknis (Datasheet PDF)</label>
@@ -508,80 +669,87 @@
         />
       </div>
 
-      <div class="admin-form-group mb-0">
-        <div class="d-flex justify-content-between align-items-center mb-1">
-          <label class="admin-form-label mb-0">Galeri Foto Tambahan</label>
-          <span id="gallery_count_badge" class="badge admin-badge-accent" style="display: none; font-size: 0.75rem;">0 foto dipilih</span>
-        </div>
-        <p class="form-text mb-3">Maksimal 10 foto (di luar cover utama). Bisa pilih banyak foto sekaligus atau tambah satu per satu.</p>
+      <div class="admin-form-group mb-0 p-3" style="background: var(--color-surface-subtle, #F8FAFC); border: 1px solid var(--color-border); border-radius: 10px;">
+        @php
+          $productGalleryList = array_values(array_filter(
+              (array) ($product['gallery_images'] ?? []),
+              fn ($v) => is_string($v) && trim($v) !== ''
+          ));
+          $isGalVideoMedia = function ($url) {
+              $ext = strtolower(pathinfo(parse_url((string) $url, PHP_URL_PATH) ?? '', PATHINFO_EXTENSION));
+              return in_array($ext, ['mp4', 'webm', 'mov', 'm4v', 'ogv', 'ogg', 'avi', 'mkv', '3gp', 'wmv', 'flv'], true);
+          };
+        @endphp
 
-        @if(!empty($product['gallery_images']))
-          <div class="mb-3 p-3" style="border: 1px solid var(--color-border); border-radius: 8px; background: var(--color-surface-subtle);">
-            <div class="d-flex justify-content-between align-items-center mb-2">
-              <span class="small fw-bold" style="color: var(--color-text-main);">
-                <i data-lucide="images" class="me-1"></i>Foto Galeri Tersimpan (<span class="gallery-saved-count">{{ count($product['gallery_images']) }}</span>)
-              </span>
-              <span class="small text-muted">Klik ikon sampah untuk menghapus langsung</span>
+        <div class="d-flex align-items-center justify-content-between flex-wrap gap-2">
+          <div class="d-flex align-items-center gap-2">
+            <div class="d-flex align-items-center justify-content-center" style="width: 34px; height: 34px; border-radius: 8px; background: #FEE2E2; color: var(--color-accent);">
+              <i data-lucide="images" style="width: 17px; height: 17px;"></i>
             </div>
-            <div class="row g-2">
-              @foreach($product['gallery_images'] as $galleryPath)
-                <div class="col-4 col-sm-3 col-md-2">
-                  <div class="position-relative" style="aspect-ratio: 1/1; overflow: hidden; border: 1px solid var(--color-border); border-radius: 8px; background: #FFFFFF; box-shadow: var(--shadow-xs);">
-                    @php
-                      $galExt = strtolower(pathinfo(parse_url($galleryPath, PHP_URL_PATH) ?? '', PATHINFO_EXTENSION));
-                      $isGalVideo = in_array($galExt, ['mp4', 'webm', 'mov', 'm4v', 'ogv', 'ogg', 'avi', 'mkv', '3gp', 'wmv', 'flv'], true);
-                    @endphp
-                    @if($isGalVideo)
-                      <video src="{{ $galleryPath }}" muted playsinline preload="metadata" style="width: 100%; height: 100%; object-fit: cover; background: #000;"></video>
-                      <span class="position-absolute bottom-0 start-0 m-1 px-1 rounded" style="background: rgba(15, 20, 25, 0.78); color: #fff; font-size: 0.62rem; font-weight: 700;">VIDEO</span>
-                    @else
-                      <img src="{{ $galleryPath }}" alt="Galeri" style="width: 100%; height: 100%; object-fit: cover;">
-                    @endif
-                    <button type="button"
-                      class="btn-delete-gallery-item position-absolute top-0 end-0 m-1 d-flex align-items-center justify-content-center border-0"
-                      data-path="{{ $galleryPath }}"
-                      data-url="{{ !empty($product['id']) ? route('admin.products.gallery.destroy', $product['id']) : '' }}"
-                      style="cursor: pointer; width: 28px; height: 28px; background: rgba(220, 38, 38, 0.9); color: #FFFFFF; border-radius: 6px; padding: 0;"
-                      title="Hapus media ini sekarang">
-                      <i data-lucide="trash-2" style="width: 14px; height: 14px; color: #FFFFFF;"></i>
-                    </button>
-                  </div>
-                </div>
-              @endforeach
+            <div>
+              <strong class="d-block" style="font-size: 0.9rem; color: var(--color-text-main);">Galeri Foto &amp; Video Produk</strong>
+              <span class="text-muted small">Kelola <span id="product-gallery-count-label" class="gallery-saved-count">{{ count($productGalleryList) }}</span> media (maks. 10 — gambar &amp; video MP4/MOV/WebM tanpa suara)</span>
             </div>
           </div>
-        @endif
-
-        {{-- Dropzone component --}}
-        <x-admin.dropzone 
-          id="gallery_dropzone"
-          title="+ Klik di sini untuk menambah foto galeri"
-          subtitle="Bisa pilih foto atau video sekaligus (Foto maks. 5MB: JPG/PNG/WEBP · Video maks. 64MB: semua format video)."
-        />
-
-        {{-- Previews of newly selected files --}}
-        <div id="gallery_previews_wrapper" class="mb-3" style="display: none;">
-          <div class="d-flex justify-content-between align-items-center mb-2">
-            <span class="small fw-bold" style="color: var(--color-text-main);">
-              <i data-lucide="check-circle-2" class="text-success me-1"></i>Foto Baru Siap Diunggah:
-            </span>
-            <button type="button" id="btn_add_more_photos" class="admin-btn admin-btn-outline py-1 px-2" style="font-size: 0.78rem;">
-              <i data-lucide="plus" class="me-1"></i>Tambah Foto Lainnya
+          <div class="d-flex align-items-center gap-2 flex-wrap">
+            <button type="button" id="btn-add-product-media" class="admin-btn admin-btn-primary admin-btn-sm">
+              <i data-lucide="plus" class="me-1"></i> Tambah Media
+            </button>
+            <button class="admin-btn admin-btn-outline admin-btn-sm" type="button" data-bs-toggle="collapse" data-bs-target="#productGalleryCollapse" aria-expanded="true" aria-controls="productGalleryCollapse">
+              <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="me-1" style="vertical-align: -2px;"><line x1="21" x2="14" y1="4" y2="4"/><line x1="10" x2="3" y1="4" y2="4"/><line x1="21" x2="12" y1="12" y2="12"/><line x1="8" x2="3" y1="12" y2="12"/><line x1="21" x2="16" y1="20" y2="20"/><line x1="12" x2="3" y1="20" y2="20"/><line x1="14" x2="14" y1="2" y2="6"/><line x1="8" x2="8" y1="10" y2="14"/><line x1="16" x2="16" y1="18" y2="22"/></svg> Atur Media
             </button>
           </div>
-          <div id="gallery_previews" class="row g-2"></div>
         </div>
 
-        {{-- Synced hidden file input holding all staged files for form submission --}}
-                <input type="file" id="gallery_files" name="gallery_files[]" accept="image/*,video/*,.mp4,.webm,.mov,.m4v,.ogv,.ogg,.avi,.mkv,.3gp,.wmv,.flv" multiple style="display: none;">
-
-        <div class="mt-3">
-          <label for="gallery_urls" class="form-label small fw-bold mb-1" style="color: var(--color-text-main);">Atau URL Gambar / Video</label>
-          <input type="text" class="form-control form-control-sm" id="gallery_urls" name="gallery_urls" value="{{ old('gallery_urls') }}" placeholder="https://... (.jpg, .png, .mp4, .mov) — pisahkan koma jika lebih dari satu">
+        <div class="collapse show mt-3 pt-3" id="productGalleryCollapse" style="border-top: 1px solid var(--color-border);">
+          <div class="row g-3" id="product-gallery-container">
+            @foreach($productGalleryList as $galIdx => $galleryPath)
+              @php $hasVid = $isGalVideoMedia($galleryPath); @endphp
+              <div class="col-md-6 col-lg-3 product-gallery-item" data-existing="1" data-path="{{ $galleryPath }}">
+                <div class="p-3 h-100 d-flex flex-column justify-content-between" style="background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 8px;">
+                  <div>
+                    <div class="d-flex align-items-center justify-content-between mb-2 gap-1">
+                      <span class="admin-badge admin-badge-accent product-gallery-badge">Media #{{ $galIdx + 1 }}</span>
+                      <div class="d-flex align-items-center gap-1">
+                        <span class="admin-badge admin-badge-success product-gallery-status">{{ $hasVid ? 'Video' : 'Terisi' }}</span>
+                        <button type="button"
+                          class="admin-action-link delete btn-delete-gallery-item"
+                          data-path="{{ $galleryPath }}"
+                          data-url="{{ !empty($product['id']) ? route('admin.products.gallery.destroy', $product['id']) : '' }}"
+                          title="Hapus Media"
+                          style="width: 28px; height: 28px; display: inline-flex; align-items: center; justify-content: center; border-radius: 6px;">
+                          <i data-lucide="trash-2" style="width: 14px; height: 14px;"></i>
+                        </button>
+                      </div>
+                    </div>
+                    <div class="overflow-hidden mb-3 product-gallery-preview-box" style="aspect-ratio: 16/9; background: #111827; border: 1px solid var(--color-border); border-radius: 6px; position: relative;">
+                      @if($hasVid)
+                        <video src="{{ $galleryPath }}" class="w-100 h-100 product-gallery-preview" style="object-fit: cover;" muted loop playsinline preload="metadata"></video>
+                      @else
+                        <img src="{{ $galleryPath }}" alt="Media {{ $galIdx + 1 }}" class="w-100 h-100 product-gallery-preview" style="object-fit: cover;">
+                      @endif
+                    </div>
+                    <div class="mb-2">
+                      <label for="product_media_file_{{ $galIdx }}" class="form-label small fw-bold mb-1" style="color: var(--color-text-main);">Upload Gambar / Video</label>
+                      <input type="file" id="product_media_file_{{ $galIdx }}" class="form-control form-control-sm product-gallery-file" accept="image/*,video/mp4,video/quicktime,video/webm,video/ogg,.mp4,.mov,.webm,.m4v,.avi,.mkv">
+                    </div>
+                    <div>
+                      <label for="product_media_url_{{ $galIdx }}" class="form-label small fw-bold mb-1" style="color: var(--color-text-main);">Atau URL Gambar / Video</label>
+                      <input type="text" id="product_media_url_{{ $galIdx }}" class="form-control form-control-sm product-gallery-url" data-original-path="{{ $galleryPath }}" value="{{ $galleryPath }}" placeholder="https://... (.jpg, .png, .mp4, .mov)">
+                    </div>
+                  </div>
+                </div>
+              </div>
+            @endforeach
+          </div>
         </div>
+
+        {{-- Hidden synced inputs for backend ProductFormService --}}
+        <input type="file" id="gallery_files" name="gallery_files[]" accept="image/*,video/*,.mp4,.webm,.mov,.m4v,.ogv,.ogg,.avi,.mkv,.3gp,.wmv,.flv" multiple style="display: none;">
+        <input type="hidden" id="gallery_urls" name="gallery_urls" value="{{ old('gallery_urls') }}">
       </div>
 
-            {{-- Terjemahan Bahasa Inggris (Opsional) --}}
+      {{-- Terjemahan Bahasa Inggris (Opsional) --}}
       <div class="p-3 rounded" style="background: #F8FAFC; border: 1px dashed #CBD5E1;">
         <div class="d-flex align-items-center justify-content-between mb-2">
           <span class="fw-bold small d-flex align-items-center gap-2" style="color: var(--color-text-main);">
@@ -743,7 +911,168 @@
         }
       });
     })();
-</script>
+
+    // Sistem kartu Galeri Produk (sama dengan Background Carousel Hero)
+    (function() {
+      if (window.product_gallery_cards_bound) return;
+      window.product_gallery_cards_bound = true;
+
+      var container = document.getElementById('product-gallery-container');
+      var addBtn = document.getElementById('btn-add-product-media');
+      var countLabel = document.getElementById('product-gallery-count-label');
+      var galleryFilesInput = document.getElementById('gallery_files');
+      var galleryUrlsInput = document.getElementById('gallery_urls');
+      var maxItems = 10;
+
+      if (!container) return;
+
+      function isVideoUrl(url) {
+        var clean = String(url || '').split('?')[0].split('#')[0].toLowerCase();
+        return /\.(mp4|webm|mov|m4v|ogv|ogg|avi|mkv|3gp|wmv|flv)$/.test(clean);
+      }
+
+      function refreshBadges() {
+        var items = container.querySelectorAll('.product-gallery-item');
+        items.forEach(function(item, idx) {
+          var badge = item.querySelector('.product-gallery-badge');
+          if (badge) badge.textContent = 'Media #' + (idx + 1);
+        });
+        if (countLabel) countLabel.textContent = items.length;
+      }
+
+      function setPreview(item, src, isVid) {
+        var box = item.querySelector('.product-gallery-preview-box');
+        var status = item.querySelector('.product-gallery-status');
+        if (!box) return;
+        if (!src) {
+          box.innerHTML = '<img src="{{ asset("images/placeholder.svg") }}" alt="Preview" class="w-100 h-100 product-gallery-preview" style="object-fit: cover;">';
+          if (status) {
+            status.className = 'admin-badge admin-badge-muted product-gallery-status';
+            status.textContent = 'Kosong';
+          }
+          return;
+        }
+        if (isVid) {
+          box.innerHTML = '<video src="' + src + '" class="w-100 h-100 product-gallery-preview" style="object-fit: cover;" muted loop playsinline preload="metadata"></video>';
+          if (status) {
+            status.className = 'admin-badge admin-badge-success product-gallery-status';
+            status.textContent = 'Video';
+          }
+        } else {
+          box.innerHTML = '<img src="' + src + '" alt="Preview" class="w-100 h-100 product-gallery-preview" style="object-fit: cover;">';
+          if (status) {
+            status.className = 'admin-badge admin-badge-success product-gallery-status';
+            status.textContent = 'Terisi';
+          }
+        }
+      }
+
+      if (addBtn) {
+        addBtn.addEventListener('click', function() {
+          var count = container.querySelectorAll('.product-gallery-item').length;
+          if (count >= maxItems) {
+            if (typeof Swal !== 'undefined') {
+              Swal.fire({ icon: 'warning', title: 'Batas Tercapai', text: 'Maksimal ' + maxItems + ' media galeri per produk.', confirmButtonColor: '#b91c1c' });
+            } else {
+              alert('Maksimal ' + maxItems + ' media galeri per produk.');
+            }
+            return;
+          }
+          var uid = Date.now() + '_' + count;
+          var col = document.createElement('div');
+          col.className = 'col-md-6 col-lg-3 product-gallery-item';
+          col.setAttribute('data-existing', '0');
+          col.innerHTML = ''
+            + '<div class="p-3 h-100 d-flex flex-column justify-content-between" style="background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 8px;">'
+            + '  <div>'
+            + '    <div class="d-flex align-items-center justify-content-between mb-2 gap-1">'
+            + '      <span class="admin-badge admin-badge-accent product-gallery-badge">Media #' + (count + 1) + '</span>'
+            + '      <div class="d-flex align-items-center gap-1">'
+            + '        <span class="admin-badge admin-badge-muted product-gallery-status">Kosong</span>'
+            + '        <button type="button" class="admin-action-link delete btn-remove-new-gallery-item" title="Hapus Media" style="width: 28px; height: 28px; display: inline-flex; align-items: center; justify-content: center; border-radius: 6px;">'
+            + '          <i data-lucide="trash-2" style="width: 14px; height: 14px;"></i>'
+            + '        </button>'
+            + '      </div>'
+            + '    </div>'
+            + '    <div class="overflow-hidden mb-3 product-gallery-preview-box" style="aspect-ratio: 16/9; background: #111827; border: 1px solid var(--color-border); border-radius: 6px; position: relative;">'
+            + '      <img src="{{ asset("images/placeholder.svg") }}" alt="Preview" class="w-100 h-100 product-gallery-preview" style="object-fit: cover;">'
+            + '    </div>'
+            + '    <div class="mb-2">'
+            + '      <label for="product_media_file_' + uid + '" class="form-label small fw-bold mb-1" style="color: var(--color-text-main);">Upload Gambar / Video</label>'
+            + '      <input type="file" id="product_media_file_' + uid + '" class="form-control form-control-sm product-gallery-file" accept="image/*,video/mp4,video/quicktime,video/webm,video/ogg,.mp4,.mov,.webm,.m4v,.avi,.mkv">'
+            + '    </div>'
+            + '    <div>'
+            + '      <label for="product_media_url_' + uid + '" class="form-label small fw-bold mb-1" style="color: var(--color-text-main);">Atau URL Gambar / Video</label>'
+            + '      <input type="text" id="product_media_url_' + uid + '" class="form-control form-control-sm product-gallery-url" value="" placeholder="https://... (.jpg, .png, .mp4, .mov)">'
+            + '    </div>'
+            + '  </div>'
+            + '</div>';
+          container.appendChild(col);
+          refreshBadges();
+          if (typeof lucide !== 'undefined' && lucide.createIcons) {
+            lucide.createIcons();
+          }
+        });
+      }
+
+      container.addEventListener('click', function(e) {
+        var rmBtn = e.target.closest('.btn-remove-new-gallery-item');
+        if (!rmBtn) return;
+        var card = rmBtn.closest('.product-gallery-item');
+        if (card) {
+          card.remove();
+          refreshBadges();
+        }
+      });
+
+      container.addEventListener('change', function(e) {
+        if (!e.target.classList.contains('product-gallery-file')) return;
+        var file = e.target.files && e.target.files[0];
+        var item = e.target.closest('.product-gallery-item');
+        if (!file || !item) return;
+        var objUrl = URL.createObjectURL(file);
+        setPreview(item, objUrl, (file.type || '').startsWith('video/') || isVideoUrl(file.name));
+      });
+
+      container.addEventListener('input', function(e) {
+        if (!e.target.classList.contains('product-gallery-url')) return;
+        var item = e.target.closest('.product-gallery-item');
+        var val = (e.target.value || '').trim();
+        if (!item) return;
+        setPreview(item, val, isVideoUrl(val));
+      });
+
+      var formEl = container.closest('form');
+      if (formEl) {
+        formEl.addEventListener('submit', function() {
+          if (galleryFilesInput && typeof DataTransfer !== 'undefined') {
+            var dt = new DataTransfer();
+            container.querySelectorAll('.product-gallery-file').forEach(function(inp) {
+              if (inp.files && inp.files[0]) {
+                dt.items.add(inp.files[0]);
+              }
+            });
+            galleryFilesInput.files = dt.files;
+          }
+          if (galleryUrlsInput) {
+            var newUrls = [];
+            container.querySelectorAll('.product-gallery-item').forEach(function(item) {
+              var fileInp = item.querySelector('.product-gallery-file');
+              if (fileInp && fileInp.files && fileInp.files[0]) return;
+              var urlInp = item.querySelector('.product-gallery-url');
+              if (!urlInp) return;
+              var orig = (urlInp.getAttribute('data-original-path') || '').trim();
+              var val = (urlInp.value || '').trim();
+              if (val !== '' && val !== orig) {
+                newUrls.push(val);
+              }
+            });
+            galleryUrlsInput.value = newUrls.join(',');
+          }
+        });
+      }
+    })();
+  </script>
   <script src="https://cdn.jsdelivr.net/npm/summernote@0.9.0/dist/summernote-lite.min.js" @nonce>
     // Instant delete gallery item (tanpa tunggu tombol Simpan) memakai Swal
     (function() {
@@ -836,7 +1165,168 @@
         }
       });
     })();
-</script>
+
+    // Sistem kartu Galeri Produk (sama dengan Background Carousel Hero)
+    (function() {
+      if (window.product_gallery_cards_bound) return;
+      window.product_gallery_cards_bound = true;
+
+      var container = document.getElementById('product-gallery-container');
+      var addBtn = document.getElementById('btn-add-product-media');
+      var countLabel = document.getElementById('product-gallery-count-label');
+      var galleryFilesInput = document.getElementById('gallery_files');
+      var galleryUrlsInput = document.getElementById('gallery_urls');
+      var maxItems = 10;
+
+      if (!container) return;
+
+      function isVideoUrl(url) {
+        var clean = String(url || '').split('?')[0].split('#')[0].toLowerCase();
+        return /\.(mp4|webm|mov|m4v|ogv|ogg|avi|mkv|3gp|wmv|flv)$/.test(clean);
+      }
+
+      function refreshBadges() {
+        var items = container.querySelectorAll('.product-gallery-item');
+        items.forEach(function(item, idx) {
+          var badge = item.querySelector('.product-gallery-badge');
+          if (badge) badge.textContent = 'Media #' + (idx + 1);
+        });
+        if (countLabel) countLabel.textContent = items.length;
+      }
+
+      function setPreview(item, src, isVid) {
+        var box = item.querySelector('.product-gallery-preview-box');
+        var status = item.querySelector('.product-gallery-status');
+        if (!box) return;
+        if (!src) {
+          box.innerHTML = '<img src="{{ asset("images/placeholder.svg") }}" alt="Preview" class="w-100 h-100 product-gallery-preview" style="object-fit: cover;">';
+          if (status) {
+            status.className = 'admin-badge admin-badge-muted product-gallery-status';
+            status.textContent = 'Kosong';
+          }
+          return;
+        }
+        if (isVid) {
+          box.innerHTML = '<video src="' + src + '" class="w-100 h-100 product-gallery-preview" style="object-fit: cover;" muted loop playsinline preload="metadata"></video>';
+          if (status) {
+            status.className = 'admin-badge admin-badge-success product-gallery-status';
+            status.textContent = 'Video';
+          }
+        } else {
+          box.innerHTML = '<img src="' + src + '" alt="Preview" class="w-100 h-100 product-gallery-preview" style="object-fit: cover;">';
+          if (status) {
+            status.className = 'admin-badge admin-badge-success product-gallery-status';
+            status.textContent = 'Terisi';
+          }
+        }
+      }
+
+      if (addBtn) {
+        addBtn.addEventListener('click', function() {
+          var count = container.querySelectorAll('.product-gallery-item').length;
+          if (count >= maxItems) {
+            if (typeof Swal !== 'undefined') {
+              Swal.fire({ icon: 'warning', title: 'Batas Tercapai', text: 'Maksimal ' + maxItems + ' media galeri per produk.', confirmButtonColor: '#b91c1c' });
+            } else {
+              alert('Maksimal ' + maxItems + ' media galeri per produk.');
+            }
+            return;
+          }
+          var uid = Date.now() + '_' + count;
+          var col = document.createElement('div');
+          col.className = 'col-md-6 col-lg-3 product-gallery-item';
+          col.setAttribute('data-existing', '0');
+          col.innerHTML = ''
+            + '<div class="p-3 h-100 d-flex flex-column justify-content-between" style="background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 8px;">'
+            + '  <div>'
+            + '    <div class="d-flex align-items-center justify-content-between mb-2 gap-1">'
+            + '      <span class="admin-badge admin-badge-accent product-gallery-badge">Media #' + (count + 1) + '</span>'
+            + '      <div class="d-flex align-items-center gap-1">'
+            + '        <span class="admin-badge admin-badge-muted product-gallery-status">Kosong</span>'
+            + '        <button type="button" class="admin-action-link delete btn-remove-new-gallery-item" title="Hapus Media" style="width: 28px; height: 28px; display: inline-flex; align-items: center; justify-content: center; border-radius: 6px;">'
+            + '          <i data-lucide="trash-2" style="width: 14px; height: 14px;"></i>'
+            + '        </button>'
+            + '      </div>'
+            + '    </div>'
+            + '    <div class="overflow-hidden mb-3 product-gallery-preview-box" style="aspect-ratio: 16/9; background: #111827; border: 1px solid var(--color-border); border-radius: 6px; position: relative;">'
+            + '      <img src="{{ asset("images/placeholder.svg") }}" alt="Preview" class="w-100 h-100 product-gallery-preview" style="object-fit: cover;">'
+            + '    </div>'
+            + '    <div class="mb-2">'
+            + '      <label for="product_media_file_' + uid + '" class="form-label small fw-bold mb-1" style="color: var(--color-text-main);">Upload Gambar / Video</label>'
+            + '      <input type="file" id="product_media_file_' + uid + '" class="form-control form-control-sm product-gallery-file" accept="image/*,video/mp4,video/quicktime,video/webm,video/ogg,.mp4,.mov,.webm,.m4v,.avi,.mkv">'
+            + '    </div>'
+            + '    <div>'
+            + '      <label for="product_media_url_' + uid + '" class="form-label small fw-bold mb-1" style="color: var(--color-text-main);">Atau URL Gambar / Video</label>'
+            + '      <input type="text" id="product_media_url_' + uid + '" class="form-control form-control-sm product-gallery-url" value="" placeholder="https://... (.jpg, .png, .mp4, .mov)">'
+            + '    </div>'
+            + '  </div>'
+            + '</div>';
+          container.appendChild(col);
+          refreshBadges();
+          if (typeof lucide !== 'undefined' && lucide.createIcons) {
+            lucide.createIcons();
+          }
+        });
+      }
+
+      container.addEventListener('click', function(e) {
+        var rmBtn = e.target.closest('.btn-remove-new-gallery-item');
+        if (!rmBtn) return;
+        var card = rmBtn.closest('.product-gallery-item');
+        if (card) {
+          card.remove();
+          refreshBadges();
+        }
+      });
+
+      container.addEventListener('change', function(e) {
+        if (!e.target.classList.contains('product-gallery-file')) return;
+        var file = e.target.files && e.target.files[0];
+        var item = e.target.closest('.product-gallery-item');
+        if (!file || !item) return;
+        var objUrl = URL.createObjectURL(file);
+        setPreview(item, objUrl, (file.type || '').startsWith('video/') || isVideoUrl(file.name));
+      });
+
+      container.addEventListener('input', function(e) {
+        if (!e.target.classList.contains('product-gallery-url')) return;
+        var item = e.target.closest('.product-gallery-item');
+        var val = (e.target.value || '').trim();
+        if (!item) return;
+        setPreview(item, val, isVideoUrl(val));
+      });
+
+      var formEl = container.closest('form');
+      if (formEl) {
+        formEl.addEventListener('submit', function() {
+          if (galleryFilesInput && typeof DataTransfer !== 'undefined') {
+            var dt = new DataTransfer();
+            container.querySelectorAll('.product-gallery-file').forEach(function(inp) {
+              if (inp.files && inp.files[0]) {
+                dt.items.add(inp.files[0]);
+              }
+            });
+            galleryFilesInput.files = dt.files;
+          }
+          if (galleryUrlsInput) {
+            var newUrls = [];
+            container.querySelectorAll('.product-gallery-item').forEach(function(item) {
+              var fileInp = item.querySelector('.product-gallery-file');
+              if (fileInp && fileInp.files && fileInp.files[0]) return;
+              var urlInp = item.querySelector('.product-gallery-url');
+              if (!urlInp) return;
+              var orig = (urlInp.getAttribute('data-original-path') || '').trim();
+              var val = (urlInp.value || '').trim();
+              if (val !== '' && val !== orig) {
+                newUrls.push(val);
+              }
+            });
+            galleryUrlsInput.value = newUrls.join(',');
+          }
+        });
+      }
+    })();
+  </script>
 
   <script @nonce>
     function previewLocalImage(input) {
@@ -1258,5 +1748,166 @@
         }
       });
     })();
-</script>
+
+    // Sistem kartu Galeri Produk (sama dengan Background Carousel Hero)
+    (function() {
+      if (window.product_gallery_cards_bound) return;
+      window.product_gallery_cards_bound = true;
+
+      var container = document.getElementById('product-gallery-container');
+      var addBtn = document.getElementById('btn-add-product-media');
+      var countLabel = document.getElementById('product-gallery-count-label');
+      var galleryFilesInput = document.getElementById('gallery_files');
+      var galleryUrlsInput = document.getElementById('gallery_urls');
+      var maxItems = 10;
+
+      if (!container) return;
+
+      function isVideoUrl(url) {
+        var clean = String(url || '').split('?')[0].split('#')[0].toLowerCase();
+        return /\.(mp4|webm|mov|m4v|ogv|ogg|avi|mkv|3gp|wmv|flv)$/.test(clean);
+      }
+
+      function refreshBadges() {
+        var items = container.querySelectorAll('.product-gallery-item');
+        items.forEach(function(item, idx) {
+          var badge = item.querySelector('.product-gallery-badge');
+          if (badge) badge.textContent = 'Media #' + (idx + 1);
+        });
+        if (countLabel) countLabel.textContent = items.length;
+      }
+
+      function setPreview(item, src, isVid) {
+        var box = item.querySelector('.product-gallery-preview-box');
+        var status = item.querySelector('.product-gallery-status');
+        if (!box) return;
+        if (!src) {
+          box.innerHTML = '<img src="{{ asset("images/placeholder.svg") }}" alt="Preview" class="w-100 h-100 product-gallery-preview" style="object-fit: cover;">';
+          if (status) {
+            status.className = 'admin-badge admin-badge-muted product-gallery-status';
+            status.textContent = 'Kosong';
+          }
+          return;
+        }
+        if (isVid) {
+          box.innerHTML = '<video src="' + src + '" class="w-100 h-100 product-gallery-preview" style="object-fit: cover;" muted loop playsinline preload="metadata"></video>';
+          if (status) {
+            status.className = 'admin-badge admin-badge-success product-gallery-status';
+            status.textContent = 'Video';
+          }
+        } else {
+          box.innerHTML = '<img src="' + src + '" alt="Preview" class="w-100 h-100 product-gallery-preview" style="object-fit: cover;">';
+          if (status) {
+            status.className = 'admin-badge admin-badge-success product-gallery-status';
+            status.textContent = 'Terisi';
+          }
+        }
+      }
+
+      if (addBtn) {
+        addBtn.addEventListener('click', function() {
+          var count = container.querySelectorAll('.product-gallery-item').length;
+          if (count >= maxItems) {
+            if (typeof Swal !== 'undefined') {
+              Swal.fire({ icon: 'warning', title: 'Batas Tercapai', text: 'Maksimal ' + maxItems + ' media galeri per produk.', confirmButtonColor: '#b91c1c' });
+            } else {
+              alert('Maksimal ' + maxItems + ' media galeri per produk.');
+            }
+            return;
+          }
+          var uid = Date.now() + '_' + count;
+          var col = document.createElement('div');
+          col.className = 'col-md-6 col-lg-3 product-gallery-item';
+          col.setAttribute('data-existing', '0');
+          col.innerHTML = ''
+            + '<div class="p-3 h-100 d-flex flex-column justify-content-between" style="background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 8px;">'
+            + '  <div>'
+            + '    <div class="d-flex align-items-center justify-content-between mb-2 gap-1">'
+            + '      <span class="admin-badge admin-badge-accent product-gallery-badge">Media #' + (count + 1) + '</span>'
+            + '      <div class="d-flex align-items-center gap-1">'
+            + '        <span class="admin-badge admin-badge-muted product-gallery-status">Kosong</span>'
+            + '        <button type="button" class="admin-action-link delete btn-remove-new-gallery-item" title="Hapus Media" style="width: 28px; height: 28px; display: inline-flex; align-items: center; justify-content: center; border-radius: 6px;">'
+            + '          <i data-lucide="trash-2" style="width: 14px; height: 14px;"></i>'
+            + '        </button>'
+            + '      </div>'
+            + '    </div>'
+            + '    <div class="overflow-hidden mb-3 product-gallery-preview-box" style="aspect-ratio: 16/9; background: #111827; border: 1px solid var(--color-border); border-radius: 6px; position: relative;">'
+            + '      <img src="{{ asset("images/placeholder.svg") }}" alt="Preview" class="w-100 h-100 product-gallery-preview" style="object-fit: cover;">'
+            + '    </div>'
+            + '    <div class="mb-2">'
+            + '      <label for="product_media_file_' + uid + '" class="form-label small fw-bold mb-1" style="color: var(--color-text-main);">Upload Gambar / Video</label>'
+            + '      <input type="file" id="product_media_file_' + uid + '" class="form-control form-control-sm product-gallery-file" accept="image/*,video/mp4,video/quicktime,video/webm,video/ogg,.mp4,.mov,.webm,.m4v,.avi,.mkv">'
+            + '    </div>'
+            + '    <div>'
+            + '      <label for="product_media_url_' + uid + '" class="form-label small fw-bold mb-1" style="color: var(--color-text-main);">Atau URL Gambar / Video</label>'
+            + '      <input type="text" id="product_media_url_' + uid + '" class="form-control form-control-sm product-gallery-url" value="" placeholder="https://... (.jpg, .png, .mp4, .mov)">'
+            + '    </div>'
+            + '  </div>'
+            + '</div>';
+          container.appendChild(col);
+          refreshBadges();
+          if (typeof lucide !== 'undefined' && lucide.createIcons) {
+            lucide.createIcons();
+          }
+        });
+      }
+
+      container.addEventListener('click', function(e) {
+        var rmBtn = e.target.closest('.btn-remove-new-gallery-item');
+        if (!rmBtn) return;
+        var card = rmBtn.closest('.product-gallery-item');
+        if (card) {
+          card.remove();
+          refreshBadges();
+        }
+      });
+
+      container.addEventListener('change', function(e) {
+        if (!e.target.classList.contains('product-gallery-file')) return;
+        var file = e.target.files && e.target.files[0];
+        var item = e.target.closest('.product-gallery-item');
+        if (!file || !item) return;
+        var objUrl = URL.createObjectURL(file);
+        setPreview(item, objUrl, (file.type || '').startsWith('video/') || isVideoUrl(file.name));
+      });
+
+      container.addEventListener('input', function(e) {
+        if (!e.target.classList.contains('product-gallery-url')) return;
+        var item = e.target.closest('.product-gallery-item');
+        var val = (e.target.value || '').trim();
+        if (!item) return;
+        setPreview(item, val, isVideoUrl(val));
+      });
+
+      var formEl = container.closest('form');
+      if (formEl) {
+        formEl.addEventListener('submit', function() {
+          if (galleryFilesInput && typeof DataTransfer !== 'undefined') {
+            var dt = new DataTransfer();
+            container.querySelectorAll('.product-gallery-file').forEach(function(inp) {
+              if (inp.files && inp.files[0]) {
+                dt.items.add(inp.files[0]);
+              }
+            });
+            galleryFilesInput.files = dt.files;
+          }
+          if (galleryUrlsInput) {
+            var newUrls = [];
+            container.querySelectorAll('.product-gallery-item').forEach(function(item) {
+              var fileInp = item.querySelector('.product-gallery-file');
+              if (fileInp && fileInp.files && fileInp.files[0]) return;
+              var urlInp = item.querySelector('.product-gallery-url');
+              if (!urlInp) return;
+              var orig = (urlInp.getAttribute('data-original-path') || '').trim();
+              var val = (urlInp.value || '').trim();
+              if (val !== '' && val !== orig) {
+                newUrls.push(val);
+              }
+            });
+            galleryUrlsInput.value = newUrls.join(',');
+          }
+        });
+      }
+    })();
+  </script>
 @endsection
