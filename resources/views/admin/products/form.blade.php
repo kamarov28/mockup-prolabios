@@ -467,7 +467,7 @@
 
               <div class="p-3 rounded" style="background: var(--color-surface-2); border: 1px solid var(--color-border);">
                 <div class="row g-3">
-              @foreach($product['gallery_images'] as $galIdx => $galleryPath)
+              @foreach((array) ($product['gallery_images'] ?? []) as $galIdx => $galleryPath)
                 @php
                   $galExt = strtolower(pathinfo(parse_url($galleryPath, PHP_URL_PATH) ?? '', PATHINFO_EXTENSION));
                   $isGalVideo = in_array($galExt, ['mp4', 'webm', 'mov', 'm4v', 'ogv', 'ogg', 'avi', 'mkv', '3gp', 'wmv', 'flv'], true);
