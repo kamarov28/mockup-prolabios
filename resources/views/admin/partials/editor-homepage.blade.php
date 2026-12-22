@@ -16,6 +16,9 @@
       <li class="nav-item" role="presentation">
         <button class="admin-btn admin-btn-outline {{ $activeTab === 'cta' ? 'active' : '' }}" id="cta-tab" data-bs-toggle="tab" data-bs-target="#cta-panel" type="button" role="tab" aria-selected="{{ $activeTab === 'cta' ? 'true' : 'false' }}" style="font-size: 0.8rem; padding: 7px 18px; border-radius: 6px;"><i data-lucide="megaphone" class="me-1"></i> <span>4. Banner Konversi RFQ</span></button>
       </li>
+      <li class="nav-item" role="presentation">
+        <button class="admin-btn admin-btn-outline {{ $activeTab === 'order' ? 'active' : '' }}" id="order-tab" data-bs-toggle="tab" data-bs-target="#order-panel" type="button" role="tab" aria-selected="{{ $activeTab === 'order' ? 'true' : 'false' }}" style="font-size: 0.8rem; padding: 7px 18px; border-radius: 6px;"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="me-1" style="vertical-align: -2px;"><path d="m21 16-4 4-4-4"/><path d="M17 20V4"/><path d="m3 8 4-4 4 4"/><path d="M7 4v16"/></svg> <span>5. Urutan Section</span></button>
+      </li>
     </ul>
   </div>
 
@@ -593,6 +596,72 @@
         </div>
       </div>
 
+      <!-- Sub-panel 5: Urutan Section Beranda (Drag & Drop) -->
+      @php
+        $defaultSectionOrder = ['hero', 'principals', 'bento', 'focus', 'products', 'news', 'rfq'];
+        $sectionMeta = [
+          'hero' => ['label' => 'Hero Banner & Slideshow', 'desc' => 'Headline utama, tombol CTA, dan slide gambar/video di bagian atas.', 'icon' => 'image'],
+          'principals' => ['label' => 'Principal & Brand Partner', 'desc' => 'Deretan logo prinsipal global yang bekerja sama.', 'icon' => 'award'],
+          'bento' => ['label' => 'Standar Keandalan (Bento Grid)', 'desc' => '4 kartu keunggulan seperti ISO & AKL, Cold-Chain, dan Purnajual.', 'icon' => 'layout-grid'],
+          'focus' => ['label' => 'Sector Finder (Fokus Industri)', 'desc' => 'Panel pilihan sektor industri (Farmasi, F&B, Kesehatan, Brewing).', 'icon' => 'folder-tree'],
+          'products' => ['label' => 'Katalog Reagen & Media Terpilih', 'desc' => 'Grid 4 produk unggulan di beranda.', 'icon' => 'package'],
+          'news' => ['label' => 'Berita & Artikel Terbaru', 'desc' => 'Daftar informasi, berita, dan edukasi terbaru.', 'icon' => 'newspaper'],
+          'rfq' => ['label' => 'Banner Konversi RFQ', 'desc' => 'Blok ajakan penawaran / Request for Quote di bawah beranda.', 'icon' => 'megaphone'],
+        ];
+        $savedOrder = is_array($homeData['home_section_order'] ?? null) ? $homeData['home_section_order'] : [];
+        $currentOrder = array_values(array_unique(array_intersect($savedOrder, $defaultSectionOrder)));
+        foreach ($defaultSectionOrder as $sk) {
+          if (! in_array($sk, $currentOrder, true)) {
+            $currentOrder[] = $sk;
+          }
+        }
+      @endphp
+      <div class="tab-pane fade {{ $activeTab === 'order' ? 'show active' : '' }}" id="order-panel" role="tabpanel">
+        <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3 pb-3" style="border-bottom: 1px solid var(--color-border);">
+          <div>
+            <span class="admin-card-header-label">SUSUNAN HALAMAN BERANDA</span>
+            <h2 class="h5 fw-bold mb-1" style="font-family: var(--font-headline); color: var(--color-text-main);">Urutan Section Beranda</h2>
+            <p class="text-muted small mb-0">Seret kartu ke atas/bawah (atau pakai tombol panah) untuk mengatur urutan tampil di beranda, lalu klik <strong>Simpan Perubahan Beranda</strong>.</p>
+          </div>
+          <button type="button" class="admin-btn admin-btn-outline" id="btn-reset-section-order" style="font-size: 0.78rem; padding: 6px 14px;">
+            <i data-lucide="rotate-ccw" class="me-1"></i> Reset Default
+          </button>
+        </div>
+
+        <div id="home-section-sortable" class="d-flex flex-column gap-2" data-default-order="{{ implode(',', $defaultSectionOrder) }}">
+          @foreach($currentOrder as $idx => $sKey)
+            @php $meta = $sectionMeta[$sKey]; @endphp
+            <div class="section-drag-card d-flex align-items-center justify-content-between gap-3 p-3 rounded border"
+                 draggable="true"
+                 data-section-key="{{ $sKey }}"
+                 style="background: var(--color-surface); cursor: grab; transition: transform .12s ease, box-shadow .12s ease, border-color .12s ease;">
+              <input type="hidden" name="home_section_order[]" value="{{ $sKey }}">
+              <div class="d-flex align-items-center gap-3 min-w-0">
+                <span class="text-muted d-inline-flex align-items-center" title="Seret untuk memindahkan">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="12" r="1"/><circle cx="9" cy="5" r="1"/><circle cx="9" cy="19" r="1"/><circle cx="15" cy="12" r="1"/><circle cx="15" cy="5" r="1"/><circle cx="15" cy="19" r="1"/></svg>
+                </span>
+                <span class="badge bg-light text-dark border section-order-num" style="min-width: 28px; font-size: 0.78rem;">{{ $idx + 1 }}</span>
+                <span class="d-none d-sm-inline-flex align-items-center justify-content-center rounded" style="width: 36px; height: 36px; background: var(--color-surface-2); color: var(--color-accent);">
+                  <i data-lucide="{{ $meta['icon'] }}" style="width: 18px; height: 18px;"></i>
+                </span>
+                <div class="min-w-0">
+                  <div class="fw-semibold text-truncate" style="color: var(--color-text-main); font-size: 0.92rem;">{{ $meta['label'] }}</div>
+                  <div class="text-muted small text-truncate">{{ $meta['desc'] }}</div>
+                </div>
+              </div>
+              <div class="d-flex align-items-center gap-1 flex-shrink-0">
+                <button type="button" class="btn btn-sm btn-outline-secondary btn-move-up" title="Geser ke atas" style="padding: 4px 8px;">
+                  <i data-lucide="chevron-up" style="width: 14px; height: 14px;"></i>
+                </button>
+                <button type="button" class="btn btn-sm btn-outline-secondary btn-move-down" title="Geser ke bawah" style="padding: 4px 8px;">
+                  <i data-lucide="chevron-down" style="width: 14px; height: 14px;"></i>
+                </button>
+              </div>
+            </div>
+          @endforeach
+        </div>
+      </div>
+
     </div>
 
     <div class="mt-4 pt-4 text-end" style="border-top: 1px solid var(--color-border);">
@@ -600,3 +669,100 @@
     </div>
   </form>
 </div>
+
+<script @nonce>
+document.addEventListener('DOMContentLoaded', function () {
+  const list = document.getElementById('home-section-sortable');
+  if (!list) return;
+
+  let draggingEl = null;
+
+  function refreshOrderNumbers() {
+    const cards = list.querySelectorAll('.section-drag-card');
+    cards.forEach((card, idx) => {
+      const badge = card.querySelector('.section-order-num');
+      if (badge) badge.textContent = idx + 1;
+      const upBtn = card.querySelector('.btn-move-up');
+      const downBtn = card.querySelector('.btn-move-down');
+      if (upBtn) upBtn.disabled = idx === 0;
+      if (downBtn) downBtn.disabled = idx === cards.length - 1;
+    });
+  }
+
+  list.addEventListener('dragstart', function (e) {
+    const card = e.target.closest('.section-drag-card');
+    if (!card) return;
+    draggingEl = card;
+    card.style.opacity = '0.5';
+    card.style.borderColor = 'var(--color-accent)';
+    e.dataTransfer.effectAllowed = 'move';
+    e.dataTransfer.setData('text/plain', card.dataset.sectionKey || '');
+  });
+
+  list.addEventListener('dragend', function () {
+    if (draggingEl) {
+      draggingEl.style.opacity = '';
+      draggingEl.style.borderColor = '';
+      draggingEl = null;
+    }
+    refreshOrderNumbers();
+  });
+
+  list.addEventListener('dragover', function (e) {
+    e.preventDefault();
+    if (!draggingEl) return;
+    const afterEl = getDragAfterElement(list, e.clientY);
+    if (afterEl == null) {
+      list.appendChild(draggingEl);
+    } else {
+      list.insertBefore(draggingEl, afterEl);
+    }
+  });
+
+  function getDragAfterElement(container, y) {
+    const elements = [...container.querySelectorAll('.section-drag-card')].filter(el => el !== draggingEl);
+    return elements.reduce((closest, child) => {
+      const box = child.getBoundingClientRect();
+      const offset = y - box.top - box.height / 2;
+      if (offset < 0 && offset > closest.offset) {
+        return { offset: offset, element: child };
+      }
+      return closest;
+    }, { offset: Number.NEGATIVE_INFINITY }).element;
+  }
+
+  list.addEventListener('click', function (e) {
+    const upBtn = e.target.closest('.btn-move-up');
+    const downBtn = e.target.closest('.btn-move-down');
+    if (upBtn) {
+      const card = upBtn.closest('.section-drag-card');
+      const prev = card?.previousElementSibling;
+      if (card && prev) {
+        list.insertBefore(card, prev);
+        refreshOrderNumbers();
+      }
+    } else if (downBtn) {
+      const card = downBtn.closest('.section-drag-card');
+      const next = card?.nextElementSibling;
+      if (card && next) {
+        list.insertBefore(next, card);
+        refreshOrderNumbers();
+      }
+    }
+  });
+
+  const resetBtn = document.getElementById('btn-reset-section-order');
+  if (resetBtn) {
+    resetBtn.addEventListener('click', function () {
+      const def = (list.dataset.defaultOrder || '').split(',').filter(Boolean);
+      def.forEach(key => {
+        const card = list.querySelector('.section-drag-card[data-section-key="' + key + '"]');
+        if (card) list.appendChild(card);
+      });
+      refreshOrderNumbers();
+    });
+  }
+
+  refreshOrderNumbers();
+});
+</script>

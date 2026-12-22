@@ -60,6 +60,8 @@ class HomepageSectionUpdater extends AbstractSettingsSection
             'sector_desc_brewing' => self::TEXT_RULE,
             'sector_id_brewing' => 'nullable|string|max:100',
             'sector_image_brewing' => 'nullable|string|max:1000',
+            'home_section_order' => 'nullable|array',
+            'home_section_order.*' => 'string|in:hero,principals,bento,focus,products,news,rfq',
         ]);
     }
 
@@ -206,6 +208,18 @@ class HomepageSectionUpdater extends AbstractSettingsSection
             if ($request->exists($enKey)) {
                 $patch[$enKey] = $this->decodeText(trim((string) $request->input($enKey, '')));
             }
+        }
+
+        $defaultOrder = ['hero', 'principals', 'bento', 'focus', 'products', 'news', 'rfq'];
+        if ($request->has('home_section_order')) {
+            $rawOrder = (array) $request->input('home_section_order', []);
+            $filtered = array_values(array_unique(array_intersect($rawOrder, $defaultOrder)));
+            foreach ($defaultOrder as $k) {
+                if (! in_array($k, $filtered, true)) {
+                    $filtered[] = $k;
+                }
+            }
+            $patch['home_section_order'] = $filtered;
         }
 
         return ['patch' => $patch, 'error' => null];
