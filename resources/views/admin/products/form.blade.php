@@ -711,7 +711,8 @@
 @endsection
 
 @section('admin_scripts')
-  <script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js" @nonce>
+  <script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js" @nonce></script>
+  <script @nonce>
     // Instant delete gallery item (tanpa tunggu tombol Simpan) memakai Swal
     (function() {
       if (window.gallery_instant_delete_bound) return;
