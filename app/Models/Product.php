@@ -329,11 +329,7 @@ class Product extends Model
             }
 
             Cache::forget('categories_structure');
-            try {
-                Cache::increment('products_cache_version');
-            } catch (\Throwable $e) {
-                Cache::put('products_cache_version', time());
-            }
+            Product::bumpCacheVersion();
         });
 
         static::updated(function (Product $product) {
@@ -372,11 +368,22 @@ class Product extends Model
             }
 
             Cache::forget('categories_structure');
-            try {
-                Cache::increment('products_cache_version');
-            } catch (\Throwable $e) {
-                Cache::put('products_cache_version', time());
-            }
+            Product::bumpCacheVersion();
         });
+    }
+
+    public static function bumpCacheVersion(): void
+    {
+        $key = 'products_cache_version';
+        $current = max(1, (int) Cache::get($key, 1));
+
+        try {
+            $next = Cache::increment($key);
+            if ($next === false || ! is_numeric($next) || (int) $next <= $current) {
+                Cache::forever($key, $current + 1);
+            }
+        } catch (\Throwable $e) {
+            Cache::forever($key, $current + 1);
+        }
     }
 }

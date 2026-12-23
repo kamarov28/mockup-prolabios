@@ -61,11 +61,7 @@ class ProductService
         Cache::forget('sitemap_xml_cache');
         Cache::forget(self::PRINCIPALS_MAP_CACHE);
 
-        try {
-            Cache::increment('products_cache_version');
-        } catch (\Throwable $e) {
-            Cache::put('products_cache_version', time());
-        }
+        Product::bumpCacheVersion();
     }
 
     /**

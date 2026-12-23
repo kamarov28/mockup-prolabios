@@ -256,7 +256,7 @@ class AdminProductController extends Controller
 
     public function edit(int $id)
     {
-        $product = $this->products->getProductById($id);
+        $product = Product::find($id);
         if (! $product) {
             return redirect()->route('admin.products')->with('error', 'Produk tidak ditemukan.');
         }
@@ -279,7 +279,7 @@ class AdminProductController extends Controller
 
     public function update(UpdateProductRequest $request, int $id)
     {
-        $product = $this->products->getProductById($id);
+        $product = Product::find($id);
         if (! $product) {
             return redirect()->route('admin.products')->with('error', 'Produk tidak ditemukan.');
         }
@@ -348,7 +348,7 @@ class AdminProductController extends Controller
 
     public function destroy(int $id)
     {
-        $product = $this->products->getProductById($id);
+        $product = Product::find($id);
         $title = $product?->title;
         $catalog = $product?->catalog;
 
