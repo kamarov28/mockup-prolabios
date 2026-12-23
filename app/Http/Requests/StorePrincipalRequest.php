@@ -17,6 +17,7 @@ class StorePrincipalRequest extends FormRequest
         return [
             'name' => ['required', 'string', 'max:255'],
             'address' => ['nullable', 'string', 'max:1000'],
+            'badge' => ['nullable', 'string', 'max:60'],
             'description' => ['nullable', 'string', 'max:10000'],
             'status' => ['required', 'in:online,draft'],
             'logo_file' => ['nullable', 'image', 'mimes:jpg,jpeg,png,gif,webp', 'max:5120'],
@@ -42,6 +43,7 @@ class StorePrincipalRequest extends FormRequest
         return [
             'name' => 'Nama prinsipal',
             'address' => 'Alamat',
+            'badge' => 'Badge / Label Singkat',
             'description' => 'Deskripsi profil prinsipal',
             'status' => 'Status',
             'logo_file' => 'Logo',

@@ -141,9 +141,17 @@
                            loading="lazy"
                            data-fallback-src="{{ asset('images/placeholder.svg') }}">
                     </div>
-                    <h3 class="fs-6 fw-bold mb-1" style="color: var(--nb-ink); font-family: var(--font-display);">
-                      {{ $pr->name }}
-                    </h3>
+                                        <div class="d-flex align-items-start justify-content-between gap-2 mb-1">
+                      <h3 class="fs-6 fw-bold mb-0" style="color: var(--nb-ink); font-family: var(--font-display);">
+                        {{ $pr->name }}
+                      </h3>
+                      @if(!empty($pr->badge))
+                        <span class="badge rounded-pill flex-shrink-0"
+                              style="background: var(--nb-bg-soft); color: var(--nb-primary); border: 1px solid rgba(30,30,30,0.1); font-size: 0.7rem; font-weight: 600; white-space: nowrap;">
+                          {{ $pr->badge }}
+                        </span>
+                      @endif
+                    </div>
                     @if(!empty($pr->address))
                       <p class="text-muted small mb-2">
                         <i data-lucide="map-pin" style="width: 13px; height: 13px; vertical-align: -2px;" class="me-1"></i>{{ $pr->address }}

@@ -71,6 +71,14 @@
           </div>
         </div>
       </div>
+      <div class="admin-form-group mb-0">
+        <label for="badge" class="admin-form-label">Badge / Label Singkat Prinsipal <span class="text-muted fw-normal">(Opsional)</span></label>
+        <input type="text" class="form-control" id="badge" name="badge"
+               maxlength="40"
+               value="{{ old('badge', $principal->badge ?? '') }}"
+               placeholder="Contoh: Endotoxin, Mikrobiologi, Pump">
+        <div class="form-text">Ditampilkan sebagai badge kecil di sebelah kanan nama prinsipal pada kartu daftar katalog.</div>
+      </div>
 
             <div class="admin-form-group mb-0">
         <label for="description" class="admin-form-label">Deskripsi Profil Prinsipal (🇮🇩 Indonesia)</label>

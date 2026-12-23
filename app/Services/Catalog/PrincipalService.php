@@ -26,6 +26,7 @@ class PrincipalService
             $principal = Principal::create([
                 'name' => $request->input('name'),
                 'address' => $request->input('address'),
+                'badge' => $request->input('badge'),
                 'description' => $request->input('description'),
                 'logo' => $logo,
                 'profile_image_1' => $profileImages[0] ?? null,
@@ -55,6 +56,7 @@ class PrincipalService
             $principal->update([
                 'name' => $request->input('name'),
                 'address' => $request->input('address'),
+                'badge' => $request->input('badge'),
                 'description' => $request->input('description'),
                 'logo' => $logo,
                 'profile_image_1' => $profileImages[0] ?? null,

@@ -20,6 +20,7 @@ class Principal extends Model
         'name',
         'slug',
         'address',
+        'badge',
         'description',
         'logo',
         'profile_image_1',
