@@ -258,7 +258,7 @@
 @endphp
 <script @nonce>
   try {
-    localStorage.setItem('prolabios_cart_backup', JSON.stringify({!! json_encode($backupCartItems) !!}));
+    localStorage.setItem('prolabios_cart_backup', JSON.stringify(@json($backupCartItems)));
   } catch(e) {}
 </script>
 @else

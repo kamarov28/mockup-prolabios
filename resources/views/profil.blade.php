@@ -33,7 +33,7 @@
 
             <div class="profil-body-text">
               @if(!empty($siteSettings['profil_story_body']))
-                {!! $siteSettings['profil_story_body'] !!}
+                {!! \App\Helpers\HtmlSanitizer::clean($siteSettings['profil_story_body']) !!}
               @else
                 <p>
                   Didirikan untuk menjawab kendala pasokan laboratorium di Indonesia, <strong>PT. Prolabios Mitra Analitika (PMA)</strong> berfokus pada penyediaan media mikrobiologi siap pakai, dehidrasi media, indikator biologi, serta instrumen preparasi analitika.

@@ -73,7 +73,7 @@
             </div>
             <span class="profil-section-label"><i data-lucide="wrench" class="me-1"></i> {{ __('Layanan 01') }}</span>
             <h2 class="profil-section-title">{{ $siteSettings['services_s1_title'] ?? 'Perawatan & Perbaikan Instrumen' }}</h2>
-            <p class="profil-body-text">{!! $siteSettings['services_s1_desc'] ?? 'Layanan purna jual teknis untuk menjaga presisi alat analitika dan memperpanjang masa pakai instrumen lab Anda. Didukung teknisi bersertifikat pabrikan dengan suku cadang orisinal.' !!}</p>
+            <p class="profil-body-text">{!! \App\Helpers\HtmlSanitizer::clean($siteSettings['services_s1_desc'] ?? 'Layanan purna jual teknis untuk menjaga presisi alat analitika dan memperpanjang masa pakai instrumen lab Anda. Didukung teknisi bersertifikat pabrikan dengan suku cadang orisinal.') !!}</p>
 
             <div class="row g-3 mt-3">
               <div class="col-md-4">
@@ -115,7 +115,7 @@
             </div>
             <span class="profil-section-label"><i data-lucide="layout" class="me-1"></i> {{ __('Layanan 02') }}</span>
             <h2 class="profil-section-title">{{ $siteSettings['services_s2_title'] ?? 'Desain & Pembangunan Laboratorium' }}</h2>
-            <p class="profil-body-text">{!! $siteSettings['services_s2_desc'] ?? 'Kami merancang dan merealisasikan laboratorium modern yang memenuhi standar K3, alur kerja efisien, serta regulasi nasional dan internasional (ISO 17025 / GLP). Tim ahli kami mendampingi dari tahap blueprint hingga commissioning.' !!}</p>
+            <p class="profil-body-text">{!! \App\Helpers\HtmlSanitizer::clean($siteSettings['services_s2_desc'] ?? 'Kami merancang dan merealisasikan laboratorium modern yang memenuhi standar K3, alur kerja efisien, serta regulasi nasional dan internasional (ISO 17025 / GLP). Tim ahli kami mendampingi dari tahap blueprint hingga commissioning.') !!}</p>
 
             <div class="row g-3 mt-3">
               <div class="col-md-4">
@@ -157,7 +157,7 @@
             </div>
             <span class="profil-section-label"><i data-lucide="graduation-cap" class="me-1"></i> {{ __('Layanan 03') }}</span>
             <h2 class="profil-section-title">{{ $siteSettings['services_s3_title'] ?? 'Konsultasi Metode & Pelatihan Analis' }}</h2>
-            <p class="profil-body-text">{!! $siteSettings['services_s3_desc'] ?? 'Tingkatkan kompetensi analis laboratorium Anda melalui pelatihan pengoperasian instrumen, interpretasi data spektrum/kromatografi, serta optimasi pemilihan metode uji analitika.' !!}</p>
+            <p class="profil-body-text">{!! \App\Helpers\HtmlSanitizer::clean($siteSettings['services_s3_desc'] ?? 'Tingkatkan kompetensi analis laboratorium Anda melalui pelatihan pengoperasian instrumen, interpretasi data spektrum/kromatografi, serta optimasi pemilihan metode uji analitika.') !!}</p>
 
             <div class="row g-3 mt-3">
               <div class="col-md-4">
