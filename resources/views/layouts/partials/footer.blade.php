@@ -21,7 +21,7 @@
 
       <!-- Col 2: Katalog & Solusi -->
       <div class="col-lg-2 col-md-3 col-6">
-        <h4 class="footer-section-title">{{ __('Katalog & Solusi') }}</h4>
+        <h3 class="footer-section-title">{{ __('Katalog & Solusi') }}</h3>
         <ul class="list-unstyled footer-nav-list">
           <li><a href="{{ url('/produk') }}">{{ __('Katalog Produk') }}</a></li>
           <li><a href="{{ url('/sektor') }}">{{ __('Sektor Industri') }}</a></li>
@@ -33,7 +33,7 @@
 
       <!-- Col 3: Perusahaan -->
       <div class="col-lg-2 col-md-3 col-6">
-        <h4 class="footer-section-title">{{ __('Perusahaan') }}</h4>
+        <h3 class="footer-section-title">{{ __('Perusahaan') }}</h3>
         <ul class="list-unstyled footer-nav-list">
           <li><a href="{{ url('/profil') }}">{{ __('Tentang Kami') }}</a></li>
           <li><a href="{{ url('/profil') }}#visi-misi">{{ __('Visi & Misi') }}</a></li>
@@ -44,7 +44,7 @@
 
       <!-- Col 4: Hubungi Kami & Penawaran -->
       <div class="col-lg-4 col-md-6 col-12 ps-lg-4">
-        <h4 class="footer-section-title">{{ __('Layanan Pelanggan') }}</h4>
+        <h3 class="footer-section-title">{{ __('Layanan Pelanggan') }}</h3>
         <ul class="list-unstyled footer-nav-list footer-contact-info">
           <li>
             <span class="info-label">{{ __('Marketing') }}</span>
