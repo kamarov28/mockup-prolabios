@@ -140,7 +140,6 @@ class ProductManagementTest extends TestCase
             'function' => 'Kultur bakteri',
             'reference_method' => 'ISO 11133',
             'price' => 1500000,
-            'stock' => 15,
             'principal_id' => $principal->id,
             'is_featured' => true,
         ]);
@@ -151,7 +150,6 @@ class ProductManagementTest extends TestCase
             'function' => 'Deteksi endotoksin',
             'reference_method' => 'USP <85>',
             'price' => 250000,
-            'stock' => 30,
             'is_featured' => false,
         ]);
     }

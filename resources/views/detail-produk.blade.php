@@ -557,7 +557,7 @@
             {{-- JSON-LD --}}
             <script type="application/ld+json" @nonce>
             {!! json_encode([
-              '@context' => 'https://schema.org/',
+              '@'.'context' => 'https://schema.org/',
               '@type' => 'Product',
               'name' => $product['title'],
               'image' => [
@@ -590,7 +590,7 @@
             </script>
             <script type="application/ld+json" @nonce>
             {!! json_encode([
-              '@context' => 'https://schema.org',
+              '@'.'context' => 'https://schema.org',
               '@type' => 'BreadcrumbList',
               'itemListElement' => [
                 [
@@ -621,7 +621,7 @@
                 <div class="text-truncate">
                   <div class="fw-bold small text-truncate" style="color: var(--nb-ink); font-size: 0.85rem;">{{ $product['title'] }}</div>
                   <div class="text-muted" style="font-size: 0.75rem;">
-                    <span class="text-success fw-medium">Ready Indefinite</span>
+                    <span class="text-success fw-medium">Ready Stock</span>
                   </div>
                 </div>
                 <button type="button" id="btn-sticky-add-cart" class="nb-btn nb-btn-primary flex-shrink-0" style="height: 38px; padding: 0.35rem 0.85rem; font-size: 0.82rem;">

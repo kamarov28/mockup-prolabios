@@ -163,7 +163,6 @@ class ProductSlugTest extends TestCase
         $response->assertSee('data-step="-1"', false);
         $response->assertSee('data-step="1"', false);
         $response->assertSee('id="qty-input"', false);
-        $response->assertSee('data-stock="12"', false);
 
         // 4. Assert cart form has hidden ID and route
         $response->assertSee(route('cart.add'), false);

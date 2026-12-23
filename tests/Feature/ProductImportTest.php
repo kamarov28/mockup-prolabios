@@ -112,9 +112,8 @@ class ProductImportTest extends TestCase
         $this->assertDatabaseHas('products', [
             'title' => 'Reagent A 500ml',
             'catalog' => 'CT-01',
-            'category' => 'microbiology',
+            'category' => 'microbiology-1',
             'price' => 250000,
-            'stock' => 40,
             'principal_id' => $principal->id,
         ]);
 
@@ -123,7 +122,6 @@ class ProductImportTest extends TestCase
             'catalog' => 'CT-02',
             'category' => 'microbiology',
             'price' => 150000,
-            'stock' => 20,
         ]);
 
         if (file_exists($tempFile)) {

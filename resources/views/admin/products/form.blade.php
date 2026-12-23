@@ -1240,6 +1240,24 @@
           }
         }
       });
+
+      // Pastikan isi Summernote (termasuk Code View) tersinkronisasi ke textarea sebelum submit
+      if (!window.__descSummernoteSyncBound) {
+        window.__descSummernoteSyncBound = true;
+        document.addEventListener('submit', function(e) {
+          var descEl = document.getElementById('description');
+          if (!descEl || !e.target || !e.target.contains(descEl)) return;
+          if (window.jQuery && $.fn.summernote) {
+            var $desc = $(descEl);
+            if ($desc.data('summernote')) {
+              if ($desc.summernote('codeview.isActivated')) {
+                $desc.summernote('codeview.deactivate');
+              }
+              $desc.val($desc.summernote('code'));
+            }
+          }
+        }, true);
+      }
     });
     // Instant delete gallery item (tanpa tunggu tombol Simpan) memakai Swal
     (function() {

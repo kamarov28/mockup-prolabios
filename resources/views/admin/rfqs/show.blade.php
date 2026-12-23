@@ -200,7 +200,7 @@
                   $lineTotal = $item->original_price * $item->quantity;
                   $totalEst += $lineTotal;
                   
-                  $isIndent = $item->product ? ($item->quantity > $stockVal) : true;
+                  $isIndent = ! $item->product;
                 @endphp
                 <tr>
                   <td class="cell-code">{{ $item->catalog_no ?: '—' }}</td>
@@ -231,8 +231,8 @@
                         <i data-lucide="package" class="me-1"></i> Ready Stock
                       </span>
                     @else
-                      <span class="admin-badge admin-badge-warning" title="Stok ready {{ $stockVal }} unit">
-                        <i data-lucide="history" class="me-1"></i> Indent (Ready: {{ $stockVal }})
+                      <span class="admin-badge admin-badge-warning" title="Produk tidak lagi tersedia di katalog">
+                        <i data-lucide="history" class="me-1"></i> Perlu Konfirmasi
                       </span>
                     @endif
                   </td>

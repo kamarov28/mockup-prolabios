@@ -109,7 +109,6 @@ class RealUserSimulationTest extends TestCase
         $detail->assertSee('data-step="-1"', false);
         $detail->assertSee('data-step="1"', false);
         $detail->assertSee('id="qty-input"', false);
-        $detail->assertSee('data-stock="20"', false);
 
         // 4. Buyer adjusts quantity to 3 using stepper and adds to cart (AJAX fetch simulation)
         $addToCartResponse = $this->postJson(route('cart.add'), [
@@ -280,7 +279,6 @@ class RealUserSimulationTest extends TestCase
             'id' => $newProduct->id,
             'title' => 'Laboratory Shaking Incubator 150L (Gen 2)',
             'price' => 42500000.0,
-            'stock' => 7,
         ]);
     }
 
