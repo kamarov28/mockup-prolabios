@@ -519,7 +519,7 @@
                 <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-4">
                   <div>
                     <h2 class="profil-section-title mb-1" style="font-size: 1.4rem !important;">
-                      {{ !empty(\->principal) ? __('Produk Terkait dari Principal Ini') : __('Produk Terkait dalam Kategori Ini') }}
+                      {{ !empty($product->principal) ? __('Produk Terkait dari Principal Ini') : __('Produk Terkait dalam Kategori Ini') }}
                     </h2>
                     <span class="text-muted small d-block">
                       {{ __('Instrumen dan reagen sejenis yang sering dipesan bersamaan.') }}
