@@ -223,6 +223,7 @@ trait HandlesImageUploads
                         $fileKey => ['Gagal menyimpan video galeri: '.$e->getMessage()],
                     ]);
                 }
+
                 continue;
             }
 

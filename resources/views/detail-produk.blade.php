@@ -792,6 +792,19 @@
   .detail-product-img-wrap.is-video-active:hover .detail-product-img {
     transform: none !important;
   }
+  #main-product-media-wrap {
+    overflow: hidden;
+  }
+  #main-product-media-wrap:not(.is-video-active) #main-product-image {
+    transition: transform 0.2s ease-out;
+    will-change: transform, transform-origin;
+  }
+  #main-product-media-wrap.is-zooming:not(.is-video-active) {
+    cursor: zoom-in;
+  }
+  #main-product-media-wrap.is-zooming:not(.is-video-active) #main-product-image {
+    transform: scale(2);
+  }
 </style>
 <script @nonce>
   document.addEventListener('DOMContentLoaded', () => {
@@ -844,6 +857,27 @@
       mediaWrap.removeAttribute('data-bs-toggle');
       mediaWrap.removeAttribute('data-bs-target');
       syncMuteUi();
+    }
+
+    // Tokopedia-style hover zoom (desktop pointer only, disabled for video/embed)
+    const canHoverZoom = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    if (canHoverZoom) {
+      mediaWrap.addEventListener('mousemove', (e) => {
+        if (mediaWrap.classList.contains('is-video-active') || mainImg.classList.contains('d-none')) {
+          mediaWrap.classList.remove('is-zooming');
+          return;
+        }
+        const rect = mediaWrap.getBoundingClientRect();
+        const x = Math.max(0, Math.min(100, ((e.clientX - rect.left) / rect.width) * 100));
+        const y = Math.max(0, Math.min(100, ((e.clientY - rect.top) / rect.height) * 100));
+        mainImg.style.transformOrigin = `${x}% ${y}%`;
+        mediaWrap.classList.add('is-zooming');
+      });
+
+      mediaWrap.addEventListener('mouseleave', () => {
+        mediaWrap.classList.remove('is-zooming');
+        mainImg.style.transformOrigin = 'center center';
+      });
     }
 
     // X/Twitter-style mute/unmute button

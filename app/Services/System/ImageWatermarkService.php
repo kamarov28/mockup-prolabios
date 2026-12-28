@@ -65,6 +65,7 @@ class ImageWatermarkService
         $rotated = imagerotate($scaled, $angle, $trans);
         if (! $rotated) {
             unset($scaled);
+
             return;
         }
         imagealphablending($rotated, false);

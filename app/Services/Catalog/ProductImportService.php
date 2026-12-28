@@ -355,7 +355,6 @@ class ProductImportService
             $cleanStock = preg_replace('/[^\d]/', '', $rawStock);
             $stock = $cleanStock !== '' ? (int) $cleanStock : 0;
 
-
             $rawSector = isset($colMap['sector']) ? trim((string) ($row[$colMap['sector']] ?? '')) : (! $hasMappedHeaders ? trim((string) ($row['H'] ?? '')) : '');
             $matchedSectorIds = [];
             if ($rawSector !== '') {
@@ -553,7 +552,7 @@ class ProductImportService
                 // Ambil group_title dari teks asli baris pertama tanpa simbol ™/® di nama induk
                 $rawFirstWords = preg_split('/\s+/', trim((string) $items[$cluster[0]]['model']->title)) ?: [];
                 $groupTitleTokens = array_slice($rawFirstWords, 0, $bestPrefix);
-                $groupTitle = rtrim(implode(' ', $groupTitleTokens), " ,:-;/");
+                $groupTitle = rtrim(implode(' ', $groupTitleTokens), ' ,:-;/');
                 $groupTitle = trim((string) preg_replace('/[™®]/u', '', $groupTitle));
                 $groupTitle = trim((string) preg_replace('/\s+/', ' ', $groupTitle));
 
@@ -569,7 +568,7 @@ class ProductImportService
                     $model = $items[$idx]['model'];
                     $rawWords = preg_split('/\s+/', trim((string) $model->title)) ?: [];
                     $diffWords = array_slice($rawWords, $bestPrefix);
-                    $variantLabel = ltrim(implode(' ', $diffWords), " ,:-;/");
+                    $variantLabel = ltrim(implode(' ', $diffWords), ' ,:-;/');
 
                     if ($variantLabel === '') {
                         $variantLabel = (string) $model->title;

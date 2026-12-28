@@ -65,7 +65,7 @@ class CartService
                     'catalog' => $item['catalog'] ?? '',
                     'image' => $item['image'] ?? '',
                     'price' => (float) ($item['price'] ?? 0),
-                        'quantity' => $qty,
+                    'quantity' => $qty,
                 ];
             }
         }

@@ -18,6 +18,7 @@ use App\Traits\HandlesImageUploads;
 use App\Traits\PaginatesQuery;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use PhpOffice\PhpSpreadsheet\Writer\Xlsx;
 
@@ -144,14 +145,14 @@ class AdminProductController extends Controller
                 ->all()
             : [];
 
-        $variantCounts = array_map(fn ($m) => (int) $m->total, $variantMeta);
+        $variantCounts = array_map(fn ($m) => (int) $m->getAttribute('total'), $variantMeta);
 
         $sectors = $this->sectors->getSectors();
         $categories = ProductCategory::whereNull('parent_id')
             ->orderBy('sort_order')
             ->orderBy('name')
             ->get(['id', 'name', 'key']);
-        $principals = \App\Models\Principal::orderBy('name')->get(['id', 'name']);
+        $principals = Principal::orderBy('name')->get(['id', 'name']);
 
         return view('admin.products.index', [
             'products' => $products,
@@ -543,12 +544,13 @@ class AdminProductController extends Controller
                     'variant_label' => null,
                 ])->save();
             }
+
             return;
         }
 
         $groupKey = filled($existingGroupKey)
             ? $existingGroupKey
-            : Str::limit(Str::slug($parent->title ?: 'produk') . '-' . $parent->id, 191, '');
+            : Str::limit(Str::slug($parent->title ?: 'produk').'-'.$parent->id, 191, '');
 
         $groupTitle = filled($request->input('group_title'))
             ? Str::limit(trim((string) $request->input('group_title')), 255, '')
@@ -583,13 +585,11 @@ class AdminProductController extends Controller
             'is_featured' => (bool) $parent->is_featured,
         ];
 
-        $sectorIds = method_exists($parent, 'sectors')
-            ? $parent->sectors()->pluck('sectors.id')->all()
-            : [];
+        $sectorIds = $parent->sectors()->pluck('sectors.id')->all();
 
         foreach ($rows as $row) {
             $suffix = $row['label'] !== '' ? $row['label'] : $row['catalog'];
-            $variantTitle = Str::limit(trim($groupTitle . ' - ' . $suffix), 255, '');
+            $variantTitle = Str::limit(trim($groupTitle.' - '.$suffix), 255, '');
 
             $data = array_merge($shared, [
                 'title' => $variantTitle,
@@ -611,6 +611,7 @@ class AdminProductController extends Controller
                         $child->sectors()->sync($sectorIds);
                     }
                     $keptIds[] = $child->id;
+
                     continue;
                 }
             }
@@ -650,8 +651,8 @@ class AdminProductController extends Controller
         // Hapus file fisik jika berasal dari /storage/uploads/
         if (str_starts_with($target, '/storage/')) {
             $relPath = ltrim(substr($target, strlen('/storage/')), '/');
-            if (\Illuminate\Support\Facades\Storage::disk('public')->exists($relPath)) {
-                \Illuminate\Support\Facades\Storage::disk('public')->delete($relPath);
+            if (Storage::disk('public')->exists($relPath)) {
+                Storage::disk('public')->delete($relPath);
             }
         }
 

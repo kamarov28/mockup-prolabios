@@ -141,7 +141,7 @@ class CartController extends Controller
     private function toPublicCart(array $cart): array
     {
         return array_map(function (array $row): array {
-    
+
             return $row;
         }, $cart);
     }

@@ -21,6 +21,7 @@ return new class extends Migration
                 $indexes = collect(DB::select("PRAGMA index_list('products')"))
                     ->filter(function ($idx) {
                         $cols = collect(DB::select("PRAGMA index_info('{$idx->name}')"))->pluck('name');
+
                         return $cols->contains('stock');
                     })
                     ->pluck('name')

@@ -527,23 +527,16 @@
       justify-content: center;
       cursor: pointer;
       box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
-      transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease, transform 0.14s ease, opacity 0.2s ease;
+      transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease, transform 0.22s ease, opacity 0.25s ease;
     }
     .strip-nav-btn:hover {
       background: var(--nb-primary);
       color: #fff;
       border-color: var(--nb-primary);
-      transform: translateY(-50%) scale(1.06);
+      transform: translateY(-50%) scale(1.02);
     }
     .strip-nav-btn:active {
-      transform: translateY(-50%) scale(0.94);
-    }
-    .strip-nav-btn.is-hidden {
-      opacity: 0;
-      pointer-events: none;
-    }
-    .strip-nav-btn:active {
-      transform: translateY(-50%) scale(0.94);
+      transform: translateY(-50%) scale(0.98);
     }
     .strip-nav-btn.is-hidden {
       opacity: 0;

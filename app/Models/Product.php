@@ -72,7 +72,7 @@ class Product extends Model
     {
         return [
             'price' => 'float',
-                'is_featured' => 'boolean',
+            'is_featured' => 'boolean',
             'search_hits' => 'integer',
             'gallery_images' => 'array',
             'created_at' => 'datetime',

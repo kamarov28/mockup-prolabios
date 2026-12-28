@@ -39,7 +39,7 @@ class ProductService
             'principal_id',
             'image',
             'price',
-                'is_featured',
+            'is_featured',
             'search_hits',
             'created_at',
             'updated_at',
