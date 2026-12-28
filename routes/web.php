@@ -29,9 +29,6 @@ Route::get('/robots.txt', [SitemapController::class, 'robots'])->middleware('thr
 Route::get('/health', [HealthController::class, 'check'])->middleware('throttle:30,1')->name('system.health');
 
 Route::get('/locale/{locale}', function (string $locale, Request $request) {
-    if (! in_array($locale, ['id', 'en'], true)) {
-        $locale = 'id';
-    }
     $request->session()->put('locale', $locale);
 
     return redirect()->back(fallback: url('/'))

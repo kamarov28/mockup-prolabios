@@ -18,6 +18,8 @@ class AdminAuthenticate
     {
         if (! Auth::check() || ! Auth::user()?->isAdmin()) {
             Auth::logout();
+            $request->session()->invalidate();
+            $request->session()->regenerateToken();
 
             if ($request->expectsJson()) {
                 return response()->json(['message' => 'Unauthenticated.'], 401);

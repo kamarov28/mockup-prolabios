@@ -95,7 +95,7 @@ class HtmlSanitizer
 
                 // If image has inline width percentage or pixels (e.g. from Summernote resize), transfer to container
                 $updatedImg = $imgTag;
-                if (preg_match('/width\s*:\s*([^;]+);?/i', $attrs, $widthMatch)) {
+                if (preg_match('/(?<!-)\bwidth\s*:\s*([^;]+);?/i', $attrs, $widthMatch)) {
                     $widthVal = trim($widthMatch[1]);
                     $wrapStyles[] = 'width: '.$widthVal;
                     $updatedImg = (string) preg_replace('/width\s*:\s*[^;]+;?/i', 'width: 100%;', $imgTag);
