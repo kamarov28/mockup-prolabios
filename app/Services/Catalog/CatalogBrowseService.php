@@ -22,10 +22,40 @@ class CatalogBrowseService
         $rawCategory = trim((string) ($request->query('category') ?? ''));
         $rawSubCategory = trim((string) ($request->query('subcategory') ?? $request->query('sub') ?? ''));
 
+        $principalOrder = [
+            'liofilchem',
+            'bioendo',
+            'terragene',
+            'meizheng',
+            'diamidex',
+            'vecverse',
+            'ifm',
+            'leadfluid',
+            'ratel',
+            'lumeley',
+            'yili biotech',
+            'biotool',
+            'solus scientific',
+            'pulse scientific',
+            'bnf korea',
+            'vision med',
+        ];
+
         $principals = Principal::online()
             ->withCount(['categories', 'products'])
             ->orderBy('name')
-            ->get();
+            ->get()
+            ->sortBy(function (Principal $principal) use ($principalOrder): string {
+                $name = strtolower(trim((string) $principal->name));
+                foreach ($principalOrder as $index => $keyword) {
+                    if (str_contains($name, $keyword)) {
+                        return sprintf('%02d_%s', $index, $name);
+                    }
+                }
+
+                return sprintf('99_%s', $name);
+            })
+            ->values();
 
         // Mode 0: Pencarian Langsung Global (Search Bar)
         if ($searchQuery !== '') {
