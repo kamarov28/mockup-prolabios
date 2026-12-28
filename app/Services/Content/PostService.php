@@ -19,10 +19,16 @@ class PostService
         Cache::forget('blog_category_counts');
         Cache::forget('sitemap_xml_cache');
 
+        $key = 'posts_cache_version';
+        $current = max(1, (int) Cache::get($key, 1));
+
         try {
-            Cache::increment('posts_cache_version');
+            $next = Cache::increment($key);
+            if ($next === false || ! is_numeric($next) || (int) $next <= $current) {
+                Cache::forever($key, $current + 1);
+            }
         } catch (\Throwable $e) {
-            Cache::put('posts_cache_version', time());
+            Cache::forever($key, $current + 1);
         }
     }
 
