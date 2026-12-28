@@ -502,6 +502,7 @@
       flex: 0 0 clamp(280px, 38%, 420px);
       min-width: 280px;
       height: 320px;
+      cursor: zoom-in;
       scroll-snap-align: start;
       overflow: hidden;
       border-radius: 14px;
@@ -549,6 +550,19 @@
       height: 100%;
       object-fit: cover;
       display: block;
+      cursor: zoom-in;
+    }
+    #principalPhotoLightboxModal {
+      z-index: 1000010 !important;
+    }
+    body.principal-lightbox-open .modal-backdrop {
+      z-index: 1000005 !important;
+    }
+    #principal-lightbox-image {
+      max-height: 80vh !important;
+      width: auto !important;
+      max-width: 100% !important;
+      object-fit: contain !important;
     }
     @media (max-width: 576px) {
       .principal-photo-item {
@@ -693,7 +707,49 @@
           lastTime = now;
           strip.scrollLeft = scrollStart - (x - startX);
         });
+
+        // Lightbox saat foto diklik (bukan saat drag)
+        const lightboxEl = document.getElementById('principalPhotoLightboxModal');
+        const lightboxImg = document.getElementById('principal-lightbox-image');
+        if (lightboxEl && lightboxImg) {
+          if (lightboxEl.parentNode !== document.body) {
+            document.body.appendChild(lightboxEl);
+          }
+          lightboxEl.addEventListener('show.bs.modal', () => document.body.classList.add('principal-lightbox-open'));
+          lightboxEl.addEventListener('hidden.bs.modal', () => document.body.classList.remove('principal-lightbox-open'));
+          strip.querySelectorAll('.principal-photo-item').forEach((item) => {
+            item.addEventListener('click', (e) => {
+              if (Math.abs(lastX - startX) > 6) {
+                e.preventDefault();
+                return;
+              }
+              const img = item.querySelector('img');
+              if (!img) return;
+              lightboxImg.setAttribute('src', img.currentSrc || img.getAttribute('src') || '');
+              lightboxImg.setAttribute('alt', img.getAttribute('alt') || '');
+              if (window.bootstrap && window.bootstrap.Modal) {
+                window.bootstrap.Modal.getOrCreateInstance(lightboxEl).show();
+              }
+            });
+          });
+        }
       });
     });
   </script>
+
+  {{-- Lightbox Modal Foto Profil Prinsipal (di luar card agar tidak ketutup navbar) --}}
+  <div class="modal fade" id="principalPhotoLightboxModal" tabindex="-1" aria-label="Pratinjau foto principal" aria-hidden="true" data-bs-backdrop="true">
+    <div class="modal-dialog modal-dialog-centered modal-xl detail-lightbox-dialog">
+      <div class="modal-content bg-transparent border-0 shadow-none position-relative">
+        <button type="button" class="btn-close-lightbox" data-bs-dismiss="modal" aria-label="{{ __('Tutup') }}">
+          <i data-lucide="x"></i>
+        </button>
+        <div class="modal-body text-center p-0" data-bs-dismiss="modal">
+          <div class="lightbox-img-wrap text-center">
+            <img id="principal-lightbox-image" src="" alt="" class="lightbox-img" loading="lazy" decoding="async">
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
 @endsection
