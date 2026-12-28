@@ -69,7 +69,7 @@ class AdminNewsletterController extends Controller
         if ($postSlug = $request->query('post')) {
             $post = Post::where('slug', $postSlug)->first();
             if ($post) {
-                $articleUrl = route('informasi.detail', ['slug' => $post->slug]);
+                $articleUrl = route('informasi', ['slug' => $post->slug]);
                 $excerpt = Str::limit(trim(strip_tags((string) $post->content)), 320);
                 $catLower = strtolower((string) $post->category);
 
