@@ -73,7 +73,7 @@ Route::prefix('newsletter')->name('newsletter.')->group(function () {
     Route::post('/account', [NewsletterAuthController::class, 'updatePreferences'])->name('account.update');
     Route::post('/account/reactivate', [NewsletterAuthController::class, 'reactivate'])->name('account.reactivate');
 
-    Route::get('/unsubscribe/{token}', [NewsletterAuthController::class, 'unsubscribe'])->name('unsubscribe');
+    Route::get('/unsubscribe/{token}', [NewsletterAuthController::class, 'unsubscribe'])->middleware('throttle:20,1')->name('unsubscribe');
 });
 
 Route::get('/admin/login', [AdminController::class, 'showLogin'])->name('admin.login');

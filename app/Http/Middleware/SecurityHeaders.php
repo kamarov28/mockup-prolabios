@@ -32,12 +32,12 @@ class SecurityHeaders
 
         // Content Security Policy (Strict Nonce-based against XSS & data injection)
         $csp = "default-src 'self'; "
-            ."script-src 'self' 'nonce-{$nonce}' https://cdn.jsdelivr.net https://code.jquery.com https://www.google.com https://www.gstatic.com https://www.googletagmanager.com; "
+            ."script-src 'self' 'nonce-{$nonce}' https://cdn.jsdelivr.net https://code.jquery.com https://www.google.com https://www.gstatic.com https://www.googletagmanager.com https://challenges.cloudflare.com; "
             ."style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://fonts.googleapis.com; "
             ."img-src 'self' data: blob: https:; "
             ."font-src 'self' data: https://fonts.gstatic.com https://cdn.jsdelivr.net; "
-            ."frame-src 'self' https://www.google.com https://maps.google.com https://www.googletagmanager.com https://www.youtube.com https://www.youtube-nocookie.com https://youtube.com https://www.instagram.com https://instagram.com https://drive.google.com https://www.tiktok.com https://tiktok.com https://player.vimeo.com https://vimeo.com https://www.facebook.com https://web.facebook.com; "
-            ."connect-src 'self' https://www.google.com https://www.google-analytics.com https://analytics.google.com https://www.googletagmanager.com; "
+            ."frame-src 'self' https://www.google.com https://maps.google.com https://challenges.cloudflare.com https://www.googletagmanager.com https://www.youtube.com https://www.youtube-nocookie.com https://youtube.com https://www.instagram.com https://instagram.com https://drive.google.com https://www.tiktok.com https://tiktok.com https://player.vimeo.com https://vimeo.com https://www.facebook.com https://web.facebook.com; "
+            ."connect-src 'self' https://www.google.com https://www.google-analytics.com https://analytics.google.com https://www.googletagmanager.com https://challenges.cloudflare.com; "
             ."frame-ancestors 'self'; "
             ."base-uri 'self'; "
             ."form-action 'self';";
