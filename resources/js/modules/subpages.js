@@ -524,6 +524,10 @@ function initHitechTabs() {
 
   function activateTab(tab, setFocus) {
     if (!tab) return;
+    if (tab.classList.contains('active') || tab.getAttribute('aria-selected') === 'true') {
+      if (setFocus) tab.focus();
+      return;
+    }
     const target = tab.getAttribute('data-target');
     tabBtns.forEach(b => {
       b.classList.remove('active');
