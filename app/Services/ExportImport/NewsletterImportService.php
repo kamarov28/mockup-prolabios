@@ -13,7 +13,6 @@ use PhpOffice\PhpSpreadsheet\Spreadsheet;
 use PhpOffice\PhpSpreadsheet\Style\Alignment;
 use PhpOffice\PhpSpreadsheet\Style\Border;
 use PhpOffice\PhpSpreadsheet\Style\Fill;
-use PhpOffice\PhpSpreadsheet\Writer\Xlsx;
 
 class NewsletterImportService
 {
@@ -201,6 +200,7 @@ class NewsletterImportService
         $skipped = 0;
         $errors = [];
         $batchEmailsInFile = [];
+        $placeholderHash = Hash::make(Str::random(32));
 
         foreach ($rows as $rowIndex => $row) {
             $email = trim((string) ($row[$colMap['email'] ?? 'A'] ?? ''));
@@ -249,7 +249,7 @@ class NewsletterImportService
                 'company' => $company,
                 'city' => $city,
                 'country' => $country,
-                'password' => Hash::make(Str::random(16)), // Secure randomized password
+                'password' => $placeholderHash, // Secure randomized password
                 'is_active' => $isActive,
                 'email_verified_at' => now(), // Admin imported users are pre-verified
                 'unsubscribe_token' => Str::random(40),
