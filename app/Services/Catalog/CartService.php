@@ -94,8 +94,8 @@ class CartService
 
         $currentQty = (int) ($cart[$cartKey]['quantity'] ?? 0);
         $newQty = min(self::MAX_ITEM_QUANTITY, $currentQty + $qty);
-        $stock = (int) ($product->stock ?? 0);
-        $isIndent = ($stock > 0 && $newQty > $stock) || ($stock === 0);
+        $stock = 0;
+        $isIndent = false;
 
         $cart[$cartKey] = $this->productToCartRow($product, $newQty);
         session()->put(self::SESSION_KEY, $cart);
