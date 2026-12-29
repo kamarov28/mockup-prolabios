@@ -71,6 +71,7 @@ class StorageCleaner
                 ->orWhereIn('datasheet_url', $candidates)
                 ->orWhereIn('msds_url', $candidates)
                 ->orWhere('gallery_images', 'like', '%'.addcslashes($storageUrl, '%_\\').'%')
+                ->orWhere('gallery_images', 'like', '%'.addcslashes(str_replace('/', '\\/', $storageUrl), '%_\\').'%')
                 ->exists()
         ) {
             return true;

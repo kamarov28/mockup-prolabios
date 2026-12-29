@@ -102,7 +102,7 @@ class AdminUserController extends Controller
 
         // Security check: prevent leaving zero Super Admins
         if ($user->role === User::ROLE_SUPER_ADMIN && $validated['role'] !== User::ROLE_SUPER_ADMIN) {
-            $superAdminCount = User::where('role', User::ROLE_SUPER_ADMIN)->count();
+            $superAdminCount = User::where('is_admin', true)->where('role', User::ROLE_SUPER_ADMIN)->count();
             if ($superAdminCount <= 1) {
                 return back()->with('error', 'Tidak dapat mengubah peran satu-satunya Super Admin yang tersisa.');
             }
@@ -141,7 +141,7 @@ class AdminUserController extends Controller
 
         // Security check: cannot delete the last Super Admin
         if ($user->isSuperAdmin()) {
-            $superAdminCount = User::where('role', User::ROLE_SUPER_ADMIN)->count();
+            $superAdminCount = User::where('is_admin', true)->where('role', User::ROLE_SUPER_ADMIN)->count();
             if ($superAdminCount <= 1) {
                 return back()->with('error', 'Tidak dapat menghapus satu-satunya Super Admin yang tersisa di sistem.');
             }
