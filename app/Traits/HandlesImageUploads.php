@@ -66,7 +66,7 @@ trait HandlesImageUploads
 
                 $mimeType = $file->getMimeType();
                 $allowedMimes = ['image/jpeg', 'image/png', 'image/webp', 'image/gif'];
-                if (! in_array($mimeType, $allowedMimes, true) && ! str_starts_with((string) $mimeType, 'video/')) {
+                if (! in_array($mimeType, $allowedMimes, true)) {
                     throw ValidationException::withMessages([
                         $fileKey => ['Tipe file yang diunggah bukan file gambar yang sah.'],
                     ]);
@@ -193,7 +193,7 @@ trait HandlesImageUploads
 
             $mimeType = $file->getMimeType();
             $allowedMimes = ['image/jpeg', 'image/png', 'image/webp', 'image/gif', 'video/mp4', 'video/webm'];
-            if (! in_array($mimeType, $allowedMimes, true) && ! str_starts_with((string) $mimeType, 'video/')) {
+            if (! in_array($mimeType, $allowedMimes, true)) {
                 throw ValidationException::withMessages([
                     $fileKey => ['Salah satu file yang diunggah bukan file gambar/video yang sah.'],
                 ]);

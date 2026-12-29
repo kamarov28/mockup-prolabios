@@ -25,13 +25,13 @@ class BakeWatermarkCommand extends Command
         foreach ($products as $p) {
             $filesToProcess = [];
             if (! empty($p->image) && str_starts_with($p->image, '/storage/')) {
-                $filesToProcess[] = public_path(ltrim($p->image, '/'));
+                $filesToProcess[] = storage_path('app/public/'.ltrim(substr($p->image, 9), '/'));
             }
 
             if (! empty($p->gallery_images) && is_array($p->gallery_images)) {
                 foreach ($p->gallery_images as $gImg) {
                     if (! empty($gImg) && str_starts_with($gImg, '/storage/')) {
-                        $filesToProcess[] = public_path(ltrim($gImg, '/'));
+                        $filesToProcess[] = storage_path('app/public/'.ltrim(substr($gImg, 9), '/'));
                     }
                 }
             }

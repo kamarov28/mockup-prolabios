@@ -38,28 +38,11 @@ class ImageWatermarkService
         imagecopyresampled($scaled, $logo, 0, 0, 0, 0, $targetW, $targetH, $lw, $lh);
         unset($logo);
 
-        // Adjust alpha channel of every non-transparent pixel to specified opacity (0.20)
-        $colorCache = [];
-        for ($x = 0; $x < $targetW; $x++) {
-            for ($y = 0; $y < $targetH; $y++) {
-                $color = imagecolorat($scaled, $x, $y);
-                if (! isset($colorCache[$color])) {
-                    $rgba = imagecolorsforindex($scaled, $color);
-                    $currAlpha = $rgba['alpha']; // 0 = opaque, 127 = full transparent
-                    if ($currAlpha < 127) {
-                        $effectiveOpacity = (127 - $currAlpha) / 127.0;
-                        $newOpacity = $effectiveOpacity * $opacity;
-                        $newAlpha = 127 - (int) round($newOpacity * 127);
-                        $colorCache[$color] = imagecolorallocatealpha($scaled, $rgba['red'], $rgba['green'], $rgba['blue'], $newAlpha);
-                    } else {
-                        $colorCache[$color] = $color;
-                    }
-                }
-                if ($colorCache[$color] !== $color) {
-                    imagesetpixel($scaled, $x, $y, $colorCache[$color]);
-                }
-            }
-        }
+        // Adjust alpha channel natively in C (much faster & lower RAM than per-pixel PHP loop)
+        imagealphablending($scaled, false);
+        imagesavealpha($scaled, true);
+        $alphaOffset = (int) round(127 * (1.0 - max(0.0, min(1.0, $opacity))));
+        imagefilter($scaled, IMG_FILTER_COLORIZE, 0, 0, 0, $alphaOffset);
 
         // Rotate by $angle degrees counter-clockwise (so it slants from bottom-left to top-right)
         $rotated = imagerotate($scaled, $angle, $trans);
