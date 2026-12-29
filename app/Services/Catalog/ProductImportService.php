@@ -2,7 +2,6 @@
 
 namespace App\Services\Catalog;
 
-use App\Helpers\HtmlSanitizer;
 use App\Models\Principal;
 use App\Models\Product;
 use App\Models\ProductCategory;
@@ -351,10 +350,6 @@ class ProductImportService
                 }
             }
 
-            $rawStock = isset($colMap['stock']) ? (string) ($row[$colMap['stock']] ?? '0') : (! $hasMappedHeaders ? (string) ($row['F'] ?? '0') : '0');
-            $cleanStock = preg_replace('/[^\d]/', '', $rawStock);
-            $stock = $cleanStock !== '' ? (int) $cleanStock : 0;
-
             $rawSector = isset($colMap['sector']) ? trim((string) ($row[$colMap['sector']] ?? '')) : (! $hasMappedHeaders ? trim((string) ($row['H'] ?? '')) : '');
             $matchedSectorIds = [];
             if ($rawSector !== '') {
@@ -441,13 +436,13 @@ class ProductImportService
                 'category' => $catKey,
                 'sub_category' => $subCategoryKey ?: (Str::limit($subCategory, 255, '') ?: null),
                 'packaging' => Str::limit($packaging, 255, '') ?: null,
-                'function' => ! empty($function) ? HtmlSanitizer::clean($function) : null,
+                'function' => ! empty($function) ? $function : null,
                 'reference_method' => Str::limit($refMethod, 500, '') ?: null,
                 'sector' => $sectorCsv,
                 'principal_id' => $principalId,
                 'datasheet_url' => $safeDatasheet,
                 'msds_url' => $safeMsds,
-                'description' => HtmlSanitizer::clean($description),
+                'description' => $description,
                 'image' => $safeImage ?? '/images/placeholder.svg',
                 'price' => $price,
             ];
