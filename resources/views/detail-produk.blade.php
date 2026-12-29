@@ -646,32 +646,6 @@
     </div>
   </section>
 
-  <style>
-  #btn-video-mute-toggle {
-    background: rgba(15, 20, 25, 0.78) !important;
-    color: #ffffff !important;
-    border: none !important;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25) !important;
-    transform: none !important;
-    transition: background-color 0.15s ease !important;
-  }
-  #btn-video-mute-toggle:hover,
-  #btn-video-mute-toggle:focus {
-    background: rgba(39, 44, 48, 0.92) !important;
-    color: #ffffff !important;
-    transform: none !important;
-    outline: none !important;
-  }
-  .detail-product-img-wrap.is-video-active::after,
-  .detail-product-img-wrap.is-video-active:hover::after {
-    display: none !important;
-    content: none !important;
-    opacity: 0 !important;
-  }
-  .detail-product-img-wrap.is-video-active:hover .detail-product-img {
-    transform: none !important;
-  }
-</style>
 <script @nonce>
     document.getElementById('btn-sticky-add-cart')?.addEventListener('click', function() {
       document.getElementById('beli-produk-form')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
