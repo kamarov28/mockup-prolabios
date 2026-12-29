@@ -8,7 +8,7 @@
 
   {{-- ── 1. Page Header Standard ─────────────────────────────────────────────── --}}
   <x-admin.page-header
-    label="Laporan &amp; Intelijen Pengunjung"
+    label="Laporan & Intelijen Pengunjung"
     title="Google Analytics 4 • Sebaran Wilayah & Produk"
     description="Statistik kunjungan pengguna live, sebaran provinsi di Indonesia, dan katalog produk terpopuler yang disinkronisasi melalui Google Analytics Data API.">
     <x-slot:actions>
@@ -942,6 +942,7 @@
         csv += '\r\n';
 
         // 2. Wilayah
+        function csvCell(v) { const s = String(v ?? '').replace(/"/g, '""'); return /^[=+\-@\t\r]/.test(s) ? '"' + "'" + s + '"' : '"' + s + '"'; }
         csv += '=== SEBARAN WILAYAH (PROVINSI) ===\r\n';
         csv += 'No,Nama Wilayah,Pengguna Aktif,Tayangan Halaman,Persentase Share (%)\r\n';
         (lastLoadedData.regions || []).forEach(function(r, idx) {

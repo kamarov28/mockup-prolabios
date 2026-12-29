@@ -256,4 +256,60 @@ class Ga4DataClient
             'rowCount' => $data['rowCount'] ?? 0,
         ];
     }
+
+    /**
+     * Run multiple Google Analytics Data API v1beta reports in a single HTTP request.
+     *
+     * @param  array<int, array<string, mixed>>  $requests
+     * @return array<string, mixed>
+     */
+    public function batchRunReports(array $requests): array
+    {
+        $propertyId = $this->getPropertyId();
+        if (! $propertyId) {
+            return ['status' => 'missing_property_id', 'reports' => []];
+        }
+
+        $token = $this->getAccessToken();
+        if (! $token) {
+            return ['status' => 'auth_failed', 'reports' => []];
+        }
+
+        $cleanPropId = preg_replace('/[^0-9]/', '', $propertyId);
+        $url = "https://analyticsdata.googleapis.com/v1beta/properties/{$cleanPropId}:batchRunReports";
+
+        $ch = curl_init($url);
+        curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+        curl_setopt($ch, CURLOPT_POST, true);
+        curl_setopt($ch, CURLOPT_CONNECTTIMEOUT, 5);
+        curl_setopt($ch, CURLOPT_TIMEOUT, 15);
+        curl_setopt($ch, CURLOPT_IPRESOLVE, CURL_IPRESOLVE_V4);
+        curl_setopt($ch, CURLOPT_HTTPHEADER, [
+            'Authorization: Bearer '.$token,
+            'Content-Type: application/json',
+        ]);
+        curl_setopt($ch, CURLOPT_POSTFIELDS, json_encode(['requests' => $requests]));
+
+        $response = curl_exec($ch);
+        $httpCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
+
+        if ($response === false || $httpCode !== 200) {
+            Log::warning("GA4 BatchReport query failed ({$httpCode}): ".$response);
+            $err = json_decode((string) $response, true);
+
+            return [
+                'status' => 'error',
+                'http_code' => $httpCode,
+                'message' => $err['error']['message'] ?? 'Gagal mengambil data dari Google Analytics API',
+                'reports' => [],
+            ];
+        }
+
+        $data = json_decode((string) $response, true);
+
+        return [
+            'status' => 'success',
+            'reports' => $data['reports'] ?? [],
+        ];
+    }
 }

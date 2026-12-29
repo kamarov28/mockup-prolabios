@@ -57,6 +57,15 @@ class GoogleAnalyticsService
     }
 
     /**
+     * @param  array<int, array<string, mixed>>  $requests
+     * @return array<string, mixed>
+     */
+    public function batchRunReports(array $requests): array
+    {
+        return $this->client->batchRunReports($requests);
+    }
+
+    /**
      * Get aggregated overview dashboard data (cached for 20 minutes).
      *
      * @return array<string, mixed>
@@ -100,80 +109,74 @@ class GoogleAnalyticsService
         }
 
         return Cache::remember($cacheKey, 1200, function () use ($days) {
-            // 1. Fetch Top Regions
-            $regionsReport = $this->runReport([
-                'dateRanges' => [['startDate' => "{$days}daysAgo", 'endDate' => 'today']],
-                'dimensions' => [['name' => 'region']],
-                'metrics' => [
-                    ['name' => 'activeUsers'],
-                    ['name' => 'screenPageViews'],
+            // Fetch all 5 GA4 reports in a single batchRunReports HTTP call
+            $batch = $this->batchRunReports([
+                [
+                    'dateRanges' => [['startDate' => "{$days}daysAgo", 'endDate' => 'today']],
+                    'dimensions' => [['name' => 'region']],
+                    'metrics' => [
+                        ['name' => 'activeUsers'],
+                        ['name' => 'screenPageViews'],
+                    ],
+                    'orderBys' => [
+                        ['metric' => ['metricName' => 'activeUsers'], 'desc' => true],
+                    ],
+                    'limit' => 12,
                 ],
-                'orderBys' => [
-                    ['metric' => ['metricName' => 'activeUsers'], 'desc' => true],
+                [
+                    'dateRanges' => [['startDate' => "{$days}daysAgo", 'endDate' => 'today']],
+                    'dimensions' => [['name' => 'pagePath']],
+                    'metrics' => [
+                        ['name' => 'screenPageViews'],
+                        ['name' => 'activeUsers'],
+                    ],
+                    'orderBys' => [
+                        ['metric' => ['metricName' => 'screenPageViews'], 'desc' => true],
+                    ],
+                    'limit' => 15,
                 ],
-                'limit' => 12,
+                [
+                    'dateRanges' => [['startDate' => "{$days}daysAgo", 'endDate' => 'today']],
+                    'dimensions' => [['name' => 'sessionSourceMedium']],
+                    'metrics' => [
+                        ['name' => 'activeUsers'],
+                        ['name' => 'sessions'],
+                    ],
+                    'orderBys' => [
+                        ['metric' => ['metricName' => 'activeUsers'], 'desc' => true],
+                    ],
+                    'limit' => 10,
+                ],
+                [
+                    'dateRanges' => [['startDate' => "{$days}daysAgo", 'endDate' => 'today']],
+                    'dimensions' => [['name' => 'deviceCategory']],
+                    'metrics' => [
+                        ['name' => 'activeUsers'],
+                        ['name' => 'screenPageViews'],
+                    ],
+                    'orderBys' => [
+                        ['metric' => ['metricName' => 'activeUsers'], 'desc' => true],
+                    ],
+                    'limit' => 5,
+                ],
+                [
+                    'dateRanges' => [['startDate' => "{$days}daysAgo", 'endDate' => 'today']],
+                    'dimensions' => [['name' => 'date']],
+                    'metrics' => [
+                        ['name' => 'activeUsers'],
+                        ['name' => 'screenPageViews'],
+                    ],
+                    'orderBys' => [
+                        ['dimension' => ['dimensionName' => 'date'], 'desc' => false],
+                    ],
+                    'limit' => 100,
+                ],
             ]);
 
-            // 2. Fetch Top Pages / Products
-            $pagesReport = $this->runReport([
-                'dateRanges' => [['startDate' => "{$days}daysAgo", 'endDate' => 'today']],
-                'dimensions' => [['name' => 'pagePath']],
-                'metrics' => [
-                    ['name' => 'screenPageViews'],
-                    ['name' => 'activeUsers'],
-                ],
-                'orderBys' => [
-                    ['metric' => ['metricName' => 'screenPageViews'], 'desc' => true],
-                ],
-                'limit' => 15,
-            ]);
-
-            // 3. Fetch Traffic Sources (Acquisition Channels)
-            $sourcesReport = $this->runReport([
-                'dateRanges' => [['startDate' => "{$days}daysAgo", 'endDate' => 'today']],
-                'dimensions' => [['name' => 'sessionSourceMedium']],
-                'metrics' => [
-                    ['name' => 'activeUsers'],
-                    ['name' => 'sessions'],
-                ],
-                'orderBys' => [
-                    ['metric' => ['metricName' => 'activeUsers'], 'desc' => true],
-                ],
-                'limit' => 10,
-            ]);
-
-            // 4. Fetch Devices (Desktop vs Mobile vs Tablet)
-            $devicesReport = $this->runReport([
-                'dateRanges' => [['startDate' => "{$days}daysAgo", 'endDate' => 'today']],
-                'dimensions' => [['name' => 'deviceCategory']],
-                'metrics' => [
-                    ['name' => 'activeUsers'],
-                    ['name' => 'screenPageViews'],
-                ],
-                'orderBys' => [
-                    ['metric' => ['metricName' => 'activeUsers'], 'desc' => true],
-                ],
-                'limit' => 5,
-            ]);
-
-            // 5. Fetch Daily Visit Trend (Time-Series)
-            $trendReport = $this->runReport([
-                'dateRanges' => [['startDate' => "{$days}daysAgo", 'endDate' => 'today']],
-                'dimensions' => [['name' => 'date']],
-                'metrics' => [
-                    ['name' => 'activeUsers'],
-                    ['name' => 'screenPageViews'],
-                ],
-                'orderBys' => [
-                    ['dimension' => ['dimensionName' => 'date'], 'desc' => false],
-                ],
-                'limit' => 100,
-            ]);
-
-            if (($regionsReport['status'] ?? '') !== 'success') {
+            if (($batch['status'] ?? '') !== 'success') {
                 return [
                     'status' => 'error',
-                    'message' => $regionsReport['message'] ?? 'Gagal mengambil data dari Google Analytics Data API (Status: '.($regionsReport['status'] ?? 'unknown').')',
+                    'message' => $batch['message'] ?? 'Gagal mengambil data dari Google Analytics Data API (Status: '.($batch['status'] ?? 'unknown').')',
                     'regions' => [],
                     'top_pages' => [],
                     'top_products' => [],
@@ -184,6 +187,13 @@ class GoogleAnalyticsService
                     'total_views' => 0,
                 ];
             }
+
+            $reports = $batch['reports'] ?? [];
+            $regionsReport = $reports[0] ?? [];
+            $pagesReport = $reports[1] ?? [];
+            $sourcesReport = $reports[2] ?? [];
+            $devicesReport = $reports[3] ?? [];
+            $trendReport = $reports[4] ?? [];
 
             // Process Regions
             $regions = [];
