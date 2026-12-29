@@ -96,7 +96,7 @@ trait HandlesImageUploads
                     }
 
                     if ($watermark) {
-                        ImageWatermarkService::applyToFile(public_path('storage/'.$relativePath));
+                        $wmOk = ImageWatermarkService::applyToFile(Storage::disk('public')->path($relativePath)); if (! $wmOk) { Log::warning('Watermark fallback failed', ['path' => Storage::disk('public')->path($relativePath)]); }
                     }
 
                     return '/storage/'.$relativePath;
@@ -245,7 +245,7 @@ trait HandlesImageUploads
 
                     if ($storedFallback && $exists) {
                         if ($watermark) {
-                            ImageWatermarkService::applyToFile(public_path('storage/'.$relativePath));
+                            $wmOk = ImageWatermarkService::applyToFile(Storage::disk('public')->path($relativePath)); if (! $wmOk) { Log::warning('Watermark fallback failed', ['path' => Storage::disk('public')->path($relativePath)]); }
                         }
                         $storedPath = '/storage/'.$relativePath;
                     }
