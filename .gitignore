@@ -48,3 +48,6 @@ CLAUDE-SECURITY-*/
 /storage/app/analytics/*.json
 !/storage/app/analytics/.gitkeep
 !/storage/app/analytics/.htaccess
+
+# Local backup folders
+_backup_*/
