@@ -124,18 +124,31 @@
             color: var(--color-slate-500);
         }
         /* === Periodic-Table Error Element Animation === */
+        body {
+            background-image: radial-gradient(#d1d5db 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+        .error-card {
+            border-radius: 12px;
+            box-shadow: 0 10px 30px -12px rgba(17, 24, 39, 0.08);
+            padding: 3rem 2.25rem;
+        }
+        .error-badge {
+            border-radius: 999px;
+            margin-bottom: 1.75rem;
+        }
         .el-wrap {
             display: flex;
             justify-content: center;
-            margin: 0 auto 1.25rem;
+            margin: 0 auto 1.75rem;
         }
         .el-404 {
             --el-ink: var(--color-slate-900);
             --el-accent: var(--color-primary);
             --el-shell: #ffffff;
             position: relative;
-            width: 150px;
-            height: 140px;
+            width: 204px;
+            height: 192px;
             display: grid;
             place-items: center;
             font-family: ui-monospace, "JetBrains Mono", "SF Mono", Menlo, monospace;
@@ -143,49 +156,51 @@
         .el-tile {
             position: relative;
             z-index: 1;
-            width: 82px;
-            height: 94px;
-            padding: 8px 9px;
+            width: 112px;
+            height: 128px;
+            padding: 11px 12px;
             box-sizing: border-box;
             display: grid;
             grid-template-rows: auto 1fr auto;
-            background: var(--el-shell);
+            background: linear-gradient(160deg, #ffffff 55%, color-mix(in srgb, var(--el-accent) 7%, #ffffff));
             border: 3px solid var(--el-ink);
-            border-radius: 8px;
+            border-radius: 10px;
+            box-shadow: 5px 5px 0 color-mix(in srgb, var(--el-accent) 20%, transparent);
         }
         .el-num {
-            font-size: 10px;
-            font-weight: 700;
-            color: var(--el-ink);
+            font-size: 13px;
+            font-weight: 800;
+            color: var(--el-accent);
             text-align: left;
             line-height: 1;
         }
         .el-mass {
             position: absolute;
-            top: 8px;
-            right: 8px;
-            font-size: 9px;
+            top: 11px;
+            right: 12px;
+            font-size: 11px;
             font-weight: 700;
-            color: color-mix(in srgb, var(--el-ink) 55%, var(--el-shell));
+            color: color-mix(in srgb, var(--el-ink) 50%, var(--el-shell));
             line-height: 1;
             animation: el-wonder 6s infinite;
         }
         .el-sym {
             align-self: center;
             justify-self: center;
-            font-size: 27px;
+            font-size: 38px;
             font-weight: 800;
             color: var(--el-ink);
             line-height: 1;
+            letter-spacing: -0.02em;
             animation: el-flicker 6s infinite;
         }
         .el-name {
             justify-self: center;
-            font-size: 5.5px;
+            font-size: 7.5px;
             font-weight: 700;
             letter-spacing: 0.14em;
             text-indent: 0.14em;
-            color: var(--el-ink);
+            color: color-mix(in srgb, var(--el-ink) 80%, var(--el-shell));
             line-height: 1;
             white-space: nowrap;
         }
@@ -194,32 +209,33 @@
             top: 50%;
             left: 50%;
             box-sizing: border-box;
-            border: 1.5px dashed color-mix(in srgb, var(--el-ink) 35%, var(--el-shell));
+            border: 1.5px dashed color-mix(in srgb, var(--el-ink) 28%, var(--el-shell));
             border-radius: 50%;
         }
         .el-orbit i {
             position: absolute;
-            top: -5px;
+            top: -6px;
             left: 50%;
-            width: 9px;
-            height: 9px;
-            margin-left: -4.5px;
+            width: 11px;
+            height: 11px;
+            margin-left: -5.5px;
             box-sizing: border-box;
             background: var(--el-accent);
             border: 2px solid var(--el-ink);
             border-radius: 50%;
+            box-shadow: 0 0 0 3px color-mix(in srgb, var(--el-accent) 18%, transparent);
         }
         .el-orbit-a {
-            width: 138px;
-            height: 138px;
-            margin: -69px 0 0 -69px;
-            animation: el-spin 7s linear infinite;
+            width: 192px;
+            height: 192px;
+            margin: -96px 0 0 -96px;
+            animation: el-spin 7.5s linear infinite;
         }
         .el-orbit-b {
-            width: 108px;
-            height: 108px;
-            margin: -54px 0 0 -54px;
-            animation: el-spin 4.5s linear infinite reverse;
+            width: 152px;
+            height: 152px;
+            margin: -76px 0 0 -76px;
+            animation: el-spin 4.8s linear infinite reverse;
         }
         @keyframes el-spin {
             to { transform: rotate(1turn); }
@@ -229,8 +245,8 @@
             57%, 59%           { opacity: 0.25; }
         }
         @keyframes el-wonder {
-            0%, 20%, 40%, 100% { transform: translateY(0); color: color-mix(in srgb, var(--el-ink) 55%, var(--el-shell)); }
-            28%, 34%           { transform: translateY(-2px); color: var(--el-ink); }
+            0%, 20%, 40%, 100% { transform: translateY(0); color: color-mix(in srgb, var(--el-ink) 50%, var(--el-shell)); }
+            28%, 34%           { transform: translateY(-3px); color: var(--el-ink); }
         }
         @media (prefers-reduced-motion: reduce) {
             .el-404 .el-orbit,
@@ -238,7 +254,7 @@
             .el-404 .el-mass { animation: none; }
             .el-404 .el-orbit-b { transform: rotate(140deg); }
         }
-    </style>
+        </style>
 </head>
 <body>
     <div class="error-card">
