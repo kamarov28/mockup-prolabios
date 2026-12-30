@@ -249,7 +249,82 @@
 
         {{-- Grid Kategori Utama Prinsipal (Frame 42 Bawah) --}}
         @if($principalCategories->isNotEmpty())
-          <div class="mb-4 pb-3 border-bottom" style="border-color: rgba(30,30,30,0.12) !important;">
+                  {{-- ===================================================================== --}}
+        {{-- Schedule & Katalog PDF (otomatis tampil jika prinsipal punya PDF)     --}}
+        {{-- ===================================================================== --}}
+        @php
+          $principalDocs = [];
+          if (isset($selectedPrincipal)) {
+            $schedRaw = trim((string) ($selectedPrincipal->schedule_pdf ?? ''));
+            if ($schedRaw !== '') {
+              $principalDocs[] = [
+                'title' => 'Schedule ' . $selectedPrincipal->name,
+                'subtitle' => 'Jadwal program & dokumen schedule resmi',
+                'url' => preg_match('#^https?://#i', $schedRaw) ? $schedRaw : asset($schedRaw),
+                'icon' => 'calendar',
+              ];
+            }
+            $catRaw = trim((string) ($selectedPrincipal->catalog_pdf ?? ''));
+            if ($catRaw !== '') {
+              $principalDocs[] = [
+                'title' => 'Katalog ' . $selectedPrincipal->name,
+                'subtitle' => 'Daftar lengkap produk & katalog resmi',
+                'url' => preg_match('#^https?://#i', $catRaw) ? $catRaw : asset($catRaw),
+                'icon' => 'book-open',
+              ];
+            }
+          }
+        @endphp
+
+        @if(count($principalDocs) > 0)
+          <div class="mb-4">
+            <div class="d-flex align-items-center justify-content-between mb-3">
+              <h2 class="fs-5 fw-bold mb-0" style="color: var(--nb-ink);">
+                {{ __('Schedule & Katalog') }}
+              </h2>
+              <span class="badge rounded-pill" style="background: rgba(166, 23, 28, 0.1); color: var(--nb-primary, #A6171C); font-size: 0.78rem;">PDF</span>
+            </div>
+            <div class="row g-4">
+              @foreach($principalDocs as $doc)
+                <div class="col-md-6">
+                  <a href="{{ $doc['url'] }}" target="_blank" rel="noopener"
+                     class="card border-0 text-decoration-none h-100 overflow-hidden d-flex flex-column"
+                     style="border: var(--nb-border) !important; border-radius: 26px 10px 26px 10px; transition: transform 0.2s ease, box-shadow 0.2s ease;">
+                    <div class="position-relative w-100" style="height: 260px; background: #f8fafc; border-bottom: 1px solid rgba(15, 20, 25, 0.08); overflow: hidden;">
+                      <iframe src="{{ $doc['url'] }}#toolbar=0&navpanes=0&scrollbar=0&view=FitH"
+                              title="Preview {{ $doc['title'] }}"
+                              loading="lazy"
+                              style="width: 100%; height: 100%; border: 0; pointer-events: none;"></iframe>
+                      <span class="position-absolute top-0 start-0 w-100 h-100 d-flex align-items-end justify-content-end p-2"
+                            style="background: linear-gradient(to top, rgba(15,20,25,0.06), transparent 40%);">
+                        <span class="badge rounded-pill px-3 py-2 d-inline-flex align-items-center gap-1"
+                              style="background: rgba(15, 20, 25, 0.78); color: #fff; font-size: 0.75rem; backdrop-filter: blur(4px);">
+                          <i data-lucide="external-link" style="width: 13px; height: 13px;"></i>
+                          {{ __('Buka PDF') }}
+                        </span>
+                      </span>
+                    </div>
+                    <div class="p-3 d-flex align-items-center justify-content-between gap-3">
+                      <div class="d-flex align-items-center gap-3">
+                        <div class="d-flex align-items-center justify-content-center flex-shrink-0"
+                             style="width: 40px; height: 40px; border-radius: 12px; background: rgba(166, 23, 28, 0.08); color: var(--nb-primary, #A6171C);">
+                          <i data-lucide="{{ $doc['icon'] }}" style="width: 20px; height: 20px;"></i>
+                        </div>
+                        <div>
+                          <div class="fw-bold" style="color: var(--nb-ink); font-size: 0.98rem;">{{ $doc['title'] }}</div>
+                          <div class="text-muted small">{{ $doc['subtitle'] }}</div>
+                        </div>
+                      </div>
+                      <i data-lucide="arrow-up-right" style="width: 18px; height: 18px; color: var(--nb-primary, #A6171C); flex-shrink: 0;"></i>
+                    </div>
+                  </a>
+                </div>
+              @endforeach
+            </div>
+          </div>
+        @endif
+
+<div class="mb-4 pb-3 border-bottom" style="border-color: rgba(30,30,30,0.12) !important;">
             <span class="text-uppercase fw-bold small d-block mb-1" style="color: var(--nb-primary); letter-spacing: 0.06em;">{{ __('Langkah 2 dari 4') }}</span>
             <h2 class="produk-category-title mb-1">Kategori Produk {{ $selectedPrincipal->name }}</h2>
             <p class="produk-category-subtitle mb-0">{{ __('Pilih kategori lini produk di bawah untuk melihat sub-kategori dan daftar item yang tersedia.') }}</p>
