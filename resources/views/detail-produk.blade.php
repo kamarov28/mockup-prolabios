@@ -549,7 +549,7 @@
                     <i data-lucide="x"></i>
                   </button>
                   <div class="modal-body text-center p-0" data-bs-dismiss="modal">
-                    <div class="lightbox-img-wrap text-center">
+                    <div class="lightbox-img-wrap text-center {{ $mainIsExternalWm ? 'is-external-wm' : '' }}">
                       <img id="lightbox-product-image" src="{{ $mainImage }}" alt="{{ $product['title'] }}" class="lightbox-img" width="800" height="800" loading="lazy" decoding="async">
                     </div>
                   </div>
@@ -777,6 +777,15 @@
     position: relative;
     z-index: 1;
   }
+  .lightbox-img-wrap.is-external-wm {
+    position: relative;
+    overflow: hidden;
+  }
+  .lightbox-img-wrap.is-external-wm .lightbox-img {
+    position: relative;
+    z-index: 1;
+  }
+  .lightbox-img-wrap.is-external-wm::after,
   #main-product-media-wrap.is-external-wm:not(.is-video-active)::after {
     content: "";
     position: absolute;
@@ -865,6 +874,18 @@
 
     // Tokopedia-style hover zoom (desktop pointer only, disabled for video/embed)
     const canHoverZoom = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    const lightboxModal = document.getElementById('imageLightboxModal');
+    if (lightboxModal) {
+      lightboxModal.addEventListener('show.bs.modal', () => {
+        const lbWrap = lightboxModal.querySelector('.lightbox-img-wrap');
+        const lbImg = document.getElementById('lightbox-product-image');
+        if (!lbWrap || !lbImg) return;
+        const src = (lbImg.getAttribute('src') || '').trim();
+        const isExt = /^https?:\/\//i.test(src) && !src.includes('/storage/');
+        lbWrap.classList.toggle('is-external-wm', isExt);
+      });
+    }
+
     if (canHoverZoom) {
       mediaWrap.addEventListener('mousemove', (e) => {
         if (mediaWrap.classList.contains('is-video-active') || mainImg.classList.contains('d-none')) {
