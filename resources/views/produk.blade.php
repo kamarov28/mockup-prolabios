@@ -248,42 +248,7 @@
         </div>
 
         {{-- Grid Kategori Utama Prinsipal (Frame 42 Bawah) --}}
-        @if($principalCategories->isNotEmpty())
-                  
-
-<div class="mb-4 pb-3 border-bottom" style="border-color: rgba(30,30,30,0.12) !important;">
-            <span class="text-uppercase fw-bold small d-block mb-1" style="color: var(--nb-primary); letter-spacing: 0.06em;">{{ __('Langkah 2 dari 4') }}</span>
-            <h2 class="produk-category-title mb-1">Kategori Produk {{ $selectedPrincipal->name }}</h2>
-            <p class="produk-category-subtitle mb-0">{{ __('Pilih kategori lini produk di bawah untuk melihat sub-kategori dan daftar item yang tersedia.') }}</p>
-          </div>
-
-          <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 g-3 g-md-4">
-            @foreach($principalCategories as $cat)
-              @php
-                $catUrl = route('produk.index', [
-                    'principal' => $selectedPrincipal->slug,
-                    'category' => $cat->key,
-                ]) . '#catalog-section';
-                $subCount = $cat->children->count();
-              @endphp
-              <div class="col">
-                <a href="{{ $catUrl }}" class="card h-100 text-decoration-none border-0 p-4 d-flex flex-column justify-content-between principal-drill-card"
-                   style="background: var(--nb-card); border: var(--nb-border) !important; border-radius: 24px 8px 24px 8px;">
-                  <div>
-                    @if(!empty($cat->image))
-                      <div class="overflow-hidden rounded-3 mb-3" style="aspect-ratio: 4 / 3; width: 100%; background: var(--nb-bg-soft); border: 1px solid rgba(30,30,30,0.08);">
-                        <img src="{{ $cat->image }}" alt="{{ $cat->name }}" class="w-100 h-100" style="object-fit: cover;" loading="lazy" data-fallback-src="{{ asset('images/placeholder.svg') }}">
-                      </div>
-                    @else
-                      <div class="d-inline-flex align-items-center justify-content-center rounded-3 mb-3"
-                           style="width: 48px; height: 48px; background: rgba(185, 28, 28, 0.08); color: var(--nb-primary);">
-                        <i data-lucide="layers" style="width: 22px; height: 22px;"></i>
-                      </div>
-                    @endif
-                    <h3 class="fs-5 fw-bold mb-2" style="color: var(--nb-ink); font-family: var(--font-display);">
-                      {{ $cat->name }}
-                    </h3>
-                    {{-- ===================================================================== --}}
+        {{-- ===================================================================== --}}
         {{-- Schedule & Katalog PDF (otomatis tampil jika prinsipal punya PDF)     --}}
         {{-- ===================================================================== --}}
         @php
@@ -388,6 +353,43 @@
             </div>
           </div>
         @endif
+
+        @if($principalCategories->isNotEmpty())
+                  
+
+<div class="mb-4 pb-3 border-bottom" style="border-color: rgba(30,30,30,0.12) !important;">
+            <span class="text-uppercase fw-bold small d-block mb-1" style="color: var(--nb-primary); letter-spacing: 0.06em;">{{ __('Langkah 2 dari 4') }}</span>
+            <h2 class="produk-category-title mb-1">Kategori Produk {{ $selectedPrincipal->name }}</h2>
+            <p class="produk-category-subtitle mb-0">{{ __('Pilih kategori lini produk di bawah untuk melihat sub-kategori dan daftar item yang tersedia.') }}</p>
+          </div>
+
+          <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 g-3 g-md-4">
+            @foreach($principalCategories as $cat)
+              @php
+                $catUrl = route('produk.index', [
+                    'principal' => $selectedPrincipal->slug,
+                    'category' => $cat->key,
+                ]) . '#catalog-section';
+                $subCount = $cat->children->count();
+              @endphp
+              <div class="col">
+                <a href="{{ $catUrl }}" class="card h-100 text-decoration-none border-0 p-4 d-flex flex-column justify-content-between principal-drill-card"
+                   style="background: var(--nb-card); border: var(--nb-border) !important; border-radius: 24px 8px 24px 8px;">
+                  <div>
+                    @if(!empty($cat->image))
+                      <div class="overflow-hidden rounded-3 mb-3" style="aspect-ratio: 4 / 3; width: 100%; background: var(--nb-bg-soft); border: 1px solid rgba(30,30,30,0.08);">
+                        <img src="{{ $cat->image }}" alt="{{ $cat->name }}" class="w-100 h-100" style="object-fit: cover;" loading="lazy" data-fallback-src="{{ asset('images/placeholder.svg') }}">
+                      </div>
+                    @else
+                      <div class="d-inline-flex align-items-center justify-content-center rounded-3 mb-3"
+                           style="width: 48px; height: 48px; background: rgba(185, 28, 28, 0.08); color: var(--nb-primary);">
+                        <i data-lucide="layers" style="width: 22px; height: 22px;"></i>
+                      </div>
+                    @endif
+                    <h3 class="fs-5 fw-bold mb-2" style="color: var(--nb-ink); font-family: var(--font-display);">
+                      {{ $cat->name }}
+                    </h3>
+                    
 
 @if($subCount > 0)
                       <p class="text-muted small mb-0">
