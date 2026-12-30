@@ -769,6 +769,30 @@
   .detail-product-img-wrap.is-video-active:hover .detail-product-img {
     transform: none !important;
   }
+  #main-product-media-wrap.is-external-wm:not(.is-video-active) {
+    position: relative;
+    overflow: hidden;
+  }
+  #main-product-media-wrap.is-external-wm:not(.is-video-active) #main-product-image {
+    position: relative;
+    z-index: 1;
+  }
+  #main-product-media-wrap.is-external-wm:not(.is-video-active)::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 90%;
+    height: 90%;
+    background-image: url("/images/logo-prolabios.png");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain;
+    opacity: 0.20;
+    transform: translate(-50%, -50%) rotate(-25deg);
+    pointer-events: none;
+    z-index: 10;
+  }
   #main-product-media-wrap {
     overflow: hidden;
   }

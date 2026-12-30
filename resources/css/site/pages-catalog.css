@@ -2067,18 +2067,3 @@ tr:hover td.table-col-catalog {
 .catalog-table-actions .table-detail-btn:active {
   transform: scale(0.94) !important;
 }
-
-/* === CSS Watermark Overlay (hanya untuk gambar link eksternal, parameter persis ImageWatermarkService) === */
-#main-product-media-wrap.is-external-wm:not(.is-video-active)::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background-image: url("/images/logo-prolabios.png");
-    background-repeat: no-repeat;
-    background-position: center;
-    background-size: 90% auto;
-    opacity: 0.20;
-    transform: rotate(-25deg);
-    pointer-events: none;
-    z-index: 2;
-}
