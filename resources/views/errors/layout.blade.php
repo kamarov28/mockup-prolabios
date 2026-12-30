@@ -123,12 +123,150 @@
             font-size: 0.8125rem;
             color: var(--color-slate-500);
         }
+        /* === Periodic-Table Error Element Animation === */
+        .el-wrap {
+            display: flex;
+            justify-content: center;
+            margin: 0 auto 1.25rem;
+        }
+        .el-404 {
+            --el-ink: var(--color-slate-900);
+            --el-accent: var(--color-primary);
+            --el-shell: #ffffff;
+            position: relative;
+            width: 150px;
+            height: 140px;
+            display: grid;
+            place-items: center;
+            font-family: ui-monospace, "JetBrains Mono", "SF Mono", Menlo, monospace;
+        }
+        .el-tile {
+            position: relative;
+            z-index: 1;
+            width: 82px;
+            height: 94px;
+            padding: 8px 9px;
+            box-sizing: border-box;
+            display: grid;
+            grid-template-rows: auto 1fr auto;
+            background: var(--el-shell);
+            border: 3px solid var(--el-ink);
+            border-radius: 8px;
+        }
+        .el-num {
+            font-size: 10px;
+            font-weight: 700;
+            color: var(--el-ink);
+            text-align: left;
+            line-height: 1;
+        }
+        .el-mass {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            font-size: 9px;
+            font-weight: 700;
+            color: color-mix(in srgb, var(--el-ink) 55%, var(--el-shell));
+            line-height: 1;
+            animation: el-wonder 6s infinite;
+        }
+        .el-sym {
+            align-self: center;
+            justify-self: center;
+            font-size: 27px;
+            font-weight: 800;
+            color: var(--el-ink);
+            line-height: 1;
+            animation: el-flicker 6s infinite;
+        }
+        .el-name {
+            justify-self: center;
+            font-size: 5.5px;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            text-indent: 0.14em;
+            color: var(--el-ink);
+            line-height: 1;
+            white-space: nowrap;
+        }
+        .el-orbit {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            box-sizing: border-box;
+            border: 1.5px dashed color-mix(in srgb, var(--el-ink) 35%, var(--el-shell));
+            border-radius: 50%;
+        }
+        .el-orbit i {
+            position: absolute;
+            top: -5px;
+            left: 50%;
+            width: 9px;
+            height: 9px;
+            margin-left: -4.5px;
+            box-sizing: border-box;
+            background: var(--el-accent);
+            border: 2px solid var(--el-ink);
+            border-radius: 50%;
+        }
+        .el-orbit-a {
+            width: 138px;
+            height: 138px;
+            margin: -69px 0 0 -69px;
+            animation: el-spin 7s linear infinite;
+        }
+        .el-orbit-b {
+            width: 108px;
+            height: 108px;
+            margin: -54px 0 0 -54px;
+            animation: el-spin 4.5s linear infinite reverse;
+        }
+        @keyframes el-spin {
+            to { transform: rotate(1turn); }
+        }
+        @keyframes el-flicker {
+            0%, 55%, 61%, 100% { opacity: 1; }
+            57%, 59%           { opacity: 0.25; }
+        }
+        @keyframes el-wonder {
+            0%, 20%, 40%, 100% { transform: translateY(0); color: color-mix(in srgb, var(--el-ink) 55%, var(--el-shell)); }
+            28%, 34%           { transform: translateY(-2px); color: var(--el-ink); }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .el-404 .el-orbit,
+            .el-404 .el-sym,
+            .el-404 .el-mass { animation: none; }
+            .el-404 .el-orbit-b { transform: rotate(140deg); }
+        }
     </style>
 </head>
 <body>
     <div class="error-card">
         <div class="error-badge">@yield('badge', 'STATUS')</div>
-        <div class="error-code">@yield('code', '404')</div>
+        @php
+            $errCode = trim((string) $__env->yieldContent('code', '404'));
+            $elMap = [
+                '403' => ['sym' => 'Fb', 'name' => 'FORBIDDIUM',  'mass' => '(×)', 'accent' => '#d97706'],
+                '404' => ['sym' => 'Nf', 'name' => 'NOTFOUNDIUM', 'mass' => '(?)', 'accent' => '#A6171C'],
+                '419' => ['sym' => 'Ex', 'name' => 'EXPIRIUM',    'mass' => '(t)', 'accent' => '#475569'],
+                '429' => ['sym' => 'Rl', 'name' => 'RATELIMIT',   'mass' => '(∞)', 'accent' => '#ea580c'],
+                '500' => ['sym' => 'Se', 'name' => 'SERVERIUM',   'mass' => '(!)', 'accent' => '#991b1b'],
+                '503' => ['sym' => 'Mt', 'name' => 'MAINTENIUM',  'mass' => '(~)', 'accent' => '#0284c7'],
+            ];
+            $el = $elMap[$errCode] ?? ['sym' => 'Er', 'name' => 'ERRORIUM', 'mass' => '(!)', 'accent' => '#A6171C'];
+        @endphp
+        <div class="el-wrap">
+            <div class="el-404" style="--el-accent: {{ $el['accent'] }};" role="img" aria-label="{{ $errCode }} error animation: periodic-table element {{ $errCode }}, {{ ucfirst(strtolower($el['name'])) }}, with orbiting electrons">
+                <div class="el-orbit el-orbit-a"><i></i></div>
+                <div class="el-orbit el-orbit-b"><i></i></div>
+                <div class="el-tile">
+                    <span class="el-num">{{ $errCode }}</span>
+                    <span class="el-mass">{{ $el['mass'] }}</span>
+                    <span class="el-sym">{{ $el['sym'] }}</span>
+                    <span class="el-name">{{ $el['name'] }}</span>
+                </div>
+            </div>
+        </div>
         <h1 class="error-title">@yield('heading', 'Terjadi Kesalahan')</h1>
         <p class="error-message">@yield('message', 'Halaman yang Anda tuju tidak dapat diproses atau telah dipindahkan.')</p>
 
