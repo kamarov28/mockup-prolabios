@@ -103,6 +103,30 @@
                   <textarea class="form-control kontak-form-input" id="pesan" name="pesan" rows="5" required placeholder="{{ __('Tuliskan pertanyaan, konsultasi, atau pesan yang ingin disampaikan...') }}"></textarea>
                 </div>
                 <div class="col-12 mt-3">
+                  <style>
+  .kontak-submit-btn {
+    transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+                box-shadow 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+                background-color 0.2s ease !important;
+  }
+  .kontak-submit-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 22px rgba(166, 23, 28, 0.28);
+  }
+  .kontak-submit-btn:active {
+    transform: translateY(0) scale(0.98);
+    box-shadow: 0 4px 10px rgba(166, 23, 28, 0.2);
+  }
+  .kontak-submit-btn svg,
+  .kontak-submit-btn i {
+    display: inline-block;
+    transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .kontak-submit-btn:hover svg,
+  .kontak-submit-btn:hover i {
+    transform: translate(3px, -3px) scale(1.08);
+  }
+</style>
                   <button type="submit" class="kontak-submit-btn">
                     <i data-lucide="send" class="me-1"></i> {{ __('Kirim Pesan') }}
                   </button>
