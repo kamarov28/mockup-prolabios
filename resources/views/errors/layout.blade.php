@@ -273,9 +273,74 @@
             .el-404 .el-mass { animation: none; }
             .el-404 .el-orbit-b { transform: rotate(140deg); }
         }
-        </style>
+            /* === Static Lab Bacteria Backdrop === */
+        .lab-bg {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+        .lab-bact {
+            position: absolute;
+            color: var(--color-primary);
+            opacity: 0.2;
+        }
+        .lab-bact-1 { top: 10%; left: 11%; width: 140px; transform: rotate(-18deg); }
+        .lab-bact-2 { bottom: 12%; left: 14%; width: 110px; transform: rotate(22deg); color: var(--color-slate-700); opacity: 0.17; }
+        .lab-bact-3 { top: 16%; right: 12%; width: 124px; transform: rotate(15deg); color: var(--color-slate-700); opacity: 0.17; }
+        .lab-bact-4 { bottom: 13%; right: 12%; width: 148px; transform: rotate(-12deg); }
+        .error-card, .brand-footer {
+            position: relative;
+            z-index: 1;
+        }
+        @media (max-width: 640px) {
+            .lab-bact { opacity: 0.05; transform: scale(0.75); }
+        }
+    </style>
 </head>
 <body>
+    <div class="lab-bg" aria-hidden="true">
+        {{-- Bacillus (batang) --}}
+        <svg class="lab-bact lab-bact-1" viewBox="0 0 120 60" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <rect x="30" y="18" width="58" height="24" rx="12"/>
+            <circle cx="44" cy="30" r="2.5" fill="currentColor" stroke="none"/>
+            <circle cx="58" cy="26" r="2" fill="currentColor" stroke="none"/>
+            <circle cx="72" cy="32" r="2.5" fill="currentColor" stroke="none"/>
+            <path d="M30 26 C18 22, 14 34, 6 28"/>
+            <path d="M30 34 C19 40, 13 30, 8 42"/>
+            <path d="M88 30 C98 24, 106 36, 115 28"/>
+        </svg>
+
+        {{-- Coccus cluster (koloni bulat) --}}
+        <svg class="lab-bact lab-bact-2" viewBox="0 0 90 90" fill="none" stroke="currentColor" stroke-width="2.2">
+            <circle cx="34" cy="34" r="14"/>
+            <circle cx="56" cy="38" r="12"/>
+            <circle cx="42" cy="56" r="13"/>
+            <circle cx="62" cy="58" r="9"/>
+            <circle cx="34" cy="34" r="2.5" fill="currentColor" stroke="none"/>
+            <circle cx="56" cy="38" r="2" fill="currentColor" stroke="none"/>
+            <circle cx="42" cy="56" r="2.2" fill="currentColor" stroke="none"/>
+        </svg>
+
+        {{-- Spirillum (spiral) --}}
+        <svg class="lab-bact lab-bact-3" viewBox="0 0 120 60" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round">
+            <path d="M16 30 C24 12, 34 12, 42 30 S60 48, 68 30 S86 12, 94 30 S104 42, 108 32"/>
+            <circle cx="14" cy="30" r="2" fill="currentColor" stroke="none"/>
+            <circle cx="110" cy="30" r="2" fill="currentColor" stroke="none"/>
+        </svg>
+
+        {{-- Petri dish outline --}}
+        <svg class="lab-bact lab-bact-4" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="50" cy="50" r="42" stroke-dasharray="6 5"/>
+            <circle cx="50" cy="50" r="33"/>
+            <circle cx="38" cy="40" r="5"/>
+            <circle cx="58" cy="36" r="3.5" fill="currentColor" stroke="none"/>
+            <circle cx="64" cy="56" r="6"/>
+            <circle cx="43" cy="63" r="4" fill="currentColor" stroke="none"/>
+            <circle cx="52" cy="49" r="2.5" fill="currentColor" stroke="none"/>
+        </svg>
+    </div>
     <div class="error-card">
         <div class="error-badge">@yield('badge', 'STATUS')</div>
         @php
