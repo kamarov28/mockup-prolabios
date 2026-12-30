@@ -297,13 +297,13 @@
         @media (max-width: 640px) {
             .lab-bact { opacity: 0.05; transform: scale(0.75); }
         }
-            ::selection {
-            background: var(--color-primary, #A6171C);
-            color: #ffffff;
+        ::selection {
+            background: rgba(166, 23, 28, 0.16);
+            color: #0F1419;
         }
         ::-moz-selection {
-            background: var(--color-primary, #A6171C);
-            color: #ffffff;
+            background: rgba(166, 23, 28, 0.16);
+            color: #0F1419;
         }
     </style>
 </head>
