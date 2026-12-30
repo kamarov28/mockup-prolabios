@@ -2067,3 +2067,29 @@ tr:hover td.table-col-catalog {
 .catalog-table-actions .table-detail-btn:active {
   transform: scale(0.94) !important;
 }
+
+/* === CSS Watermark Overlay (covers external CDN images like cdn.globalso.com) === */
+#main-product-media-wrap,
+.product-card .img-wrap,
+.lightbox-img-wrap,
+.product-watermark-wrap {
+    position: relative;
+    overflow: hidden;
+}
+
+#main-product-media-wrap:not(.is-video-active)::after,
+.product-card .img-wrap::after,
+.lightbox-img-wrap::after,
+.product-watermark-wrap::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: url("/images/logo-prolabios.png");
+    background-repeat: repeat;
+    background-position: center;
+    background-size: 130px auto;
+    opacity: 0.14;
+    transform: rotate(-22deg) scale(1.25);
+    pointer-events: none;
+    z-index: 2;
+}
