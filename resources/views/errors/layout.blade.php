@@ -250,6 +250,8 @@
             margin: -96px 0 0 -96px;
             animation: el-spin 7.5s linear infinite;
         }
+        .el-orbit-a i { transform-origin: 5.5px 102px; }
+        .el-orbit-b i { transform-origin: 5.5px 82px; }
         .el-orbit-b {
             width: 152px;
             height: 152px;
@@ -346,19 +348,31 @@
         @php
             $errCode = trim((string) $__env->yieldContent('code', '404'));
             $elMap = [
-                '403' => ['sym' => 'Fb', 'name' => 'FORBIDDIUM',  'mass' => '(×)', 'accent' => '#d97706'],
-                '404' => ['sym' => 'Nf', 'name' => 'NOTFOUNDIUM', 'mass' => '(?)', 'accent' => '#A6171C'],
-                '419' => ['sym' => 'Ex', 'name' => 'EXPIRIUM',    'mass' => '(t)', 'accent' => '#475569'],
-                '429' => ['sym' => 'Rl', 'name' => 'RATELIMIT',   'mass' => '(∞)', 'accent' => '#ea580c'],
-                '500' => ['sym' => 'Se', 'name' => 'SERVERIUM',   'mass' => '(!)', 'accent' => '#991b1b'],
-                '503' => ['sym' => 'Mt', 'name' => 'MAINTENIUM',  'mass' => '(~)', 'accent' => '#0284c7'],
+                '403' => ['sym' => 'Fb', 'name' => 'FORBIDDIUM',    'mass' => '(×)', 'accent' => '#d97706', 'a' => 1, 'b' => 1],
+                '404' => ['sym' => 'Nf', 'name' => 'NOTFOUNDIUM',   'mass' => '(?)', 'accent' => '#A6171C', 'a' => 1, 'b' => 0],
+                '419' => ['sym' => 'Ex', 'name' => 'EXPIRIUM',      'mass' => '(t)', 'accent' => '#475569', 'a' => 2, 'b' => 0],
+                '429' => ['sym' => 'Rl', 'name' => 'RATELIMIT',     'mass' => '(∞)', 'accent' => '#ea580c', 'a' => 3, 'b' => 2],
+                '500' => ['sym' => 'Se', 'name' => 'SERVERIUM',   'mass' => '(!)', 'accent' => '#991b1b', 'a' => 2, 'b' => 2],
+                '503' => ['sym' => 'Mt', 'name' => 'MAINTENIUM',  'mass' => '(~)', 'accent' => '#0284c7', 'a' => 2, 'b' => 1],
             ];
-            $el = $elMap[$errCode] ?? ['sym' => 'Er', 'name' => 'ERRORIUM', 'mass' => '(!)', 'accent' => '#A6171C'];
+            $el = $elMap[$errCode] ?? ['sym' => 'Er', 'name' => 'ERRORIUM', 'mass' => '(!)', 'accent' => '#A6171C', 'a' => 1, 'b' => 1];
         @endphp
         <div class="el-wrap">
             <div class="el-404" style="--el-accent: {{ $el['accent'] }};" role="img" aria-label="{{ $errCode }} error animation: periodic-table element {{ $errCode }}, {{ ucfirst(strtolower($el['name'])) }}, with orbiting electrons">
-                <div class="el-orbit el-orbit-a"><i></i></div>
-                <div class="el-orbit el-orbit-b"><i></i></div>
+                @php
+                    $eA = (int) ($el['a'] ?? 1);
+                    $eB = (int) ($el['b'] ?? 1);
+                @endphp
+                <div class="el-orbit el-orbit-a">
+                    @for ($i = 0; $i < $eA; $i++)
+                        <i style="transform: rotate({{ $eA > 0 ? round($i * (360 / $eA)) : 0 }}deg);"></i>
+                    @endfor
+                </div>
+                <div class="el-orbit el-orbit-b">
+                    @for ($i = 0; $i < $eB; $i++)
+                        <i style="transform: rotate({{ $eB > 0 ? round($i * (360 / $eB)) : 0 }}deg);"></i>
+                    @endfor
+                </div>
                 <div class="el-tile">
                     <span class="el-num">{{ $errCode }}</span>
                     <span class="el-mass">{{ $el['mass'] }}</span>
