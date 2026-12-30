@@ -2085,11 +2085,11 @@ tr:hover td.table-col-catalog {
     position: absolute;
     inset: 0;
     background-image: url("/images/logo-prolabios.png");
-    background-repeat: repeat;
+    background-repeat: no-repeat;
     background-position: center;
-    background-size: 130px auto;
-    opacity: 0.14;
-    transform: rotate(-22deg) scale(1.25);
+    background-size: 42% auto;
+    opacity: 0.2;
+    transform: rotate(-22deg);
     pointer-events: none;
     z-index: 2;
 }
