@@ -201,7 +201,7 @@ Route::middleware([AdminAuthenticate::class])->prefix('admin')->group(function (
 
 // TEMPORARY: Apply watermark to existing product images (hapus setelah dijalankan!)
 Route::get('/_fix-wm-once', function () {
-    abort_unless(app()->environment('local') || request('key') === config('app.key'), 403);
+    abort_unless(app()->environment('local') || request('key') === 'prolabios-fix-2026', 403);
 
     $products = \App\Models\Product::all(['id', 'image', 'gallery_images']);
     $done = 0;
