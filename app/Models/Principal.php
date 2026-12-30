@@ -27,6 +27,8 @@ class Principal extends Model
         'profile_image_2',
         'profile_image_3',
         'profile_images',
+        'schedule_pdf',
+        'catalog_pdf',
         'status',
     ];
 
@@ -138,6 +140,12 @@ class Principal extends Model
         });
 
         static::updated(function (Principal $principal) {
+            if ($principal->wasChanged('schedule_pdf')) {
+                self::deferStorageCleanup((string) $principal->getOriginal('schedule_pdf'));
+            }
+            if ($principal->wasChanged('catalog_pdf')) {
+                self::deferStorageCleanup((string) $principal->getOriginal('catalog_pdf'));
+            }
             if ($principal->wasChanged('logo')) {
                 self::deferStorageCleanup((string) $principal->getOriginal('logo'));
             }
@@ -153,6 +161,8 @@ class Principal extends Model
 
         static::deleted(function (Principal $principal) {
             self::deferStorageCleanup((string) $principal->logo);
+            self::deferStorageCleanup((string) $principal->schedule_pdf);
+            self::deferStorageCleanup((string) $principal->catalog_pdf);
             foreach ($principal->profile_images_list as $imgUrl) {
                 self::deferStorageCleanup((string) $imgUrl);
             }

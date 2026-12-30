@@ -278,7 +278,50 @@
 
     </div>
 
-    <div class="d-flex justify-content-between align-items-center gap-3 mt-5 pt-4" style="border-top: 1px solid var(--color-border);">
+          <div class="pt-3" style="border-top: 1px solid var(--color-border);">
+        <div class="mb-3">
+          <label class="admin-form-label mb-1">Dokumen PDF Prinsipal (Opsional — Schedule &amp; Katalog)</label>
+          <p class="text-muted small mb-0">Jika diisi, card preview PDF akan otomatis tampil di atas daftar kategori pada halaman publik prinsipal ini.</p>
+        </div>
+        <div class="row g-3">
+          @php
+            $pdfFields = [
+              ['label' => 'Schedule (PDF)', 'file' => 'schedule_pdf_file', 'url' => 'schedule_pdf_url', 'remove' => 'remove_schedule_pdf', 'val' => old('schedule_pdf_url', $principal->schedule_pdf ?? '')],
+              ['label' => 'Katalog (PDF)',  'file' => 'catalog_pdf_file',  'url' => 'catalog_pdf_url',  'remove' => 'remove_catalog_pdf',  'val' => old('catalog_pdf_url', $principal->catalog_pdf ?? '')],
+            ];
+          @endphp
+          @foreach($pdfFields as $pf)
+            <div class="col-md-6">
+              <div class="p-3 rounded h-100" style="border: 1px solid var(--color-border); background: var(--color-surface-2);">
+                <label class="form-label fw-semibold small mb-2">{{ $pf['label'] }}</label>
+                <div class="mb-2">
+                  <label class="form-label small text-muted mb-1">Upload File PDF (maks. 20MB)</label>
+                  <input type="file" class="form-control form-control-sm" name="{{ $pf['file'] }}" accept="application/pdf,.pdf">
+                </div>
+                <div class="mb-2">
+                  <label class="form-label small text-muted mb-1">Atau URL PDF</label>
+                  <input type="text" class="form-control form-control-sm" name="{{ $pf['url'] }}" value="{{ $pf['val'] }}" placeholder="https://example.com/dokumen.pdf">
+                </div>
+                @if(!empty($pf['val']))
+                  @php
+                    $pfUrl = preg_match('#^https?://#i', $pf['val']) ? $pf['val'] : asset($pf['val']);
+                  @endphp
+                  <div class="d-flex align-items-center justify-content-between pt-2 mt-2" style="border-top: 1px dashed var(--color-border);">
+                    <a href="{{ $pfUrl }}" target="_blank" rel="noopener" class="small fw-semibold text-decoration-none">
+                      <i data-lucide="file-text" style="width:14px;height:14px;"></i> Lihat PDF saat ini
+                    </a>
+                    <label class="form-check form-check-inline mb-0 small text-danger">
+                      <input type="checkbox" class="form-check-input" name="{{ $pf['remove'] }}" value="1">
+                      <span class="form-check-label">Hapus PDF</span>
+                    </label>
+                  </div>
+                @endif
+              </div>
+            </div>
+          @endforeach
+        </div>
+      </div>
+<div class="d-flex justify-content-between align-items-center gap-3 mt-5 pt-4" style="border-top: 1px solid var(--color-border);">
       <a href="{{ route('admin.principals') }}" class="admin-btn admin-btn-outline">
         <i data-lucide="arrow-left"></i> Batal
       </a>

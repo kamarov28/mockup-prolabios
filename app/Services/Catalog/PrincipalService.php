@@ -23,6 +23,8 @@ class PrincipalService
         $profileImages = $this->processDynamicProfileImages($request);
 
         $principal = DB::transaction(function () use ($request, $logo, $profileImages) {
+            $schedulePdf = $this->handlePdfUpload($request, 'schedule_pdf_file', 'schedule_pdf_url', 'remove_schedule_pdf', null);
+            $catalogPdf = $this->handlePdfUpload($request, 'catalog_pdf_file', 'catalog_pdf_url', 'remove_catalog_pdf', null);
             $principal = Principal::create([
                 'name' => $request->input('name'),
                 'address' => $request->input('address'),
@@ -33,6 +35,8 @@ class PrincipalService
                 'profile_image_2' => $profileImages[1] ?? null,
                 'profile_image_3' => $profileImages[2] ?? null,
                 'profile_images' => $profileImages,
+                'schedule_pdf' => $schedulePdf,
+                'catalog_pdf' => $catalogPdf,
                 'status' => $request->input('status', 'online'),
             ]);
 
@@ -53,6 +57,8 @@ class PrincipalService
         $profileImages = $this->processDynamicProfileImages($request);
 
         DB::transaction(function () use ($principal, $request, $logo, $profileImages) {
+            $schedulePdf = $this->handlePdfUpload($request, 'schedule_pdf_file', 'schedule_pdf_url', 'remove_schedule_pdf', $principal->schedule_pdf);
+            $catalogPdf = $this->handlePdfUpload($request, 'catalog_pdf_file', 'catalog_pdf_url', 'remove_catalog_pdf', $principal->catalog_pdf);
             $principal->update([
                 'name' => $request->input('name'),
                 'address' => $request->input('address'),
@@ -63,6 +69,8 @@ class PrincipalService
                 'profile_image_2' => $profileImages[1] ?? null,
                 'profile_image_3' => $profileImages[2] ?? null,
                 'profile_images' => $profileImages,
+                'schedule_pdf' => $schedulePdf,
+                'catalog_pdf' => $catalogPdf,
                 'status' => $request->input('status', 'online'),
             ]);
 
@@ -287,5 +295,23 @@ class PrincipalService
         }
 
         return $key;
+    }
+private function handlePdfUpload(Request $request, string $fileField, string $urlField, string $removeField, ?string $current): ?string
+    {
+        if ($request->boolean($removeField)) {
+            return null;
+        }
+
+        if ($request->hasFile($fileField) && $request->file($fileField)->isValid()) {
+            $path = $request->file($fileField)->store('principals/docs', 'public');
+            return 'storage/' . ltrim($path, '/');
+        }
+
+        $url = trim((string) $request->input($urlField, ''));
+        if ($url !== '') {
+            return $url;
+        }
+
+        return $current;
     }
 }
