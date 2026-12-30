@@ -1,4 +1,4 @@
-@extends('admin.layout')
+﻿@extends('admin.layout')
 
 @section('title', 'Analitik Web Google Analytics 4')
 @section('page_title', 'Analitik Web')
@@ -217,7 +217,13 @@
             <i data-lucide="map-pin" style="width: 16px; height: 16px; color: var(--color-accent, #A6171C);"></i>
             <h2 class="admin-card-header-title mb-0" style="font-size: 0.92rem;">Sebaran Pengunjung per Wilayah (Provinsi)</h2>
           </div>
-          <span class="text-muted" style="font-size: 0.74rem;" id="regions-count-badge">Wilayah Terdeteksi</span>
+          <div class="d-flex align-items-center gap-2">
+            <span class="text-muted d-none d-sm-inline" style="font-size: 0.74rem;" id="regions-count-badge">Wilayah Terdeteksi</span>
+            <div class="dash-segmented-control" role="tablist">
+              <button type="button" class="dash-segment-btn ga4-region-sort active" data-sort="users" style="padding: 2px 8px; font-size: 0.7rem;">Users</button>
+              <button type="button" class="dash-segment-btn ga4-region-sort" data-sort="views" style="padding: 2px 8px; font-size: 0.7rem;">Views</button>
+            </div>
+          </div>
         </div>
         <div class="admin-card-body p-3" id="regions-container">
           <div class="text-center py-5 text-muted">
@@ -344,6 +350,7 @@
   document.addEventListener('DOMContentLoaded', function() {
     let currentDays = 30;
     let currentContentType = 'products';
+    let currentRegionSort = 'users';
     let lastLoadedData = null;
 
     const kpiUsers = document.getElementById('kpi-total-users');
@@ -649,34 +656,53 @@
         }
       }
 
-      // 2. Render Regions
-      const regions = data.regions || [];
-      const maxUsers = Math.max(1, data.max_users || 1);
+      // 2. Render Regions (Dynamic Users vs Views)
+      function renderRegionsList() {
+        if (!regionsContainer || !lastLoadedData) return;
+        const rawRegions = lastLoadedData.regions || [];
+        const regionsBadge = document.getElementById('regions-count-badge');
+        if (regionsBadge) {
+          regionsBadge.textContent = rawRegions.length + ' Wilayah';
+        }
 
-      if (regions.length === 0) {
-        regionsContainer.innerHTML = `
-          <div class="text-center py-5 text-muted">
-            <i data-lucide="inbox" style="width: 28px; height: 28px;" class="mb-2 text-secondary"></i>
-            <p class="small mb-0">Belum ada kunjungan wilayah tercatat dalam rentang waktu ini.</p>
-          </div>
-        `;
-      } else {
+        if (rawRegions.length === 0) {
+          regionsContainer.innerHTML = `
+            <div class="text-center py-5 text-muted">
+              <i data-lucide="inbox" style="width: 28px; height: 28px;" class="mb-2 text-secondary"></i>
+              <p class="small mb-0">Belum ada kunjungan wilayah tercatat dalam rentang waktu ini.</p>
+            </div>
+          `;
+          return;
+        }
+
+        const isViews = currentRegionSort === 'views';
+        const sorted = [...rawRegions].sort(function(a, b) {
+          return isViews ? (b.views - a.views) : (b.users - a.users);
+        });
+        const maxVal = Math.max(1, ...sorted.map(function(r) { return isViews ? r.views : r.users; }));
+        const barColor = isViews ? '#0284C7' : 'var(--color-accent, #A6171C)';
+
         let rHtml = '<div class="d-flex flex-column gap-3">';
-        regions.forEach(function(r) {
-          const pct = Math.min(100, Math.round((r.users / maxUsers) * 100));
-          const share = totalUsers > 0 ? Math.round((r.users / totalUsers) * 100) : 0;
+        sorted.forEach(function(r) {
+          const metricVal = isViews ? r.views : r.users;
+          const pct = Math.min(100, Math.round((metricVal / maxVal) * 100));
+          const shareBase = isViews ? (totalViews || 1) : (totalUsers || 1);
+          const share = Math.round((metricVal / shareBase) * 100);
           rHtml += `
             <div>
               <div class="d-flex justify-content-between align-items-center mb-1 small">
-                <span class="fw-semibold text-truncate" style="max-width: 220px; color: var(--color-text-main);">
+                <span class="fw-semibold text-truncate" style="max-width: 220px; color: var(--color-text-main);" title="${escapeHtml(r.name)}">
                   ${escapeHtml(r.name)}
                 </span>
                 <span class="text-muted" style="font-size: 0.76rem;">
-                  <strong>${r.users}</strong> pengguna (${share}%) • ${r.views} views
+                  ${isViews
+                    ? `<strong>${r.views}</strong> views (${share}%) • ${r.users} pengguna`
+                    : `<strong>${r.users}</strong> pengguna (${share}%) • ${r.views} views`
+                  }
                 </span>
               </div>
               <div class="progress" style="height: 7px; background-color: var(--color-surface-2, #E2E8F0); border-radius: 4px;">
-                <div class="progress-bar" style="width: ${pct}%; background-color: var(--color-accent, #A6171C); border-radius: 4px;"></div>
+                <div class="progress-bar" style="width: ${pct}%; background-color: ${barColor}; border-radius: 4px; transition: width 0.35s ease, background-color 0.25s ease;"></div>
               </div>
             </div>
           `;
@@ -684,6 +710,9 @@
         rHtml += '</div>';
         regionsContainer.innerHTML = rHtml;
       }
+
+      renderRegionsList();
+      window._ga4RenderRegions = renderRegionsList;
 
       // 3. Render Top Products & Top Pages (Separated with Tabs)
       function renderContentList() {
@@ -716,7 +745,7 @@
                     ${idx + 1}
                   </span>
                   <div class="overflow-hidden">
-                    <div class="fw-medium text-truncate small" style="color: var(--color-text-main);">
+                    <div class="fw-medium text-truncate small" style="color: var(--color-text-main);" title="${escapeHtml(p.label)}">
                       ${escapeHtml(p.label)}
                     </div>
                     <div class="text-muted text-truncate font-monospace d-flex align-items-center gap-1" style="font-size: 0.72rem;">
@@ -753,6 +782,7 @@
       }
 
       renderContentList();
+      window._ga4RenderContent = renderContentList;
 
       // 4. Render Traffic Sources
       if (sourcesContainer) {
@@ -1012,8 +1042,21 @@
         contentTabs.forEach(function(b) { b.classList.remove('active'); });
         this.classList.add('active');
         currentContentType = this.getAttribute('data-type') || 'products';
-        if (lastLoadedData) {
-          renderAnalytics(lastLoadedData);
+        if (window._ga4RenderContent) {
+          window._ga4RenderContent();
+        }
+      });
+    });
+
+    const regionSortBtns = document.querySelectorAll('.ga4-region-sort');
+    regionSortBtns.forEach(function(btn) {
+      btn.addEventListener('click', function(e) {
+        e.preventDefault();
+        regionSortBtns.forEach(function(b) { b.classList.remove('active'); });
+        this.classList.add('active');
+        currentRegionSort = this.getAttribute('data-sort') || 'users';
+        if (window._ga4RenderRegions) {
+          window._ga4RenderRegions();
         }
       });
     });
