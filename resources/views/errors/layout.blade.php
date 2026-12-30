@@ -214,13 +214,11 @@
             animation: el-flicker 6s infinite;
         }
         .el-name {
-            justify-self: center;
-            font-size: 7.5px;
-            font-weight: 700;
-            letter-spacing: 0.14em;
-            text-indent: 0.14em;
-            color: color-mix(in srgb, var(--el-ink) 80%, var(--el-shell));
-            line-height: 1;
+            font-size: 9.5px !important;
+            font-weight: 700 !important;
+            letter-spacing: 0.04em !important;
+            line-height: 1.1;
+            text-align: center;
             white-space: nowrap;
         }
         .el-orbit {
