@@ -191,7 +191,10 @@
                   $mainEmbedUrl = !$mainIsVideo ? $getEmbedUrl($mainImage) : null;
                   $mainHasMedia = $mainIsVideo || !empty($mainEmbedUrl);
                 @endphp
-                <div id="main-product-media-wrap" class="detail-product-img-wrap position-relative {{ $mainHasMedia ? 'is-video-active' : '' }}" data-bs-toggle="modal" data-bs-target="#imageLightboxModal" title="{{ __('Klik untuk memperbesar gambar') }}">
+                @php
+                    $mainIsExternalWm = ! $mainHasMedia && $mainImage && (str_starts_with($mainImage, 'http://') || str_starts_with($mainImage, 'https://')) && ! str_contains($mainImage, '/storage/');
+                  @endphp
+                  <div id="main-product-media-wrap" class="detail-product-img-wrap position-relative {{ $mainHasMedia ? 'is-video-active' : '' }} {{ $mainIsExternalWm ? 'is-external-wm' : '' }}" data-bs-toggle="modal" data-bs-target="#imageLightboxModal" title="{{ __('Klik untuk memperbesar gambar') }}">
                   <img id="main-product-image"
                        src="{{ $mainHasMedia ? asset('images/placeholder.svg') : $mainImage }}"
                        alt="{{ $product['title'] }} &mdash; Instrumen & Reagen Laboratorium"

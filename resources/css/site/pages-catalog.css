@@ -2068,28 +2068,17 @@ tr:hover td.table-col-catalog {
   transform: scale(0.94) !important;
 }
 
-/* === CSS Watermark Overlay (covers external CDN images like cdn.globalso.com) === */
-#main-product-media-wrap,
-.product-card .img-wrap,
-.lightbox-img-wrap,
-.product-watermark-wrap {
-    position: relative;
-    overflow: hidden;
-}
-
-#main-product-media-wrap:not(.is-video-active)::after,
-.product-card .img-wrap::after,
-.lightbox-img-wrap::after,
-.product-watermark-wrap::after {
+/* === CSS Watermark Overlay (hanya untuk gambar link eksternal, parameter persis ImageWatermarkService) === */
+#main-product-media-wrap.is-external-wm:not(.is-video-active)::after {
     content: "";
     position: absolute;
     inset: 0;
     background-image: url("/images/logo-prolabios.png");
     background-repeat: no-repeat;
     background-position: center;
-    background-size: 42% auto;
-    opacity: 0.2;
-    transform: rotate(-22deg);
+    background-size: 90% auto;
+    opacity: 0.20;
+    transform: rotate(-25deg);
     pointer-events: none;
     z-index: 2;
 }
