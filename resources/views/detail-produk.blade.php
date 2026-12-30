@@ -784,10 +784,13 @@
     left: 50%;
     width: 90%;
     height: 90%;
+    background-color: transparent !important;
     background-image: url("/images/logo-prolabios.png");
     background-repeat: no-repeat;
     background-position: center;
     background-size: contain;
+    border: none !important;
+    box-shadow: none !important;
     opacity: 0.20;
     transform: translate(-50%, -50%) rotate(-25deg);
     pointer-events: none;
