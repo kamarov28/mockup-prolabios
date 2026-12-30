@@ -71,15 +71,20 @@
             letter-spacing: -0.03em;
         }
         .error-title {
-            font-size: 1.35rem;
-            font-weight: 700;
+            font-family: 'Outfit', 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            font-size: 1.65rem;
+            font-weight: 800;
+            letter-spacing: -0.025em;
+            line-height: 1.2;
             color: var(--color-slate-900);
             margin-bottom: 0.75rem;
         }
         .error-message {
             font-size: 0.95rem;
             color: var(--color-slate-600);
-            margin-bottom: 2rem;
+            line-height: 1.65;
+            max-width: 380px;
+            margin: 0 auto 2.1rem;
         }
         .error-actions {
             display: flex;
@@ -91,32 +96,46 @@
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            gap: 0.5rem;
-            padding: 0.65rem 1.25rem;
-            font-size: 0.88rem;
-            font-weight: 600;
-            border-radius: 4px;
+            gap: 0.55rem;
+            padding: 0.78rem 1.6rem;
+            font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            font-size: 0.9rem;
+            font-weight: 700;
+            letter-spacing: 0.01em;
+            border-radius: 999px;
             text-decoration: none;
-            transition: all 0.15s ease;
+            transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1),
+                        border-radius 0.2s ease,
+                        background-color 0.2s ease,
+                        box-shadow 0.2s ease;
             cursor: pointer;
             border: none;
+        }
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+        .btn:active {
+            transform: translateY(0) scale(0.97);
+            border-radius: 14px;
         }
         .btn-primary {
             background-color: var(--color-primary);
             color: #ffffff;
+            box-shadow: 0 6px 16px -6px rgba(166, 23, 28, 0.45);
         }
         .btn-primary:hover {
             background-color: var(--color-primary-hover);
             color: #ffffff;
+            box-shadow: 0 10px 22px -6px rgba(166, 23, 28, 0.5);
         }
         .btn-secondary {
-            background-color: var(--color-slate-100);
-            color: var(--color-slate-700);
-            border: 1px solid var(--color-slate-200);
+            background-color: var(--color-primary-light);
+            color: var(--color-primary);
+            border: 1px solid rgba(166, 23, 28, 0.16);
         }
         .btn-secondary:hover {
-            background-color: var(--color-slate-200);
-            color: var(--color-slate-900);
+            background-color: rgba(166, 23, 28, 0.13);
+            color: var(--color-primary-hover);
         }
         .brand-footer {
             margin-top: 2rem;
