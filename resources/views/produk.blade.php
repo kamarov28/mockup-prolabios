@@ -276,6 +276,37 @@
           }
         @endphp
 
+                <style>
+          .principal-doc-card {
+            transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+                        box-shadow 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+                        border-color 0.25s ease !important;
+          }
+          .principal-doc-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 14px 28px rgba(15, 20, 25, 0.10);
+            border-color: rgba(166, 23, 28, 0.45) !important;
+          }
+          .principal-doc-card iframe {
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+          }
+          .principal-doc-card:hover iframe {
+            transform: scale(1.03);
+          }
+          .principal-doc-card .doc-badge {
+            transition: background-color 0.25s ease, transform 0.25s ease;
+          }
+          .principal-doc-card:hover .doc-badge {
+            background: var(--nb-primary, #A6171C) !important;
+            transform: translateY(-2px);
+          }
+          .principal-doc-card .doc-arrow {
+            transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+          }
+          .principal-doc-card:hover .doc-arrow {
+            transform: translate(3px, -3px);
+          }
+        </style>
         @if(count($principalDocs) > 0)
           <div class="mb-4">
             <div class="d-flex align-items-center justify-content-between mb-3">
@@ -288,7 +319,7 @@
               @foreach($principalDocs as $doc)
                 <div class="col-md-6">
                   <a href="{{ $doc['url'] }}" target="_blank" rel="noopener"
-                     class="card border-0 text-decoration-none h-100 overflow-hidden d-flex flex-column"
+                     class="card border-0 text-decoration-none h-100 overflow-hidden d-flex flex-column principal-doc-card"
                      style="border: var(--nb-border) !important; border-radius: 26px 10px 26px 10px; transition: transform 0.2s ease, box-shadow 0.2s ease;">
                     <div class="position-relative w-100" style="height: 260px; background: #f8fafc; border-bottom: 1px solid rgba(15, 20, 25, 0.08); overflow: hidden;">
                       <iframe src="{{ $doc['url'] }}#toolbar=0&navpanes=0&scrollbar=0&view=FitH"
@@ -297,7 +328,7 @@
                               style="width: 100%; height: 100%; border: 0; pointer-events: none;"></iframe>
                       <span class="position-absolute top-0 start-0 w-100 h-100 d-flex align-items-end justify-content-end p-2"
                             style="background: linear-gradient(to top, rgba(15,20,25,0.06), transparent 40%);">
-                        <span class="badge rounded-pill px-3 py-2 d-inline-flex align-items-center gap-1"
+                        <span class="badge rounded-pill px-3 py-2 d-inline-flex align-items-center gap-1 doc-badge"
                               style="background: rgba(15, 20, 25, 0.78); color: #fff; font-size: 0.75rem; backdrop-filter: blur(4px);">
                           <i data-lucide="external-link" style="width: 13px; height: 13px;"></i>
                           {{ __('Buka PDF') }}
@@ -315,7 +346,7 @@
                           <div class="text-muted small">{{ $doc['subtitle'] }}</div>
                         </div>
                       </div>
-                      <i data-lucide="arrow-up-right" style="width: 18px; height: 18px; color: var(--nb-primary, #A6171C); flex-shrink: 0;"></i>
+                      <i data-lucide="arrow-up-right" class="doc-arrow" style="width: 18px; height: 18px; color: var(--nb-primary, #A6171C); flex-shrink: 0;"></i>
                     </div>
                   </a>
                 </div>
