@@ -108,7 +108,14 @@ class GoogleAnalyticsService
             Cache::forget($cacheKey);
         }
 
-        return Cache::remember($cacheKey, 1200, function () use ($days) {
+        if (! $forceRefresh) {
+            $cached = Cache::get($cacheKey);
+            if (is_array($cached) && ($cached['status'] ?? '') === 'success') {
+                return $cached;
+            }
+        }
+
+        $result = (function () use ($days) {
             // Fetch all 5 GA4 reports in a single batchRunReports HTTP call
             $batch = $this->batchRunReports([
                 [
@@ -195,9 +202,8 @@ class GoogleAnalyticsService
             $devicesReport = $reports[3] ?? [];
             $trendReport = $reports[4] ?? [];
 
-            // Process Regions
-            $regions = [];
-            $maxUsers = 1;
+            // Process Regions (merge duplicate names such as '' and '(not set)')
+            $regionsMap = [];
             $totalUsers = 0;
             foreach ($regionsReport['rows'] ?? [] as $row) {
                 $regionName = trim((string) ($row['dimensionValues'][0]['value'] ?? ''));
@@ -207,15 +213,19 @@ class GoogleAnalyticsService
                 $users = (int) ($row['metricValues'][0]['value'] ?? 0);
                 $views = (int) ($row['metricValues'][1]['value'] ?? 0);
                 $totalUsers += $users;
-                if ($users > $maxUsers) {
-                    $maxUsers = $users;
+                if (! isset($regionsMap[$regionName])) {
+                    $regionsMap[$regionName] = [
+                        'name' => $regionName,
+                        'users' => 0,
+                        'views' => 0,
+                    ];
                 }
-                $regions[] = [
-                    'name' => $regionName,
-                    'users' => $users,
-                    'views' => $views,
-                ];
+                $regionsMap[$regionName]['users'] += $users;
+                $regionsMap[$regionName]['views'] += $views;
             }
+            $regions = array_values($regionsMap);
+            usort($regions, fn ($a, $b) => $b['users'] <=> $a['users']);
+            $maxUsers = max(1, ...array_map(fn ($r) => $r['users'], $regions ?: [['users' => 1]]));
 
             // Process Pages & Separate Products
             $topPages = [];
@@ -366,6 +376,12 @@ class GoogleAnalyticsService
                 'max_users' => $maxUsers,
                 'updated_at' => now()->format('H:i:s'),
             ];
-        });
+        })();
+
+        if (($result['status'] ?? '') === 'success') {
+            Cache::put($cacheKey, $result, 1200);
+        }
+
+        return $result;
     }
 }
