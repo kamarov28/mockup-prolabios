@@ -58,6 +58,7 @@ class NewsletterAuthController extends Controller
         $subscriber->sectors()->sync($validated['sectors']);
 
         Auth::guard('subscriber')->login($subscriber);
+        $request->session()->regenerate();
 
         return redirect()->route('newsletter.account')->with('success', 'Akun buletin berhasil didaftarkan! Preferensi sektor Anda telah aktif.');
     }

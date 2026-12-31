@@ -548,7 +548,7 @@ class ProductImportService
                 $rawFirstWords = preg_split('/\s+/', trim((string) $items[$cluster[0]]['model']->title)) ?: [];
                 $groupTitleTokens = array_slice($rawFirstWords, 0, $bestPrefix);
                 $groupTitle = rtrim(implode(' ', $groupTitleTokens), ' ,:-;/');
-                $groupTitle = trim((string) preg_replace('/[™®]/u', '', $groupTitle));
+                $groupTitle = trim((string) preg_replace('/[\x{2122}\x{00AE}]/u', '', $groupTitle));
                 $groupTitle = trim((string) preg_replace('/\s+/', ' ', $groupTitle));
 
                 $prefixSlug = Str::slug($groupTitle);
@@ -589,7 +589,7 @@ class ProductImportService
 
     protected function normalizeTitleForGrouping(string $title): string
     {
-        $clean = str_replace(['™', '®', '©'], '', $title);
+        $clean = str_replace(["\u{2122}", "\u{00AE}", "\u{00A9}"], "", $title);
         $clean = strtolower($clean);
         $clean = (string) preg_replace('/[^\p{L}\p{N}\s.\/\-]/u', ' ', $clean);
         $clean = (string) preg_replace('/\s+/', ' ', $clean);
