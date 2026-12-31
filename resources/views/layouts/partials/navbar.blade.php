@@ -51,6 +51,49 @@ pointer-events: none;
 .lang-capsule-switch[data-locale="en"] .lang-capsule-switch__thumb {
 transform: translateX(31px);
 }
+@media (max-width: 991.98px) {
+  .navbar > .container-fluid {
+    flex-wrap: nowrap;
+    gap: 0.5rem;
+  }
+  .navbar .navbar-brand {
+    min-width: 0;
+    flex: 1 1 auto;
+    margin-right: 0;
+    padding-top: 0;
+    padding-bottom: 0;
+    overflow: hidden;
+  }
+  .navbar .navbar-brand img {
+    height: 38px;
+    max-height: 38px;
+    max-width: 100%;
+    width: auto;
+    object-fit: contain;
+    display: block;
+  }
+}
+@media (max-width: 420px) {
+  .navbar .navbar-brand img {
+    height: 32px;
+    max-height: 32px;
+  }
+  .lang-capsule-switch {
+    width: 56px;
+    height: 28px;
+  }
+  .lang-capsule-switch__thumb {
+    width: 25px;
+    height: 22px;
+    font-size: 0.66rem;
+  }
+  .lang-capsule-switch__label {
+    font-size: 0.66rem;
+  }
+  .lang-capsule-switch[data-locale="en"] .lang-capsule-switch__thumb {
+    transform: translateX(25px);
+  }
+}
 </style>
 <!-- Header / Navigation -->
 <nav class="navbar navbar-expand-lg navbar-light py-2 py-lg-2.5">
@@ -60,33 +103,12 @@ transform: translateX(31px);
       </a>
 
     <!-- Mobile Actions (Language Switcher, Cart, Search, and Hamburger Navigation) -->
-    <div class="d-flex align-items-center gap-2 ms-auto d-lg-none flex-shrink-0">
+    <div class="d-flex align-items-center gap-1 gap-sm-2 ms-auto d-lg-none flex-shrink-0">
       @php
         $cartCount = array_sum(array_column(session('cart', []), 'quantity'));
         $currLocale = app()->getLocale();
+        $nextLocale = $currLocale === 'en' ? 'id' : 'en';
       @endphp
-
-        @php
-    $currLocale = app()->getLocale();
-    $nextLocale = $currLocale === 'en' ? 'id' : 'en';
-  @endphp
-
-  <button
-    type="button"
-    class="lang-capsule-switch js-lang-switch"
-    data-locale="{{ $currLocale }}"
-    data-id-url="{{ route('locale.switch', 'id') }}"
-    data-en-url="{{ route('locale.switch', 'en') }}"
-    data-toggle-url="{{ route('locale.switch', $nextLocale) }}"
-    aria-label="Language Switcher"
-    aria-pressed="{{ $currLocale === 'en' ? 'true' : 'false' }}"
-    title="{{ $currLocale === 'en' ? 'Switch to Bahasa Indonesia' : 'Switch to English' }}"
-  >
-    <span class="lang-capsule-switch__thumb" aria-hidden="true">{{ strtoupper($currLocale) }}</span>
-    <span class="lang-capsule-switch__label">ID</span>
-    <span class="lang-capsule-switch__label">EN</span>
-  </button>
-
       <a href="{{ route('cart.index') }}" class="nb-icon-btn position-relative text-decoration-none" title="{{ __('Keranjang pengajuan penawaran') }}" aria-label="{{ __('Keranjang pengajuan penawaran') }}">
         <i data-lucide="shopping-cart"></i>
         <span class="nav-cart-badge" style="display: {{ $cartCount > 0 ? 'inline-flex' : 'none' }};">
@@ -136,28 +158,45 @@ transform: translateX(31px);
               <i data-lucide="file-down"></i> {{ __('Unduh Katalog') }}
             </a>
           </li>
+          <li class="nav-item d-flex d-lg-none align-items-center justify-content-between pt-3 mt-2 border-top">
+            <span class="small fw-semibold text-muted">{{ __('Bahasa') }}</span>
+            <button
+              type="button"
+              class="lang-capsule-switch js-lang-switch"
+              data-locale="{{ $currLocale }}"
+              data-id-url="{{ route('locale.switch', 'id') }}"
+              data-en-url="{{ route('locale.switch', 'en') }}"
+              data-toggle-url="{{ route('locale.switch', $nextLocale) }}"
+              aria-label="Language Switcher"
+              aria-pressed="{{ $currLocale === 'en' ? 'true' : 'false' }}"
+              title="Bahasa Indonesia / English"
+            >
+              <span class="lang-capsule-switch__thumb" aria-hidden="true">{{ strtoupper($currLocale) }}</span>
+              <span class="lang-capsule-switch__label">ID</span>
+              <span class="lang-capsule-switch__label">EN</span>
+            </button>
+          </li>
           <li class="nav-item d-none d-lg-flex align-items-center gap-2 ms-lg-2 navbar-utilities">
-                    @php
-          $currLocale = app()->getLocale();
-          $nextLocale = $currLocale === 'en' ? 'id' : 'en';
-        @endphp
-        <button
-          type="button"
-          class="lang-capsule-switch js-lang-switch"
-          data-locale="{{ $currLocale }}"
-          data-id-url="{{ route('locale.switch', 'id') }}"
-          data-en-url="{{ route('locale.switch', 'en') }}"
-          data-toggle-url="{{ route('locale.switch', $nextLocale) }}"
-          aria-label="Language Switcher"
-          aria-pressed="{{ $currLocale === 'en' ? 'true' : 'false' }}"
-          title="Bahasa Indonesia / English"
-        >
-          <span class="lang-capsule-switch__thumb" aria-hidden="true">{{ strtoupper($currLocale) }}</span>
-          <span class="lang-capsule-switch__label">ID</span>
-          <span class="lang-capsule-switch__label">EN</span>
-        </button>
-
-            <a href="{{ route('cart.index') }}" class="nb-icon-btn position-relative text-decoration-none" title="{{ __('Keranjang pengajuan penawaran') }}" aria-label="{{ __('Keranjang pengajuan penawaran') }}">
+            @php
+              $currLocale = app()->getLocale();
+              $nextLocale = $currLocale === 'en' ? 'id' : 'en';
+            @endphp
+            <button
+              type="button"
+              class="lang-capsule-switch js-lang-switch"
+              data-locale="{{ $currLocale }}"
+              data-id-url="{{ route('locale.switch', 'id') }}"
+              data-en-url="{{ route('locale.switch', 'en') }}"
+              data-toggle-url="{{ route('locale.switch', $nextLocale) }}"
+              aria-label="Language Switcher"
+              aria-pressed="{{ $currLocale === 'en' ? 'true' : 'false' }}"
+              title="Bahasa Indonesia / English"
+            >
+              <span class="lang-capsule-switch__thumb" aria-hidden="true">{{ strtoupper($currLocale) }}</span>
+              <span class="lang-capsule-switch__label">ID</span>
+              <span class="lang-capsule-switch__label">EN</span>
+            </button>
+      <a href="{{ route('cart.index') }}" class="nb-icon-btn position-relative text-decoration-none" title="{{ __('Keranjang pengajuan penawaran') }}" aria-label="{{ __('Keranjang pengajuan penawaran') }}">
               <i data-lucide="shopping-cart"></i>
               @php $cartCount = array_sum(array_column(session('cart', []), 'quantity')); @endphp
               <span id="cart-badge-count" class="nav-cart-badge" style="display: {{ $cartCount > 0 ? 'inline-flex' : 'none' }};">

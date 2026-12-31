@@ -1,4 +1,4 @@
-﻿@extends('admin.layout')
+@extends('admin.layout')
 
 @section('title', 'Analitik Web Google Analytics 4')
 @section('page_title', 'Analitik Web')
@@ -24,7 +24,7 @@
         <span>Ekspor CSV</span>
       </button>
 
-      <button type="button" class="admin-btn admin-btn-outline admin-btn-sm" onclick="window.print()">
+      <button type="button" class="admin-btn admin-btn-outline admin-btn-sm" id="ga4-print-btn">
         <i data-lucide="printer"></i>
         <span>Cetak</span>
       </button>
@@ -352,6 +352,7 @@
     let currentContentType = 'products';
     let currentRegionSort = 'users';
     let lastLoadedData = null;
+    let activeController = null;
 
     const kpiUsers = document.getElementById('kpi-total-users');
     const kpiViews = document.getElementById('kpi-total-views');
@@ -381,6 +382,11 @@
         .replace(/>/g, '&gt;')
         .replace(/"/g, '&quot;')
         .replace(/'/g, '&#039;');
+    }
+
+    function safeHref(path) {
+      const s = String(path || '');
+      return (s.startsWith('/') || /^https?:\/\//i.test(s)) ? escapeHtml(s) : '#';
     }
 
     function renderError(msg) {
@@ -749,7 +755,7 @@
                       ${escapeHtml(p.label)}
                     </div>
                     <div class="text-muted text-truncate font-monospace d-flex align-items-center gap-1" style="font-size: 0.72rem;">
-                      <a href="${escapeHtml(p.path)}" target="_blank" class="text-muted text-decoration-none d-inline-flex align-items-center gap-1 hover-underline" title="Buka tautan ini di tab baru">
+                      <a href="${safeHref(p.path)}" target="_blank" rel="noopener noreferrer" class="text-muted text-decoration-none d-inline-flex align-items-center gap-1 hover-underline" title="Buka tautan ini di tab baru">
                         <span>${escapeHtml(p.path)}</span>
                         <i data-lucide="external-link" style="width: 10px; height: 10px;"></i>
                       </a>
@@ -879,6 +885,8 @@
     }
 
     function loadData(forceRefresh = false) {
+      if (activeController) activeController.abort();
+      activeController = new AbortController();
       if (trendContainer) {
         trendContainer.innerHTML = `
           <div class="text-center py-5 text-muted">
@@ -923,7 +931,8 @@
 
       fetch('{{ route('admin.analytics.data') }}?' + params.toString(), {
         credentials: 'same-origin',
-        headers: { 'Accept': 'application/json' }
+        headers: { 'Accept': 'application/json' },
+        signal: activeController.signal
       })
       .then(function(res) {
         if (!res.ok) {
@@ -932,10 +941,17 @@
         return res.json();
       })
       .then(function(data) { renderAnalytics(data); })
-      .catch(function(err) { renderError('Koneksi terputus: ' + err.message); });
+      .catch(function(err) { if (err.name === 'AbortError') return; renderError('Koneksi terputus: ' + err.message); });
     }
 
     // Attach Event Listeners
+    const printBtn = document.getElementById('ga4-print-btn');
+    if (printBtn) {
+      printBtn.addEventListener('click', function(e) {
+        e.preventDefault();
+        window.print();
+      });
+    }
     if (refreshBtn) {
       refreshBtn.addEventListener('click', function(e) {
         e.preventDefault();
@@ -977,7 +993,7 @@
         csv += 'No,Nama Wilayah,Pengguna Aktif,Tayangan Halaman,Persentase Share (%)\r\n';
         (lastLoadedData.regions || []).forEach(function(r, idx) {
           const share = lastLoadedData.total_users > 0 ? ((r.users / lastLoadedData.total_users) * 100).toFixed(1) : '0';
-          csv += (idx + 1) + ',"' + r.name.replace(/"/g, '""') + '",' + r.users + ',' + r.views + ',' + share + '%\r\n';
+          csv += (idx + 1) + ',' + csvCell(r.name) + ',' + r.users + ',' + r.views + ',' + share + '%\r\n';
         });
         csv += '\r\n';
 
@@ -985,7 +1001,7 @@
         csv += '=== KATALOG PRODUK TERPOPULER ===\r\n';
         csv += 'No,Nama Produk,URL Path,Tayangan Halaman,Pengguna Aktif\r\n';
         (lastLoadedData.top_products || []).forEach(function(p, idx) {
-          csv += (idx + 1) + ',"' + p.label.replace(/"/g, '""') + '","' + p.path.replace(/"/g, '""') + '",' + p.views + ',' + p.users + '\r\n';
+          csv += (idx + 1) + ',' + csvCell(p.label) + ',' + csvCell(p.path) + ',' + p.views + ',' + p.users + '\r\n';
         });
         csv += '\r\n';
 
@@ -993,7 +1009,7 @@
         csv += '=== HALAMAN WEB LAINNYA ===\r\n';
         csv += 'No,Judul Halaman,URL Path,Tayangan Halaman,Pengguna Aktif\r\n';
         (lastLoadedData.top_pages || []).forEach(function(p, idx) {
-          csv += (idx + 1) + ',"' + p.label.replace(/"/g, '""') + '","' + p.path.replace(/"/g, '""') + '",' + p.views + ',' + p.users + '\r\n';
+          csv += (idx + 1) + ',' + csvCell(p.label) + ',' + csvCell(p.path) + ',' + p.views + ',' + p.users + '\r\n';
         });
         csv += '\r\n';
 
@@ -1001,7 +1017,7 @@
         csv += '=== KANAL SUMBER TRAFIK ===\r\n';
         csv += 'No,Kanal / Sumber,Pengguna Aktif,Total Sesi\r\n';
         (lastLoadedData.sources || []).forEach(function(s, idx) {
-          csv += (idx + 1) + ',"' + s.label.replace(/"/g, '""') + '",' + s.users + ',' + s.sessions + '\r\n';
+          csv += (idx + 1) + ',' + csvCell(s.label) + ',' + s.users + ',' + s.sessions + '\r\n';
         });
         csv += '\r\n';
 
@@ -1009,7 +1025,7 @@
         csv += '=== KATEGORI PERANGKAT ===\r\n';
         csv += 'No,Kategori Perangkat,Pengguna Aktif,Tayangan Halaman\r\n';
         (lastLoadedData.devices || []).forEach(function(d, idx) {
-          csv += (idx + 1) + ',"' + d.label.replace(/"/g, '""') + '",' + d.users + ',' + d.views + '\r\n';
+          csv += (idx + 1) + ',' + csvCell(d.label) + ',' + d.users + ',' + d.views + '\r\n';
         });
 
         // Trigger Download
