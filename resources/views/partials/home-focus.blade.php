@@ -95,7 +95,7 @@
 
               <div class="col-lg-5">
                 <div class="sector-editorial-media">
-                  <img src="{{ asset($sec['image']) }}" alt="{{ $sec['label'] }}" class="w-100 h-100" style="object-fit: cover; display: block;" loading="lazy">
+                  <img src="{{ asset($sec['image']) }}" alt="{{ $sec['label'] }}" width="600" height="400" class="w-100 h-100" style="object-fit: cover; display: block;" loading="lazy">
                   <span class="sector-media-pill">
                     <i data-lucide="{{ $sec['icon'] }}" style="width: 13px; height: 13px;"></i>
                     <span>{{ $sec['label'] }}</span>

@@ -7,7 +7,7 @@
       <div class="col-lg-4 col-md-6 col-12 pe-lg-4">
         <div class="mb-3">
           <a href="{{ url('/') }}" class="footer-logo-link" aria-label="{{ $siteSettings['company_name'] ?? 'Prolabios' }} Beranda">
-            <img src="{{ !empty($siteSettings['site_logo']) ? $siteSettings['site_logo'] : asset('images/logo-prolabios.png') }}" alt="{{ $siteSettings['company_name'] ?? 'Prolabios' }}" height="40" class="footer-logo" loading="lazy" decoding="async">
+            <img src="{{ !empty($siteSettings['site_logo']) ? $siteSettings['site_logo'] : asset('images/logo-prolabios.png') }}" alt="{{ $siteSettings['company_name'] ?? 'Prolabios' }}" width="160" height="40" style="width: auto; height: 40px;" class="footer-logo" loading="lazy" decoding="async">
           </a>
         </div>
         <p class="footer-company-name mb-1">

@@ -26,7 +26,7 @@
               @php $profilHeroImg = $siteSettings['profil_hero_image'] ?? '/images/sectors/general-purpose.jpg'; @endphp
               <img src="{{ str_starts_with($profilHeroImg, 'http') ? $profilHeroImg : asset(ltrim($profilHeroImg, '/')) }}"
                    alt="Fasilitas Penyimpanan dan Distribusi Prolabios"
-                   loading="lazy" decoding="async">
+                   width="1200" height="675" loading="lazy" decoding="async">
             </div>
 
             <h2 class="profil-section-title">{{ $siteSettings['profil_story_title'] ?? 'Pasokan Reagen & Instrumen Siap Audit' }}</h2>

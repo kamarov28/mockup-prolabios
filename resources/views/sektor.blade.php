@@ -177,7 +177,7 @@
                               <div class="table-principal-logo" title="Prinsipal: {{ $prod->principal->name }}">
                                 <a href="{{ route('produk.index', ['principal' => $prod->principal->slug]) }}#catalog-section" class="d-inline-block text-decoration-none">
                                   <img src="{{ str_starts_with($prod->principal->logo, 'http') || str_starts_with($prod->principal->logo, '/') ? $prod->principal->logo : asset('storage/' . $prod->principal->logo) }}"
-                                       alt="Logo {{ $prod->principal->name }}"
+                                       width="120" height="40" alt="Logo {{ $prod->principal->name }}"
                                        loading="lazy"
                                        data-hide-parent-on-error="1">
                                 </a>

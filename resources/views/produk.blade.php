@@ -137,7 +137,7 @@
                       <img src="{{ $prLogo }}"
                            alt="{{ $pr->name }}"
                            class="img-fluid"
-                           style="max-height: 76px; max-width: 100%; object-fit: contain;"
+                           width="160" height="76" style="max-height: 76px; max-width: 100%; object-fit: contain;"
                            loading="lazy"
                            data-fallback-src="{{ asset('images/placeholder.svg') }}">
                     </div>
@@ -234,7 +234,7 @@
                 @foreach($profilePhotos as $idx => $photoUrl)
                   <div class="principal-photo-item">
                     <img src="{{ $photoUrl }}"
-                         alt="Profil {{ $selectedPrincipal->name }} #{{ $idx + 1 }}"
+                         width="800" height="600" alt="Profil {{ $selectedPrincipal->name }} #{{ $idx + 1 }}"
                          loading="lazy"
                          data-fallback-src="{{ asset('images/placeholder.svg') }}">
                   </div>
@@ -378,7 +378,7 @@
                   <div>
                     @if(!empty($cat->image))
                       <div class="overflow-hidden rounded-3 mb-3" style="aspect-ratio: 4 / 3; width: 100%; background: var(--nb-bg-soft); border: 1px solid rgba(30,30,30,0.08);">
-                        <img src="{{ $cat->image }}" alt="{{ $cat->name }}" class="w-100 h-100" style="object-fit: cover;" loading="lazy" data-fallback-src="{{ asset('images/placeholder.svg') }}">
+                        <img src="{{ $cat->image }}" alt="{{ $cat->name }}" width="400" height="300" class="w-100 h-100" style="object-fit: cover;" loading="lazy" data-fallback-src="{{ asset('images/placeholder.svg') }}">
                       </div>
                     @else
                       <div class="d-inline-flex align-items-center justify-content-center rounded-3 mb-3"
@@ -451,7 +451,7 @@
                 <div>
                   @if(!empty($sub->image))
                     <div class="overflow-hidden rounded-3 mb-3" style="aspect-ratio: 4 / 3; width: 100%; background: var(--nb-bg-soft); border: 1px solid rgba(30,30,30,0.08);">
-                      <img src="{{ $sub->image }}" alt="{{ $sub->name }}" class="w-100 h-100" style="object-fit: cover;" loading="lazy" data-fallback-src="{{ asset('images/placeholder.svg') }}">
+                      <img src="{{ $sub->image }}" alt="{{ $sub->name }}" width="400" height="300" class="w-100 h-100" style="object-fit: cover;" loading="lazy" data-fallback-src="{{ asset('images/placeholder.svg') }}">
                     </div>
                   @else
                     <div class="d-inline-flex align-items-center justify-content-center rounded-3 mb-3"
@@ -856,7 +856,7 @@
         </button>
         <div class="modal-body text-center p-0" data-bs-dismiss="modal">
           <div class="lightbox-img-wrap text-center">
-            <img id="principal-lightbox-image" src="" alt="" class="lightbox-img" loading="lazy" decoding="async">
+            <img id="principal-lightbox-image" src="" alt="" class="lightbox-img" decoding="async">
           </div>
         </div>
       </div>

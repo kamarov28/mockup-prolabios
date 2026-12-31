@@ -61,7 +61,7 @@
             <article class="card p-4 p-md-5 blog-detail-card">
               @if(!empty($currentBlog['image']))
                 <div class="profil-hero-img mb-4">
-                  <img src="{{ $currentBlog['image'] }}" class="w-100 blog-detail-img" alt="{{ $currentBlog['title'] }}" loading="lazy" decoding="async">
+                  <img src="{{ $currentBlog['image'] }}" class="w-100 blog-detail-img" width="1200" height="630" alt="{{ $currentBlog['title'] }}" loading="lazy" decoding="async">
                 </div>
               @endif
 
@@ -115,7 +115,7 @@
                     <article class="card h-100 blog-card blog-card--m3 {{ $isFeatured ? 'blog-card--featured' : '' }} {{ $shapeClass }}">
                       <a href="{{ url('/informasi/' . $post['slug']) }}" class="blog-card-media-link" aria-label="{{ $post['title'] }}">
                         <div class="blog-card-img-wrap">
-                          <img src="{{ $post['image'] ?: asset('images/placeholder.svg') }}" alt="{{ $post['title'] }}" loading="lazy" decoding="async">
+                          <img src="{{ $post['image'] ?: asset('images/placeholder.svg') }}" width="600" height="400" alt="{{ $post['title'] }}" loading="lazy" decoding="async">
                           <span class="blog-card-cat-pill">{{ $post['category'] }}</span>
                         </div>
                       </a>
